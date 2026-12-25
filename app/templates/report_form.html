@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Fiyat yanlış mı? Bildir — {{ site_name }}{% endblock %}
+{% block description %}Yanlış veya eski bir abonelik fiyatı gördüyseniz bize bildirin.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ url_for('report_page') }}">{% endblock %}
+
+{% block content %}
+<h1>Fiyat yanlış mı? Bildir</h1>
+<p class="lead">Yanlış bir fiyat gördüyseniz veya zam geldiyse yazın; resmi sayfadan kontrol edelim.</p>
+
+<div class="card form-card">
+  {% if errors.get('form') %}<p class="notice notice-error" role="alert">{{ errors.form }}</p>{% endif %}
+  <form method="post" action="{{ url_for('report_page') }}" enctype="multipart/form-data" class="stack" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field{% if errors.get('servis') %} has-error{% endif %}">
+      <label for="servis">Servis</label>
+      <select class="select" id="servis" name="servis" required{% if errors.get('servis') %} aria-describedby="servis-hata"{% endif %}>
+        <option value="">Seçin</option>
+        {% for s in services %}
+        <option value="{{ s.slug }}"{% if s.slug == selected %} selected{% endif %}>{{ s.name }}</option>
+        {% endfor %}
+      </select>
+      {% if errors.get('servis') %}<p class="field-error" id="servis-hata">{{ errors.servis }}</p>{% endif %}
+    </div>
+    <div class="field{% if errors.get('mesaj') %} has-error{% endif %}">
+      <label for="mesaj">Ne yanlış?</label>
+      <textarea class="input" id="mesaj" name="mesaj" rows="4" maxlength="{{ max_message }}" required aria-describedby="mesaj-ipucu{% if errors.get('mesaj') %} mesaj-hata{% endif %}">{{ message }}</textarea>
+      <p class="field-hint" id="mesaj-ipucu">Örnek: Aylık paket uygulamada 129,99 ₺ görünüyor. Kişisel bilgi yazmayın.</p>
+      {% if errors.get('mesaj') %}<p class="field-error" id="mesaj-hata">{{ errors.mesaj }}</p>{% endif %}
+    </div>
+    <div class="field{% if errors.get('ekran') %} has-error{% endif %}">
+      <label for="ekran">Ekran görüntüsü (isteğe bağlı)</label>
+      <input class="input" id="ekran" name="ekran" type="file" accept="image/png,image/jpeg" aria-describedby="ekran-ipucu{% if errors.get('ekran') %} ekran-hata{% endif %}">
+      <p class="field-hint" id="ekran-ipucu">PNG veya JPG, en fazla 5 MB. Adınız veya kart bilginiz görünmesin.</p>
+      {% if errors.get('ekran') %}<p class="field-error" id="ekran-hata">{{ errors.ekran }}</p>{% endif %}
+    </div>
+    <div class="form-trap" aria-hidden="true">
+      <label for="website">Bu alanı boş bırakın</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <p class="field-hint"><a href="{{ url_for('privacy_page') }}">Gizlilik ve KVKK metni</a></p>
+    <button type="submit" class="button">Gönder</button>
+  </form>
+</div>
+{% endblock %}

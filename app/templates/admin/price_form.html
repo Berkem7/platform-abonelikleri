@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form.html" import checkbox, input, textarea, select, csrf, field_error %}
+{% block title %}Elle fiyat gir{% endblock %}
+{% block content %}
+<h1>Elle fiyat gir</h1>
+<p class="lead">Kayıt doğrudan onaylı olarak eklenir ve sitede yayınlanır. Resmi kaynak linki zorunludur.</p>
+<form method="post" action="/yonetim/fiyat-gir" class="card admin-card stack form-narrow">
+  {{ csrf(csrf_token) }}
+  <div class="field{% if errors.get('plan_id') %} has-error{% endif %}">
+    <label for="f-plan_id">Paket <span aria-hidden="true">*</span></label>
+    <select class="select" id="f-plan_id" name="plan_id" required>
+      <option value="">Seçin</option>
+      {% for plan in plans %}
+      <option value="{{ plan.id }}"{% if (data.get('plan_id', '') | string) == (plan.id | string) %} selected{% endif %}>
+        {{ plan.service.name }} — {{ plan.name }} · {{ plan.period | donem_adi }} · {{ plan.channel | kanal }} · {{ plan.currency }}{% if not plan.is_active %} (pasif){% endif %}
+      </option>
+      {% endfor %}
+    </select>
+    {{ field_error(errors, "plan_id") }}
+  </div>
+  {{ input("amount", "Tutar", data, errors, required=true, hint="Paketin para biriminde. Örnek: 1299,99") }}
+  {{ input("effective_from", "Geçerlilik tarihi", data, errors, type="date", required=true) }}
+  {{ input("source_url", "Resmi kaynak linki", data, errors, type="url", required=true, hint="https:// ile başlayan resmi sayfa") }}
+  {{ select("source_type", "Kaynak türü", source_type_options, data, errors) }}
+  {{ textarea("note", "Not (sadece admin görür)", data, errors) }}
+  {% if unusual is defined %}{{ checkbox("confirm_unusual", "Tutarı resmi sayfadan kontrol ettim, doğru", data) }}{% endif %}
+  <button type="submit" class="button">Onaylı olarak ekle</button>
+</form>
+{% endblock %}

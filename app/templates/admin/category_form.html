@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form.html" import input, csrf %}
+{% block title %}{% if category %}Kategori düzenle{% else %}Yeni kategori{% endif %}{% endblock %}
+{% block content %}
+<p><a href="/yonetim/kategoriler">← Kategoriler</a></p>
+<h1>{% if category %}{{ category.name }}{% else %}Yeni kategori{% endif %}</h1>
+<form method="post" action="/yonetim/kategoriler/{{ category.id if category else 'yeni' }}" class="card admin-card stack form-narrow">
+  {{ csrf(csrf_token) }}
+  {{ input("name", "Ad", data, errors, required=true) }}
+  {{ input("slug", "Adres (slug)", data, errors, required=true, hint="Sitede /kategori/... adresi. Küçük harf, rakam, tire.") }}
+  {{ input("color", "Renk", data, errors, required=true, hint="#RRGGBB, örnek: #F472B6") }}
+  {{ input("sort_order", "Sıra", data, errors, type="number") }}
+  <button type="submit" class="button">Kaydet</button>
+</form>
+{% endblock %}

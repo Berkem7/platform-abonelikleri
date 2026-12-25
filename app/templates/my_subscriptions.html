@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, category_dot, extras, period_tag %}
+
+{% block title %}Aboneliklerim: aylık toplamı hesapla — {{ site_name }}{% endblock %}
+{% block description %}Kullandığınız abonelikleri ve paketlerinizi seçin, ayda ve yılda toplam ne kadar ödediğinizi güncel fiyatlarla görün.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ url_for('my_subscriptions_page') }}">
+  <script src="{{ url_for('static', path='js/my-subscriptions.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Aboneliklerim</h1>
+    <p class="lead">Kullandığınız servisi açın, paketinizi seçin. Hepsi listenizde toplansın.</p>
+  </div>
+</div>
+<noscript><p class="notice">Bu sayfanın çalışması için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+
+<div class="my-layout" id="aboneliklerim"{% if fx %} data-kur="{{ (fx.usd_try * 10000) | int }}"{% endif %}>
+  <section class="my-picker" aria-labelledby="secim-baslik">
+    <h2 id="secim-baslik" class="section-title">Aboneliklerinizi seçin</h2>
+    <label class="visually-hidden" for="abonelik-filtre">Listede servis bul</label>
+    <input class="search-input my-filter" id="abonelik-filtre" type="search" placeholder="Listede bul: Spotify, Netflix…" maxlength="100" autocomplete="off">
+    <p class="empty-note" id="filtre-bos" hidden>Eşleşen servis yok.</p>
+    <p class="my-missing-line" id="eksik-satir">Aboneliğinizi bulamadınız mı? <a href="{{ url_for('missing_page') }}" data-eksik>Bize bildirin</a></p>
+
+    {% for group in groups %}
+    <div class="my-group">
+      <h3 class="my-group-title">{{ category_dot(group.category) }} {{ group.category.name }}</h3>
+      <div class="my-grid">
+        {% for option in group.services %}
+        <details class="my-service" data-ara="{{ option.search_text }}">
+          <summary>
+            {{ avatar(option.service) }}
+            <span class="my-service-text">
+              <span class="my-service-name">{{ option.service.name }}</span>
+              <span class="my-service-note" data-bos="{{ option.plans | length }} paket">{{ option.plans | length }} paket</span>
+            </span>
+          </summary>
+          <ul class="my-plans">
+            {% for item in option.plans %}
+            {% set plan = item.prices.plan %}
+            {% set current = item.prices.current %}
+            <li>
+              <label class="my-plan">
+                <input type="checkbox" value="{{ plan.id }}" autocomplete="off"
+                       data-paket="{{ plan.name }}" data-tutar="{{ item.minor }}" data-para="{{ current.currency.value }}" data-donem="{{ plan.period.value }}" data-kanal="{{ plan.channel | kanal if option.show_channel }}"
+                       {% if item.prices.is_addon %}data-eklenti {% endif %}{% if option.service.slug in tax_excluded %}data-vergisiz {% endif %}>
+                <span class="my-plan-text">
+                  <span>{{ plan.name }}</span>
+                  <span class="my-plan-sub">{{ period_tag(plan.period) }}{% if option.show_channel %} {{ plan.channel | kanal }}{% endif %}</span>
+                  {{ extras(plan.public_note) }}
+                </span>
+                <span class="my-plan-price">{{ current.amount | money(current.currency) }}<span class="price-period">{{ plan.period | donem }}</span></span>
+              </label>
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <aside class="my-missing" aria-labelledby="eksik-baslik">
+      <div>
+        <h3 id="eksik-baslik" class="section-title">Aboneliğiniz listede yok mu?</h3>
+        <p class="my-promo-text">Adını bize yazın, resmi fiyatını bulup ekleyelim.</p>
+      </div>
+      <a class="button" href="{{ url_for('missing_page') }}" data-eksik>Bize bildirin</a>
+    </aside>
+  </section>
+
+  <section class="my-list" id="listem" aria-labelledby="listem-baslik">
+    <div class="my-list-head">
+      <h2 id="listem-baslik" class="section-title">Listem</h2>
+      <button type="button" class="my-clear" id="listem-temizle" hidden>Listeyi temizle</button>
+    </div>
+    <p class="notice" id="listem-uyari" role="status" hidden></p>
+    <p class="my-empty" id="listem-bos">Henüz abonelik seçmediniz. Seçtikleriniz burada alt alta görünecek.</p>
+    <ul class="my-items" id="listem-satirlar"></ul>
+    <div class="my-total" id="listem-toplam" aria-live="polite" hidden>
+      <p class="my-total-label">Aboneliklerimin toplamı</p>
+      <p class="my-total-main"><span class="price" id="toplam-aylik"></span><span class="price-period">/ay</span></p>
+      <p class="my-total-year">Yılda <strong id="toplam-yillik"></strong></p>
+    </div>
+    <p class="my-note" id="not-yillik" hidden>Yıllık paketler aylık toplama 12'ye bölünerek eklenir.</p>
+    {% if fx %}
+    <p class="my-note" id="not-dolar" hidden>Dolar fiyatları {{ fx.date | tarih }} tarihli Merkez Bankası satış kuruyla (1 $ = {{ fx.usd_try | kur }} ₺) çevrildi. Bankanızın kuru farklı olabilir.</p>
+    {% else %}
+    <p class="my-note" id="not-dolar" hidden>Döviz kuru henüz alınmadı; dolar fiyatlı paketler ayrı toplandı.</p>
+    {% endif %}
+    <p class="my-note" id="not-vergi" hidden>Vergi hariç yazan paketlerde ödeyeceğiniz tutar daha yüksek olabilir.</p>
+    <p class="my-note">Listeniz sadece bu tarayıcıda saklanır, bize gönderilmez.</p>
+  </section>
+</div>
+
+<template id="listem-satir">
+  <li class="my-item">
+    <span class="my-item-text"><span class="my-item-name"></span><span class="my-item-sub"></span></span>
+    <span class="my-item-price"><span class="my-item-amount"></span><span class="my-item-alt"></span></span>
+    <button type="button" class="my-remove"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </li>
+</template>
+
+<a class="my-bar" id="listem-cubuk" href="#listem" hidden><span id="cubuk-sayi"></span><strong id="cubuk-toplam"></strong></a>
+{% endblock %}

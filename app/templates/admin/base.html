@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Yönetim{% endblock %} — {{ site_name }}</title>
+  <script src="{{ url_for('static', path='js/theme-init.js') }}"></script>
+  <link rel="icon" href="{{ url_for('static', path='icon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('category_colors') }}">
+  <script src="{{ url_for('static', path='js/theme.js') }}" defer></script>
+</head>
+<body class="admin">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/yonetim"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M12 19v-8M19 19V5"/></svg></span>{{ site_name }} · Yönetim</a>
+      {% if admin is defined %}
+      <nav class="main-nav admin-nav" aria-label="Yönetim menüsü">
+        {% set path = request.url.path %}
+        <a href="/yonetim"{% if path == "/yonetim" or path.startswith("/yonetim/onay") %} aria-current="page"{% endif %}>Onay bekleyenler{% if pending_count %} <span class="count-pill">{{ pending_count }}</span>{% endif %}</a>
+        <a href="/yonetim/kaynaklar"{% if path.startswith("/yonetim/kaynaklar") %} aria-current="page"{% endif %}>Kaynak sağlığı</a>
+        <a href="/yonetim/tarihsiz"{% if path.startswith("/yonetim/tarihsiz") %} aria-current="page"{% endif %}>Tarihi bilinmeyenler</a>
+        <a href="/yonetim/fiyat-gir"{% if path.startswith("/yonetim/fiyat-gir") %} aria-current="page"{% endif %}>Elle fiyat gir</a>
+        <a href="/yonetim/gecmis"{% if path.startswith("/yonetim/gecmis") %} aria-current="page"{% endif %}>Geçmiş fiyat</a>
+        <a href="/yonetim/duyurular"{% if path.startswith("/yonetim/duyurular") %} aria-current="page"{% endif %}>Duyurulan zam</a>
+        <a href="/yonetim/bildirimler"{% if path.startswith("/yonetim/bildirimler") %} aria-current="page"{% endif %}>Bildirimler{% if report_count %} <span class="count-pill">{{ report_count }}</span>{% endif %}</a>
+        <a href="/yonetim/alarmlar"{% if path.startswith("/yonetim/alarmlar") %} aria-current="page"{% endif %}>Alarmlar</a>
+        <a href="/yonetim/servisler"{% if path.startswith("/yonetim/servisler") or path.startswith("/yonetim/paketler") %} aria-current="page"{% endif %}>Servisler</a>
+        <a href="/yonetim/kategoriler"{% if path.startswith("/yonetim/kategoriler") %} aria-current="page"{% endif %}>Kategoriler</a>
+      </nav>
+      <form class="logout-form" method="post" action="/yonetim/cikis">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <span class="muted admin-email">{{ admin.email }}</span>
+        <button type="submit" class="button button-secondary">Çıkış</button>
+      </form>
+      {% endif %}
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="icerik" class="container admin-main">
+    {% if message %}<p class="notice notice-ok" role="status">{{ message }}</p>{% endif %}
+    {% if error is defined and error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

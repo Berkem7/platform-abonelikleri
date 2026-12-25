@@ -1,0 +1,41 @@
+{# Form yardımcıları. errors: alan → mesaj #}
+{% macro field_error(errors, name) -%}
+{% if errors.get(name) %}<p class="field-error" id="hata-{{ name }}">{{ errors[name] }}</p>{% endif %}
+{%- endmacro %}
+
+{% macro input(name, label, data, errors, type="text", required=false, hint=none, attrs="") -%}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="f-{{ name }}">{{ label }}{% if required %} <span aria-hidden="true">*</span>{% endif %}</label>
+  <input class="input" id="f-{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ data.get(name, '') }}"
+         {% if required %}required{% endif %}{% if errors.get(name) %} aria-invalid="true" aria-describedby="hata-{{ name }}"{% endif %}>
+  {% if hint %}<p class="field-hint">{{ hint }}</p>{% endif %}
+  {{ field_error(errors, name) }}
+</div>
+{%- endmacro %}
+
+{% macro textarea(name, label, data, errors) -%}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="f-{{ name }}">{{ label }}</label>
+  <textarea class="input" id="f-{{ name }}" name="{{ name }}" rows="3">{{ data.get(name, '') }}</textarea>
+  {{ field_error(errors, name) }}
+</div>
+{%- endmacro %}
+
+{% macro select(name, label, options, data, errors, required=false) -%}
+{# options: [(value, label)] #}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="f-{{ name }}">{{ label }}{% if required %} <span aria-hidden="true">*</span>{% endif %}</label>
+  <select class="select" id="f-{{ name }}" name="{{ name }}"{% if required %} required{% endif %}>
+    {% for value, text in options %}
+    <option value="{{ value }}"{% if (data.get(name, '') | string) == (value | string) %} selected{% endif %}>{{ text }}</option>
+    {% endfor %}
+  </select>
+  {{ field_error(errors, name) }}
+</div>
+{%- endmacro %}
+
+{% macro checkbox(name, label, data) -%}
+<label class="checkbox"><input type="checkbox" name="{{ name }}" value="on"{% if data.get(name) %} checked{% endif %}> {{ label }}</label>
+{%- endmacro %}
+
+{% macro csrf(token) -%}<input type="hidden" name="csrf_token" value="{{ token }}">{%- endmacro %}

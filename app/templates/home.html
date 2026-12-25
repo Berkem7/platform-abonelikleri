@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, category_dot, price, change_badge, period_tag %}
+
+{% block title %}{{ site_name }} — Türkiye'deki abonelik fiyatları ve zamlar{% endblock %}
+
+{% block head %}<link rel="canonical" href="{{ site_url }}/">
+  <script src="{{ url_for('static', path='js/my-subscriptions-home.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<div class="layout">
+  {% include "_sidebar.html" %}
+
+  <div class="content">
+    <section class="hero glow" aria-labelledby="ana-baslik">
+      <div class="hero-main">
+        <p class="status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          {% if last_check %}Son kontrol: {{ last_check | kontrol_gunu }}{% else %}Son kontrol: henüz yapılmadı{% endif %}
+        </p>
+        <h1 id="ana-baslik">Abonelik <span class="hero-accent">fiyatları</span></h1>
+        <p class="lead">Türkiye'deki dijital aboneliklerin güncel TL fiyatları ve zamları.</p>
+      </div>
+      <div class="hero-card" id="aboneliklerim-kutu">
+        <p class="hero-avatars" aria-hidden="true">{% for service in popular %}{{ avatar(service) }}{% endfor %}</p>
+        <h2 class="section-title">Aboneliklerinize ayda ne kadar ödüyorsunuz?</h2>
+        <p class="my-promo-text">Kullandığınız servisleri ve paketleri seçin, toplamı hemen görün.</p>
+        <a class="button" href="{{ url_for('my_subscriptions_page') }}">Toplamımı hesapla</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="son-zamlar-baslik">
+      <h2 id="son-zamlar-baslik" class="section-title">En son zam alanlar</h2>
+      {% if latest %}
+      <div class="increase-grid">
+        {% for s in latest %}
+        {% set inc = s.last_increase %}
+        <a class="card increase-card glow cat-{{ s.service.category_id }}" href="{{ url_for('service_page', slug=s.service.slug) }}">
+          <div class="card-head">
+            {{ avatar(s.service) }}
+            <div>
+              <h3 class="card-title">{{ s.service.name }}</h3>
+              <p class="card-sub">{{ inc.plan.name }}</p>
+            </div>
+            <span class="badge badge-up">{{ inc.pct | pct }}</span>
+          </div>
+          <p class="increase-prices">
+            <span class="old-price">{{ inc.old.amount | money(inc.old.currency) }}</span>
+            <span aria-hidden="true">→</span><span class="visually-hidden">yeni fiyat</span>
+            <span class="price">{{ inc.new.amount | money(inc.new.currency) }}</span> {{ period_tag(inc.plan.period) }}
+          </p>
+          <p class="increase-date">{{ inc.new | degisim or "tarihi bilinmiyor" }}</p>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty-note">Henüz onaylı zam kaydı yok.</p>
+      {% endif %}
+    </section>
+
+    <section class="section" aria-labelledby="servisler-baslik">
+      <div class="section-head">
+        <h2 id="servisler-baslik" class="section-title">Servisler</h2>
+        <nav class="sort" aria-label="Sıralama">
+          {% for mode in sort_modes %}
+          <a class="sort-link{% if mode == sort_mode %} is-active{% endif %}" href="{{ url_for('home') }}?sirala={{ mode.value }}"{% if mode == sort_mode %} aria-current="true"{% endif %}>{{ mode.label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+
+      <ul class="service-grid">
+        {% for s in summaries %}
+        {% set headline = s.headline %}
+        <li>
+          <a class="card service-card glow cat-{{ s.service.category_id }}" href="{{ url_for('service_page', slug=s.service.slug) }}">
+            <div class="card-head">
+              {{ avatar(s.service) }}
+              <div>
+                <h3 class="card-title">{{ s.service.name }}</h3>
+                <p class="card-sub">{{ category_dot(s.service.category) }} {{ s.service.category.name }}</p>
+              </div>
+            </div>
+            <div class="card-price">
+              {% if headline %}<span class="card-label">En ucuz paket: {{ headline.plan.name }}{% if headline.plan.channel != "web" %} <span class="channel">{{ headline.plan.channel | kanal }}</span>{% endif %}</span>{% endif %}
+              {{ price(headline) }}
+            </div>
+            <dl class="card-meta">
+              <div>
+                <dt>En son fiyat tarihi</dt>
+                <dd>{{ (s.headline.current | zamanlama if s.headline) or "—" }}</dd>
+              </div>
+              <div>
+                <dt>1 yıllık değişim</dt>
+                <dd>{{ change_badge(s.yearly_change) }}</dd>
+              </div>
+            </dl>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

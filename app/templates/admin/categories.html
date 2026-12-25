@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block title %}Kategoriler{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Kategoriler</h1>
+  <a class="button" href="/yonetim/kategoriler/yeni">Yeni kategori</a>
+</div>
+<div class="table-wrap">
+  <table class="price-table">
+    <thead><tr><th scope="col">Ad</th><th scope="col">Adres</th><th scope="col">Renk</th><th scope="col">Sıra</th><th scope="col"><span class="visually-hidden">İşlem</span></th></tr></thead>
+    <tbody>
+      {% for c in categories %}
+      <tr>
+        <th scope="row" data-label="Ad"><span class="dot cat-{{ c.id }}" aria-hidden="true"></span> {{ c.name }}</th>
+        <td data-label="Adres">/kategori/{{ c.slug }}</td>
+        <td data-label="Renk">{{ c.color }}</td>
+        <td data-label="Sıra">{{ c.sort_order }}</td>
+        <td data-label="İşlem"><a class="button button-secondary" href="/yonetim/kategoriler/{{ c.id }}">Düzenle</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form.html" import input, textarea, select, csrf, field_error, checkbox %}
+{% block title %}Fiyat incele{% endblock %}
+{% set p = item.point %}
+{% set d = data | default({}) %}
+{% set fk = form_key | default('') %}
+{% block content %}
+<p><a href="/yonetim">← Onay bekleyenler</a></p>
+<h1>{{ item.service.name }} · {{ item.plan.name }}</h1>
+<p class="lead">{{ item.plan.period | donem_adi }} · {{ item.plan.channel | kanal }} · {{ item.plan.currency }}</p>
+
+<div class="info-boxes">
+  <div class="info-box">
+    <p class="info-label">Yayındaki fiyat</p>
+    <p class="info-value">{% if item.current %}{{ item.current.amount | money(item.current.currency) }}{% else %}—{% endif %}</p>
+    {% if item.current %}<p class="cell-note">{{ item.current | kayit_tarihi }}</p>{% endif %}
+  </div>
+  <div class="info-box">
+    <p class="info-label">Yeni fiyat</p>
+    <p class="info-value">{{ p.amount | money(p.currency) }}</p>
+    {% if item.diff_pct is not none %}<span class="badge {% if item.diff_pct > 0 %}badge-up{% else %}badge-neutral{% endif %}">{{ item.diff_pct | pct }}</span>{% endif %}
+  </div>
+  <div class="info-box">
+    <p class="info-label">Durum</p>
+    <p class="info-value">{{ {"pending": "Onay bekliyor", "approved": "Onaylandı", "rejected": "Reddedildi"}[p.status.value] }}</p>
+    <p class="cell-note">Görüldü: {{ p.observed_at | kontrol_zamani }}</p>
+  </div>
+</div>
+
+<section class="section card admin-card">
+  <h2 class="section-title">Kaynak</h2>
+  <p>
+    {% if p.source_url %}<a href="{{ p.source_url }}" target="_blank" rel="nofollow noopener noreferrer">{{ p.source_url }}</a> ({{ source_type_labels[p.source_type] }})
+    {% else %}<strong>Bu kaydın kaynak linki yok.</strong> Onaylamak için resmi sayfayı açıp linkini girmelisiniz.{% endif %}
+  </p>
+  {% set official = item.plan.source_url or item.service.official_url %}
+  {% if official %}<p>Servisin resmi sayfası: <a href="{{ official }}" target="_blank" rel="nofollow noopener noreferrer">{{ official }}</a></p>{% endif %}
+  {% if p.evidence_path %}<p><a href="/yonetim/kanit/{{ p.id }}" target="_blank" rel="noopener">Kanıt kopyasını aç</a></p>{% endif %}
+  {% if p.note %}<p class="admin-note"><strong>Not (sadece admin görür):</strong><br>{{ p.note }}</p>{% endif %}
+  {% if item.service.notes %}<p class="admin-note"><strong>Servis notu:</strong><br>{{ item.service.notes }}</p>{% endif %}
+</section>
+
+{% if p.status.value == "pending" %}
+<div class="review-actions">
+  <form method="post" action="/yonetim/onay/{{ p.id }}/onayla" class="card admin-card stack">
+    {{ csrf(csrf_token) }}
+    <h2 class="section-title">Onayla</h2>
+    {% set ad = d if fk == "approve" else {} %}
+    {% set ae = errors if fk == "approve" else {} %}
+    {% if not p.source_url %}
+      {{ input("source_url", "Resmi kaynak linki", ad, ae, type="url", required=true, hint="https:// ile başlayan resmi Türkiye sayfası") }}
+      {{ select("source_type", "Kaynak türü", source_type_options, ad, ae) }}
+    {% endif %}
+    {% if not p.effective_from %}
+      {{ input("effective_from", "Geçerlilik tarihi", ad if ad else {"effective_from": seen_day.isoformat()}, ae, type="date") }}
+      {{ checkbox("effective_date_unknown", "Geçerlilik tarihi bilinmiyor", ad) }}
+      <p class="field-hint">İşaretlerseniz yukarıdaki tarih kullanılmaz: fiyat yayınlanır ama sitede bu fiyat için "son zam" tarihi ve 1 yıllık değişim gösterilmez. Gerçek tarih sonra "Tarihi bilinmeyenler" ekranından girilir.</p>
+    {% else %}
+      <input type="hidden" name="effective_from" value="{{ p.effective_from.isoformat() }}">
+      <p class="cell-note">Geçerlilik tarihi: {{ p.effective_from | tarih }}</p>
+    {% endif %}
+    <button type="submit" class="button">Onayla ve yayınla</button>
+  </form>
+
+  <form method="post" action="/yonetim/onay/{{ p.id }}/duzelt" class="card admin-card stack">
+    {{ csrf(csrf_token) }}
+    <h2 class="section-title">Düzelt</h2>
+    <p class="cell-note">Bu kayıt reddedilir; doğru tutar yeni bir onaylı kayıt olarak eklenir.</p>
+    {% set cd = d if fk == "correct" else {"effective_from": today.isoformat(), "source_url": p.source_url or ""} %}
+    {% set ce = errors if fk == "correct" else {} %}
+    {{ input("amount", "Doğru tutar (" ~ item.plan.currency ~ ")", cd, ce, required=true, hint="Örnek: 1299,99") }}
+    {{ input("effective_from", "Geçerlilik tarihi", cd, ce, type="date", required=true) }}
+    {{ input("source_url", "Resmi kaynak linki", cd, ce, type="url", required=true) }}
+    {{ select("source_type", "Kaynak türü", source_type_options, cd, ce) }}
+    {{ textarea("note", "Not", cd, ce) }}
+    {% if unusual is defined %}{{ checkbox("confirm_unusual", "Tutarı resmi sayfadan kontrol ettim, doğru", cd) }}{% endif %}
+    <button type="submit" class="button button-secondary">Düzelterek onayla</button>
+  </form>
+
+  <form method="post" action="/yonetim/onay/{{ p.id }}/reddet" class="card admin-card stack">
+    {{ csrf(csrf_token) }}
+    <h2 class="section-title">Reddet</h2>
+    {{ textarea("reason", "Sebep (isteğe bağlı)", d if fk == "reject" else {}, errors if fk == "reject" else {}) }}
+    <button type="submit" class="button button-danger">Reddet</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

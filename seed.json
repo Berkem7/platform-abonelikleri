@@ -1,0 +1,3494 @@
+{
+  "_aciklama": "Platform Abonelikleri başlangıç verisi. scripts/seed.py bunu MySQL'e yükler.",
+  "_kurallar": [
+    "fiyat=null: fiyat bilinmiyor, sitede '—' gösterilir.",
+    "dogrulandi=false olan fiyatlar status='pending' olarak yüklenir, YAYINLANMAZ. Admin resmi sayfadan kontrol edip onaylar.",
+    "dogrulandi=true olanlar resmi sayfadan alınmıştır, status='approved' olarak yüklenebilir (source_type='official_page').",
+    "referans_kaynak ikincil kaynaksa sadece admin'e ipucudur, sitede kaynak olarak gösterilmez.",
+    "official_url=null olan servislerin resmi Türkiye fiyat sayfası bulunup admin onayıyla eklenecek; URL uydurulmaz.",
+    "Paket adları da resmi sayfadan doğrulanmalıdır.",
+    "ek_kategoriler (isteğe bağlı): servisin ana kategorisi dışında da listelendiği kategorilerin slug'ları."
+  ],
+  "_olusturma_tarihi": "2026-12-04",
+  "kategoriler": [
+    {
+      "slug": "yapay-zeka",
+      "name": "Yapay Zekâ",
+      "color": "#A78BFA",
+      "servisler": [
+        {
+          "slug": "chatgpt",
+          "name": "ChatGPT",
+          "initials": "CG",
+          "official_url": "https://chatgpt.com/tr-TR/pricing/",
+          "paketler": [
+            {
+              "name": "Go",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": 249.99,
+              "dogrulandi": false,
+              "referans_kaynak": "App Store Türkiye fiyatı, ikincil kaynaklardan (Ekim-Kasım 2026); App Store sayfasından doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": 999.99,
+              "dogrulandi": false,
+              "referans_kaynak": "App Store Türkiye fiyatı, ikincil kaynaklardan (Ekim-Kasım 2026); App Store sayfasından doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro 100",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": 5299.99,
+              "dogrulandi": false,
+              "referans_kaynak": "App Store Türkiye fiyatı, ikincil kaynaklardan (Ekim-Kasım 2026); App Store sayfasından doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro 200",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": 9999.99,
+              "dogrulandi": false,
+              "referans_kaynak": "App Store Türkiye fiyatı, ikincil kaynaklardan (Ekim-Kasım 2026); App Store sayfasından doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Go",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null,
+              "not": "Web fiyatı dolar; openai.com Türkiye sayfasından alınacak"
+            },
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null,
+              "not": "Web fiyatı dolar"
+            },
+            {
+              "name": "Pro 500",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ],
+          "not": "Haziran 2026'da App Store TR Plus fiyatı 499,99'dan 999,99 TL'ye çıktı (OpenTheRank). Geçmiş kayıt arşivden doğrulanacak."
+        },
+        {
+          "slug": "claude",
+          "name": "Claude",
+          "initials": "Cl",
+          "official_url": "https://claude.com/pricing",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": 999.99,
+              "dogrulandi": false,
+              "referans_kaynak": "App Store Türkiye fiyatı, ikincil kaynaklardan (Ekim-Kasım 2026); App Store sayfasından doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Max",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": 6999.99,
+              "dogrulandi": false,
+              "referans_kaynak": "App Store Türkiye fiyatı, ikincil kaynaklardan (Ekim-Kasım 2026); App Store sayfasından doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Ultra",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": 12999.99,
+              "dogrulandi": false,
+              "referans_kaynak": "App Store Türkiye fiyatı, ikincil kaynaklardan (Ekim-Kasım 2026); App Store sayfasından doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null,
+              "not": "claude.com fiyatı dolar, vergi hariç"
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "google-ai",
+          "name": "Google AI (Gemini)",
+          "initials": "Ge",
+          "official_url": "https://one.google.com/about/plans?hl=tr",
+          "paketler": [
+            {
+              "name": "Google AI Plus (400 GB)",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "dipnot": null,
+              "not": "Fiyat resmi sayfadan okunur: https://gemini.google/tr/subscriptions/?hl=tr"
+            },
+            {
+              "name": "Google AI Plus (2 TB)",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null,
+              "not": "Kaynaklar çelişiyor (199,99 / 359,99 TL); resmi sayfadan alınacak"
+            },
+            {
+              "name": "Google AI Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 869.99,
+              "dogrulandi": false,
+              "dipnot": "+ YT Lite · + Gemini Notebook · + 5 TB",
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Google AI Pro Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "dipnot": "+ YT Lite · + Gemini Notebook · + 5 TB · en fazla 4 yıl",
+              "elle_bakilir": true,
+              "kaynak_url": "https://one.google.com/ai-student?hl=tr",
+              "not": "Fiyat giriş isteyen sayfada; resmi kaynakta görülmeden yazılmaz"
+            },
+            {
+              "name": "Google AI Pro + YouTube Premium Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "dipnot": "+ YT Premium · + Gemini Notebook · + 5 TB · en fazla 4 yıl",
+              "elle_bakilir": true,
+              "kaynak_url": "https://one.google.com/ai-student?hl=tr",
+              "not": "Fiyat giriş isteyen sayfada; resmi kaynakta görülmeden yazılmaz"
+            },
+            {
+              "name": "Google AI Ultra 5x",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "dipnot": "+ YT Premium Aile · + Gemini Notebook · + 20 TB",
+              "not": "Fiyat resmi sayfadan okunur: https://gemini.google/tr/subscriptions/?hl=tr"
+            },
+            {
+              "name": "Google AI Ultra 20x",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "dipnot": "+ YT Premium Aile · + Gemini Notebook · + 30 TB",
+              "not": "Fiyat resmi sayfadan okunur: https://gemini.google/tr/subscriptions/?hl=tr"
+            }
+          ]
+        },
+        {
+          "slug": "perplexity",
+          "name": "Perplexity",
+          "initials": "Px",
+          "official_url": "https://apps.apple.com/tr/app/perplexity-ai-agent-search/id1668000334",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "midjourney",
+          "name": "Midjourney",
+          "initials": "Mj",
+          "official_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+          "paketler": [
+            {
+              "name": "Basic",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Standard",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Mega",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Basic",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Standard",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Mega",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "github-copilot",
+          "name": "GitHub Copilot",
+          "initials": "GC",
+          "official_url": "https://github.com/features/copilot/plans",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro+",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Max",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro+",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Max",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "grok",
+          "name": "Grok (X Premium)",
+          "initials": "Gr",
+          "official_url": "https://grok.com/plans",
+          "ek_kategoriler": [
+            "sosyal"
+          ],
+          "not": "X Premium, Grok ve Cursor Ekim 2026'dan beri tek abonelik (The X Subscription, docs.x.ai/x-subscription/overview). TL fiyatlar grok.com/plans sayfasında tarayıcıda görünür; sayfa verisi robots.txt'nin izin vermediği adresten geldiği için otomatik okunmaz. App Store'daki SuperGrok ürünleri eski aboneler içindir.",
+          "paketler": [
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Super",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Super",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Ultra",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Ultra",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "suno",
+          "name": "Suno",
+          "initials": "Su",
+          "official_url": "https://apps.apple.com/tr/app/suno-songs-music-maker/id6480136315",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premier",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premier",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "character-ai",
+          "name": "Character.AI",
+          "initials": "Ca",
+          "official_url": "https://apps.apple.com/tr/app/character-ai-chat-talk-text/id1671705818",
+          "paketler": [
+            {
+              "name": "c.ai+",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "c.ai+",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "poe",
+          "name": "Poe",
+          "initials": "Po",
+          "official_url": "https://apps.apple.com/tr/app/poe-fast-ai-chat/id1640745955",
+          "paketler": [
+            {
+              "name": "Basic",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Basic",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "runway",
+          "name": "Runway",
+          "initials": "Rw",
+          "official_url": "https://apps.apple.com/tr/app/runway-ai-image-video/id1665024375",
+          "paketler": [
+            {
+              "name": "Standard",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Standard",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "elevenlabs",
+          "name": "ElevenLabs",
+          "initials": "El",
+          "official_url": "https://elevenlabs.io/pricing",
+          "paketler": [
+            {
+              "name": "Starter",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Starter",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Creator",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Creator",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Creator",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dizi-film",
+      "name": "Dizi & Film",
+      "color": "#F472B6",
+      "servisler": [
+        {
+          "slug": "netflix",
+          "name": "Netflix",
+          "initials": "N",
+          "official_url": "https://help.netflix.com/tr/node/24926",
+          "paketler": [
+            {
+              "name": "Temel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 259.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Standart",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 389.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 499.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            }
+          ],
+          "not": "Önceki fiyatlar (DonanımHaber zam haberi): Temel 189,99, Standart 289,99, Premium 379,99. Geçmiş, arşivden doğrulanarak girilecek."
+        },
+        {
+          "slug": "disney-plus",
+          "name": "Disney+",
+          "initials": "D+",
+          "official_url": "https://www.disneyplus.com/tr-tr",
+          "paketler": [
+            {
+              "name": "Reklamlı",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 249.9,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamlı",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 2499.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamsız",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 449.9,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamsız",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 4499.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamsız",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamsız",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "hbo-max",
+          "name": "HBO Max",
+          "initials": "HB",
+          "official_url": "https://www.hbomax.com/tr/tr",
+          "paketler": [
+            {
+              "name": "Standart",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 229.9,
+              "dogrulandi": false,
+              "referans_kaynak": "Haber kaynakları, Kasım 2026 (~230 TL); resmi sayfadan doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Standart",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 2299.0,
+              "dogrulandi": false,
+              "referans_kaynak": "Haber kaynakları; doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Özel (4K)",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 299.9,
+              "dogrulandi": false,
+              "referans_kaynak": "Haber kaynakları, Kasım 2026 (~300 TL); doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Özel (4K)",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 2999.0,
+              "dogrulandi": false,
+              "referans_kaynak": "Haber kaynakları; doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamlı Temel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamlı Temel",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ],
+          "not": "16 Aralık 2026'dan itibaren Hepsiburada Premium'a dahil değil."
+        },
+        {
+          "slug": "exxen",
+          "name": "Exxen",
+          "initials": "Ex",
+          "official_url": "https://www.exxen.com/tr",
+          "paketler": [
+            {
+              "name": "Reklamlı",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamsız",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "tabii",
+          "name": "tabii",
+          "initials": "tb",
+          "official_url": "https://www.tabii.com/tr",
+          "paketler": [
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "gain",
+          "name": "Gain",
+          "initials": "Gn",
+          "official_url": "https://www.gain.tv",
+          "paketler": [
+            {
+              "name": "Standart",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "mubi",
+          "name": "MUBI",
+          "initials": "Mu",
+          "official_url": "https://mubi.com/tr/tr/memberships",
+          "paketler": [
+            {
+              "name": "Standart",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Standart",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "tv-plus",
+          "name": "TV+",
+          "initials": "TV",
+          "official_url": "https://tvplus.com.tr",
+          "paketler": [
+            {
+              "name": "TV+ Paketi",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "TV+ Premium x HBO Max",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "tivibu",
+          "name": "Tivibu",
+          "initials": "Ti",
+          "official_url": "https://www.tivibu.com.tr/paketler",
+          "paketler": [
+            {
+              "name": "GO Süper",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "GO Sinema",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "apple-tv-plus",
+          "name": "Apple TV+",
+          "initials": "AT",
+          "official_url": "https://www.apple.com/tr/apple-tv/",
+          "paketler": [],
+          "not": "Türkiye'de ayrı satılmıyor; iCloud+ paketlerine dahil (tv.apple.com/tr, 22 Aralık 2026)."
+        },
+        {
+          "slug": "crunchyroll",
+          "name": "Crunchyroll",
+          "initials": "Cr",
+          "official_url": "https://apps.apple.com/tr/app/crunchyroll/id329913454",
+          "paketler": [
+            {
+              "name": "Fan",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Mega Fan",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Mega Fan",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "d-smart-go",
+          "name": "D-Smart GO",
+          "initials": "DS",
+          "official_url": "https://apps.apple.com/tr/app/d-smart-go/id1108058778",
+          "paketler": [
+            {
+              "name": "Film-Dizi",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Film-Dizi",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Mega",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Mega",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "spor",
+      "name": "Spor",
+      "color": "#34D399",
+      "servisler": [
+        {
+          "slug": "bein-connect",
+          "name": "beIN CONNECT",
+          "initials": "bC",
+          "official_url": "https://www.beinconnect.com.tr",
+          "paketler": [
+            {
+              "name": "Taraftar (12 ay taahhütlü)",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Yıldız Dolu (12 ay taahhütlü)",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "tod",
+          "name": "TOD",
+          "initials": "TD",
+          "official_url": "https://www.tod.tv",
+          "paketler": [
+            {
+              "name": "Süper Lig paketi",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Spor Dünyası",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Spor Dünyası",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "s-sport-plus",
+          "name": "S Sport Plus",
+          "initials": "SS",
+          "official_url": "https://www.ssportplus.com/hemen-uye-ol/",
+          "paketler": [
+            {
+              "name": "Aylık",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Yıllık",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "exxen-spor",
+          "name": "Exxen Spor",
+          "initials": "ES",
+          "official_url": "https://www.exxen.com/tr",
+          "paketler": [
+            {
+              "name": "Reklamlı Exxen + Spor",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamsız Exxen + Spor",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "strava",
+          "name": "Strava",
+          "initials": "St",
+          "official_url": "https://www.strava.com/pricing",
+          "ek_kategoriler": [
+            "saglik-fitness"
+          ],
+          "paketler": [
+            {
+              "name": "Strava",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Strava",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Strava",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Strava",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "nba-league-pass",
+          "name": "NBA League Pass",
+          "initials": "NB",
+          "official_url": "https://www.nba.com/league-pass-purchase",
+          "paketler": [
+            {
+              "name": "League Pass",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "League Pass Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "muzik",
+      "name": "Müzik",
+      "color": "#FBBF24",
+      "servisler": [
+        {
+          "slug": "spotify",
+          "name": "Spotify",
+          "initials": "S",
+          "official_url": "https://www.spotify.com/tr/premium/",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 115.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Duo",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 159.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 199.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 60.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "youtube-premium",
+          "name": "YouTube Premium",
+          "initials": "YT",
+          "official_url": "https://www.youtube.com/premium",
+          "paketler": [
+            {
+              "name": "Premium Lite",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 79.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 119.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 239.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 79.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Bireysel",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "apple-music",
+          "name": "Apple Music",
+          "initials": "AM",
+          "official_url": "https://www.apple.com/tr/apple-music/",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 89.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 149.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 49.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "fizy",
+          "name": "fizy",
+          "initials": "fz",
+          "official_url": "https://fizy.com/neden-premium/",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Duo",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "deezer",
+          "name": "Deezer",
+          "initials": "Dz",
+          "official_url": "https://www.deezer.com/tr/offers",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Duo",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "muud",
+          "name": "Muud",
+          "initials": "Mu",
+          "official_url": "https://www.muud.com.tr/",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Öğrenci",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Duo",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Bireysel",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "oyun",
+      "name": "Oyun",
+      "color": "#60A5FA",
+      "servisler": [
+        {
+          "slug": "ps-plus",
+          "name": "PlayStation Plus",
+          "initials": "PS",
+          "official_url": "https://www.playstation.com/tr-tr/ps-plus/",
+          "paketler": [
+            {
+              "name": "Essential",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 400.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Essential",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 2890.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Extra",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 600.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Deluxe",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 710.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Extra",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Deluxe",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "xbox-game-pass",
+          "name": "Xbox Game Pass",
+          "initials": "XB",
+          "official_url": "https://www.xbox.com/tr-TR/xbox-game-pass",
+          "paketler": [
+            {
+              "name": "Essential",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 269.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 409.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "PC Game Pass",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 419.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Ultimate",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 529.0,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "nintendo-switch-online",
+          "name": "Nintendo Switch Online",
+          "initials": "NS",
+          "official_url": "https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Nintendo-eShop-and-Theme-Shop-Availability-In-Our-Region-1379026.html",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Genişletme Paketi",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "ea-play",
+          "name": "EA Play",
+          "initials": "EA",
+          "official_url": "https://www.ea.com/tr-tr/ea-play",
+          "paketler": [
+            {
+              "name": "EA Play",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "EA Play",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "EA Play Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "EA Play Pro",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "apple-arcade",
+          "name": "Apple Arcade",
+          "initials": "AA",
+          "official_url": "https://www.apple.com/tr/apple-arcade/",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "google-play-pass",
+          "name": "Google Play Pass",
+          "initials": "GP",
+          "official_url": "https://play.google.com/about/pass/",
+          "paketler": [
+            {
+              "name": "Aylık",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Yıllık",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ],
+          "not": "Türkiye'de kullanılamıyor (play.google.com/store/pass, 22 Aralık 2026)."
+        },
+        {
+          "slug": "geforce-now",
+          "name": "GeForce NOW (GAME+)",
+          "initials": "GN",
+          "official_url": "https://gameplus.com.tr/gfn/paketler",
+          "paketler": [
+            {
+              "name": "Performance",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Performance",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Ultimate",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Ultimate",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "ubisoft-plus",
+          "name": "Ubisoft+ (GAME+)",
+          "initials": "U+",
+          "official_url": "https://gameplus.com.tr/ubisoft/paketler",
+          "paketler": [
+            {
+              "name": "Classics",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bulut-depolama",
+      "name": "Bulut Depolama",
+      "color": "#38BDF8",
+      "servisler": [
+        {
+          "slug": "icloud-plus",
+          "name": "iCloud+",
+          "initials": "iC",
+          "official_url": "https://support.apple.com/tr-tr/108047",
+          "paketler": [
+            {
+              "name": "50 GB",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 49.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Apple resmi destek sayfası",
+              "referans_tarih": "2026-09-29"
+            },
+            {
+              "name": "200 GB",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 169.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Apple resmi destek sayfası",
+              "referans_tarih": "2026-09-29"
+            },
+            {
+              "name": "2 TB",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 549.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Apple resmi destek sayfası",
+              "referans_tarih": "2026-09-29"
+            },
+            {
+              "name": "6 TB",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 1699.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Apple resmi destek sayfası",
+              "referans_tarih": "2026-09-29"
+            },
+            {
+              "name": "12 TB",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 3399.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Apple resmi destek sayfası",
+              "referans_tarih": "2026-09-29"
+            }
+          ]
+        },
+        {
+          "slug": "google-one",
+          "name": "Google One",
+          "initials": "G1",
+          "official_url": "https://one.google.com/about/plans?hl=tr",
+          "paketler": [
+            {
+              "name": "Basic (100 GB)",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 84.99,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "2 TB",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "dropbox",
+          "name": "Dropbox",
+          "initials": "Db",
+          "official_url": "https://www.dropbox.com/plans",
+          "paketler": [
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "lifebox",
+          "name": "lifebox",
+          "initials": "lb",
+          "official_url": "https://mylifebox.com/tr/",
+          "paketler": [
+            {
+              "name": "250 GB",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "2,5 TB",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "verimlilik",
+      "name": "Verimlilik",
+      "color": "#94A3B8",
+      "servisler": [
+        {
+          "slug": "microsoft-365",
+          "name": "Microsoft 365",
+          "initials": "M3",
+          "official_url": "https://www.microsoft.com/tr-tr/microsoft-365/buy/compare-all-microsoft-365-products",
+          "paketler": [
+            {
+              "name": "Temel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 76.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            },
+            {
+              "name": "Temel",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 779.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            },
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 329.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            },
+            {
+              "name": "Bireysel",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 3299.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 409.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            },
+            {
+              "name": "Aile",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 4099.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            },
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 719.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            },
+            {
+              "name": "Premium",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 7199.99,
+              "dogrulandi": true,
+              "referans_kaynak": "Microsoft resmi mağaza sayfası",
+              "referans_tarih": "2026-12"
+            }
+          ],
+          "not": "Sayfada JSON-LD var (priceCurrency TRY): okuyucu bunu kullanmalı."
+        },
+        {
+          "slug": "apple-one",
+          "name": "Apple One",
+          "initials": "A1",
+          "official_url": "https://www.apple.com/tr/",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ],
+          "not": "Türkiye'de satılmıyor (tv.apple.com/tr, 22 Aralık 2026)."
+        },
+        {
+          "slug": "canva",
+          "name": "Canva",
+          "initials": "Cv",
+          "official_url": "https://www.canva.com/tr_tr/",
+          "ek_kategoriler": [
+            "fotograf-video"
+          ],
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Takımlar",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Business",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Business",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "adobe-cc",
+          "name": "Adobe Creative Cloud",
+          "initials": "Ad",
+          "official_url": "https://www.adobe.com/tr/creativecloud/plans.html",
+          "ek_kategoriler": [
+            "fotograf-video"
+          ],
+          "paketler": [
+            {
+              "name": "Fotoğrafçılık",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Creative Cloud Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "notion",
+          "name": "Notion",
+          "initials": "No",
+          "official_url": "https://www.notion.com/pricing",
+          "paketler": [
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Business",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Business",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Business",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Business",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "capcut",
+          "name": "CapCut",
+          "initials": "CC",
+          "official_url": "https://www.capcut.com/tr-tr/pricing",
+          "ek_kategoriler": [
+            "fotograf-video"
+          ],
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "zoom",
+          "name": "Zoom",
+          "initials": "Zo",
+          "official_url": "https://apps.apple.com/tr/app/zoom-workplace/id546505307",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "grammarly",
+          "name": "Grammarly",
+          "initials": "Gr",
+          "official_url": "https://www.grammarly.com/plans",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "todoist",
+          "name": "Todoist",
+          "initials": "To",
+          "official_url": "https://apps.apple.com/tr/app/todoist-to-do-list-calendar/id572688855",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "goodnotes",
+          "name": "Goodnotes",
+          "initials": "Gn",
+          "official_url": "https://apps.apple.com/tr/app/goodnotes-ai-notes-docs-pdf/id1444383602",
+          "paketler": [
+            {
+              "name": "Essential",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "e-ticaret",
+      "name": "E-ticaret & Teslimat",
+      "color": "#FB923C",
+      "servisler": [
+        {
+          "slug": "amazon-prime",
+          "name": "Amazon Prime",
+          "initials": "AP",
+          "official_url": "https://www.amazon.com.tr/prime",
+          "ek_kategoriler": [
+            "dizi-film"
+          ],
+          "paketler": [
+            {
+              "name": "Prime",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 69.9,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            },
+            {
+              "name": "Reklamsız Prime Video eklentisi",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 59.9,
+              "dogrulandi": false,
+              "referans_kaynak": "ShiftDelete derlemesi, 2 Kasım 2026 (ikincil kaynak, resmi sayfadan doğrulanacak)",
+              "referans_tarih": null
+            }
+          ],
+          "not": "Prime Video dahil; Dizi & Film kategorisinde de listelenir."
+        },
+        {
+          "slug": "hepsiburada-premium",
+          "name": "Hepsiburada Premium",
+          "initials": "HP",
+          "official_url": "https://www.hepsiburada.com/premium",
+          "paketler": [
+            {
+              "name": "Aylık",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 69.9,
+              "dogrulandi": false,
+              "referans_kaynak": "Haber kaynakları, 23 Şubat 2026 zammı; resmi sayfadan doğrulanacak",
+              "referans_tarih": null
+            },
+            {
+              "name": "Yıllık",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": 539.0,
+              "dogrulandi": false,
+              "referans_kaynak": "Haber kaynakları (538/539 TL çelişkili); doğrulanacak",
+              "referans_tarih": null
+            }
+          ],
+          "not": "Önceki fiyat 49,90 TL aylık, 360 TL yıllık (23 Şubat 2026 öncesi)."
+        },
+        {
+          "slug": "trendyol-plus",
+          "name": "Trendyol Plus",
+          "initials": "TY",
+          "official_url": "https://ty-plus.trendyol.com/",
+          "paketler": [
+            {
+              "name": "Aylık",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null,
+              "not": "Şubat 2026'da 75 TL olarak geçiyor; güncel değil, doğrulanacak"
+            }
+          ]
+        },
+        {
+          "slug": "uber-one",
+          "name": "Uber One",
+          "initials": "U1",
+          "official_url": "https://www.uber.com/tr/tr/uber-one/",
+          "paketler": [
+            {
+              "name": "Uber One",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Uber One",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "egitim-kitap",
+      "name": "Eğitim & Kitap",
+      "color": "#F87171",
+      "servisler": [
+        {
+          "slug": "duolingo",
+          "name": "Duolingo",
+          "initials": "Du",
+          "official_url": "https://www.duolingo.com",
+          "paketler": [
+            {
+              "name": "Super Aile",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "storytel",
+          "name": "Storytel",
+          "initials": "St",
+          "official_url": "https://www.storytel.com/tr",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "babbel",
+          "name": "Babbel",
+          "initials": "Bb",
+          "official_url": "https://start.babbel.com/en/prices",
+          "paketler": [
+            {
+              "name": "Tüm Diller",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "coursera-plus",
+          "name": "Coursera Plus",
+          "initials": "Co",
+          "official_url": "https://www.coursera.org/courseraplus",
+          "paketler": [
+            {
+              "name": "Coursera Plus",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Coursera Plus",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Coursera Plus",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "USD",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sosyal",
+      "name": "Sosyal & İletişim",
+      "color": "#22D3EE",
+      "servisler": [
+        {
+          "slug": "x-premium",
+          "name": "X Premium",
+          "initials": "X",
+          "official_url": "https://help.x.com/tr/using-x/x-premium",
+          "paketler": [
+            {
+              "name": "Basic",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium+",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ],
+          "not": "22 Aralık 2026: yeni abonelere satılmıyor, yerine The X Subscription geldi (bkz. grok). Sadece eski aboneler bu fiyatlarla devam ediyor; sitede pasif."
+        },
+        {
+          "slug": "linkedin-premium",
+          "name": "LinkedIn Premium",
+          "initials": "Li",
+          "official_url": "https://premium.linkedin.com/careers/career",
+          "paketler": [
+            {
+              "name": "Career",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Career",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "discord-nitro",
+          "name": "Discord Nitro",
+          "initials": "Dn",
+          "official_url": "https://discord.com/nitro",
+          "paketler": [
+            {
+              "name": "Nitro Basic",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Nitro",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "telegram-premium",
+          "name": "Telegram Premium",
+          "initials": "Tg",
+          "official_url": "https://apps.apple.com/tr/app/telegram-messenger/id686449807",
+          "paketler": [
+            {
+              "name": "Aylık",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Yıllık",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "snapchat-plus",
+          "name": "Snapchat+",
+          "initials": "Sc",
+          "official_url": "https://apps.apple.com/tr/app/snapchat/id447188370",
+          "paketler": [
+            {
+              "name": "Aylık",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "meta-verified",
+          "name": "Meta Verified",
+          "initials": "MV",
+          "official_url": "https://apps.apple.com/tr/app/instagram/id389801252",
+          "paketler": [
+            {
+              "name": "Standard",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "saglik-fitness",
+      "name": "Sağlık & Fitness",
+      "color": "#A3E635",
+      "servisler": [
+        {
+          "slug": "myfitnesspal",
+          "name": "MyFitnessPal",
+          "initials": "MF",
+          "official_url": "https://www.myfitnesspal.com/tr/premium",
+          "paketler": [
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "yearly",
+              "channel": "web",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "meditopia",
+          "name": "Meditopia",
+          "initials": "Me",
+          "official_url": "https://apps.apple.com/tr/app/meditopia-sleep-meditation/id1190294015",
+          "paketler": [
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "diyetkolik",
+          "name": "Diyetkolik",
+          "initials": "Di",
+          "official_url": "https://apps.apple.com/tr/app/diyetkolik-kalori-hesaplama/id558076089",
+          "paketler": [
+            {
+              "name": "Premium",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Premium",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "hevy",
+          "name": "Hevy",
+          "initials": "He",
+          "official_url": "https://apps.apple.com/tr/app/hevy-gym-tracker-workout-log/id1458862350",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fotograf-video",
+      "name": "Fotoğraf & Video",
+      "color": "#E879F9",
+      "servisler": [
+        {
+          "slug": "inshot",
+          "name": "InShot",
+          "initials": "In",
+          "official_url": "https://apps.apple.com/tr/app/inshot-ai-video-editor/id997362197",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "picsart",
+          "name": "Picsart",
+          "initials": "Pi",
+          "official_url": "https://apps.apple.com/tr/app/picsart-ai-photo-editor-video/id587366035",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "vsco",
+          "name": "VSCO",
+          "initials": "Vs",
+          "official_url": "https://apps.apple.com/tr/app/vsco-photo-editor/id588013838",
+          "paketler": [
+            {
+              "name": "Plus",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Plus",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "beautyplus",
+          "name": "BeautyPlus",
+          "initials": "BP",
+          "official_url": "https://apps.apple.com/tr/app/beautyplus-selfie-photo-editor/id622434129",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "vn",
+          "name": "VN Video Editör",
+          "initials": "VN",
+          "official_url": "https://apps.apple.com/tr/app/vn-photo-video-editor/id1343581380",
+          "paketler": [
+            {
+              "name": "Pro",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Pro",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guvenlik",
+      "name": "Güvenlik & Gizlilik",
+      "color": "#2DD4BF",
+      "servisler": [
+        {
+          "slug": "getcontact",
+          "name": "Getcontact",
+          "initials": "Gc",
+          "official_url": "https://apps.apple.com/tr/app/getcontact-spam-caller-id/id1010631459",
+          "paketler": [
+            {
+              "name": "Premium",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "1password",
+          "name": "1Password",
+          "initials": "1P",
+          "official_url": "https://apps.apple.com/tr/app/1password-password-manager/id1511601750",
+          "paketler": [
+            {
+              "name": "Bireysel",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Bireysel",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "adguard",
+          "name": "AdGuard",
+          "initials": "Ad",
+          "official_url": "https://apps.apple.com/tr/app/adguard-ad-blocker-for-safari/id1047223162",
+          "paketler": [
+            {
+              "name": "Kişisel",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Kişisel",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Aile",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        },
+        {
+          "slug": "bitdefender",
+          "name": "Bitdefender",
+          "initials": "Bd",
+          "official_url": "https://apps.apple.com/tr/app/bitdefender-mobile-security/id1255893012",
+          "paketler": [
+            {
+              "name": "Mobile Security",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Mobile Security",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Total Security",
+              "period": "monthly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            },
+            {
+              "name": "Total Security",
+              "period": "yearly",
+              "channel": "app_store",
+              "currency": "TRY",
+              "fiyat": null,
+              "dogrulandi": false,
+              "referans_kaynak": null,
+              "referans_tarih": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

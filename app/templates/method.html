@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Fiyatlar nereden geliyor? — {{ site_name }}{% endblock %}
+{% block description %}Abonelik fiyatlarının nereden alındığı, ne sıklıkla kontrol edildiği ve nasıl onaylandığı.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ url_for('method_page') }}">{% endblock %}
+
+{% block content %}
+<article class="prose">
+  <h1>Fiyatlar nereden geliyor?</h1>
+  <p>Sitedeki her fiyatın resmi bir kaynağı vardır. Servis sayfalarındaki "Kaynak" linkinden kendiniz de bakabilirsiniz.</p>
+
+  <h2>Kaynaklarımız</h2>
+  <ul>
+    <li>Servisin kendi Türkiye fiyat sayfası.</li>
+    <li>App Store Türkiye sayfası. Uygulamadan alınan abonelik web'dekinden farklı olabildiği için ayrı satırda gösterilir.</li>
+    <li>Şirketin resmi duyuruları ve raporları.</li>
+    <li>Resmi sayfaların Internet Archive'daki kopyaları: eski fiyatlar için ve sayfası programlara kapalı olan servislerde güncel fiyat için. İkinci durumda servis sayfasında kopyanın günü yazar.</li>
+  </ul>
+  <p>Haber sitelerindeki, forumlardaki ve karşılaştırma sitelerindeki fiyatları kullanmayız. Bir zam haberi çıkarsa bu bize sadece resmi sayfaya bakmamız gerektiğini söyler.</p>
+
+  <h2>Ne sıklıkla kontrol ediliyor?</h2>
+  <p>Otomatik okunabilen fiyatlara her gün şu saatlerde bakılması planlanır: {{ check_times | join(" ve ") }}. Sayfası programlara kapalı olan serviste resmi sayfanın Internet Archive'daki en yeni kopyasına bakılır; bu kopya birkaç gün geriden gelebilir. Her servis sayfasında son kontrol tarihi yazar.</p>
+
+  <h2>Fiyat nasıl yayınlanıyor?</h2>
+  <p>Değişen fiyat kendiliğinden yayınlanmaz. Yeni fiyatın iki ayrı kontrolde aynı çıkması gerekir. Sonra bir kişi resmi kaynakla karşılaştırır ve onaylar. Kampanya, deneme süresi ve "ilk ay" fiyatlarını yazmayız.</p>
+
+  <h2>En son fiyat tarihi ne demek?</h2>
+  <p>En son fiyat tarihi, son zammın tarihidir. Hiç zam gelmediyse paketin o fiyatla çıktığı tarih yazar. Gün yazıyorsa o günü resmi sayfadan veya zammı duyuran haberlerden doğruladık. Haberleri sadece tarih için kullanırız; fiyatın kendisi her zaman resmi kaynaktandır. Kesin günü bulamadıysak sadece ayı yazarız: bu, yeni fiyatın resmi kaynakta ilk görüldüğü aydır; değişim ondan biraz önce olmuş olabilir. Zam da çıkış tarihi de bulunamadıysa fiyatı resmi sayfada gördüğümüz en eski ay yazar. Hiçbirini bilmiyorsak "—" yazar.</p>
+
+  <h2>"—" ne demek?</h2>
+  <p>Fiyat yerinde yazıyorsa o paketin fiyatını resmi kaynaktan doğrulayamadık demektir. Tahmini fiyat yazmayız.</p>
+
+  <h2>Servisler neye göre sıralanıyor?</h2>
+  <p>Kategori sayfalarında en popülerden en aza doğru sıralarız. Bu sıra kesin bir ölçüm değildir; Türkiye'deki bilinirliğe ve App Store'daki oy sayılarına bakarak hazırladık.</p>
+
+  <h2>Logolar kime ait?</h2>
+  <p>Logolar ve marka adları sahiplerine aittir. Sadece hangi servisten söz edildiğini göstermek için kullanılır; bu sitenin o şirketlerle bir bağlantısı yoktur.</p>
+
+  <h2>Yanlış bir fiyat mı gördünüz?</h2>
+  <p><a href="{{ url_for('report_page') }}">Bize bildirin</a>, resmi sayfadan yeniden kontrol edelim.</p>
+</article>
+{% endblock %}

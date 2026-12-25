@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, category_dot, change_badge, channel_tag, extras, period_tag, price %}
+
+{% block title %}{{ service.name }} Üyelik Ücreti {{ today | ay_yil }} — Güncel TL Fiyatları{% endblock %}
+{% block description %}{{ meta_description }}{% endblock %}
+{% block head %}
+  <link rel="canonical" href="{{ site_url }}{{ url_for('service_page', slug=service.slug) }}">
+  {% if chart.series %}
+  <script src="{{ url_for('static', path='vendor/chart.js/chart.umd.min.js') }}" defer></script>
+  <script src="{{ url_for('static', path='js/service-chart.js') }}" defer></script>
+  {% endif %}
+{% endblock %}
+
+{% macro offer(pp) %}
+{% set prev = pp.previous %}
+<li class="offer-cell">
+  <div class="offer glow{% if pp is sameas best %} is-best{% endif %}">
+    {% if pp is sameas best %}<span class="tile-flag">En ucuz aylık</span>{% endif %}
+    <div class="offer-main">
+      <p class="offer-tags">{{ period_tag(pp.plan.period) }} {{ channel_tag(pp.plan.channel) }}</p>
+      <p class="tile-price offer-price">{{ price(pp, tag=false) }}</p>
+    </div>
+    <dl class="offer-facts">
+      <div><dt>Önceki fiyat</dt><dd>{% if prev %}<span class="old-price">{{ prev.amount | money(prev.currency) }}</span> {{ change_badge(pp.last_pct) }}{% else %}<span class="muted">kayıt yok</span>{% endif %}</dd></div>
+      <div><dt>En son fiyat tarihi</dt><dd>{{ (pp.current | zamanlama if pp.current) or "—" }}</dd></div>
+    </dl>
+    {% if pp.current and pp.current.source_url %}
+    <a class="offer-source" href="{{ pp.current.source_url }}" target="_blank" rel="nofollow noopener noreferrer">Resmi kaynak <span aria-hidden="true">↗</span><span class="visually-hidden"> {{ pp.plan.name }}, {{ pp.plan.period | donem_adi }}, {{ pp.plan.channel | kanal }} (yeni sekmede açılır)</span></a>
+    {% elif pp.plan.manual_check and pp.plan.source_url %}
+    <a class="offer-source" href="{{ pp.plan.source_url }}" target="_blank" rel="nofollow noopener noreferrer">Resmi sayfa <span aria-hidden="true">↗</span><span class="visually-hidden"> {{ pp.plan.name }} (giriş ister, yeni sekmede açılır)</span></a>
+    {% endif %}
+  </div>
+</li>
+{% endmacro %}
+
+{% macro package_box(package, number) %}
+<section class="pack units-{{ [package.offers | length, 4] | min }}" aria-labelledby="paket-{{ number }}">
+  <div class="pack-head">
+    <h3 id="paket-{{ number }}">{{ package.name }}</h3>
+    {% if package.is_addon %}<span class="pack-note">Tek başına alınmaz, üyeliğe eklenir</span>{% endif %}
+    {{ extras(package.note) }}
+  </div>
+  <ul class="offers">
+    {% for pp in package.offers %}{{ offer(pp) }}{% endfor %}
+  </ul>
+</section>
+{% endmacro %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Konum">
+  <a href="{{ url_for('home') }}">Ana sayfa</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ url_for('category_page', slug=service.category.slug) }}">{{ service.category.name }}</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ service.name }}</span>
+</nav>
+
+{% set logo = logo_url(service.slug) %}
+<div class="service-hero">
+  {% if logo %}<img class="panel-aura" src="{{ logo }}" alt="" width="128" height="128" decoding="async">{% endif %}
+  <div class="service-hero-top">
+    {{ avatar(service, "avatar-lg") }}
+    <div class="service-hero-title">
+      <h1>{{ service.name }} fiyatları</h1>
+      <p class="card-sub">{{ category_dot(service.category) }} {{ service.category.name }}</p>
+    </div>
+    {% if service.official_url %}
+    <a class="button button-secondary" href="{{ service.official_url }}" target="_blank" rel="nofollow noopener noreferrer">Resmi sayfa<span class="visually-hidden"> (yeni sekmede açılır)</span> <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </div>
+  <div class="info-boxes">
+    <div class="info-box">
+      <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM8.3 12.2l2.6 2.6 4.9-5.3"/></svg></span>
+      <div>
+        <p class="info-label">Son kontrol</p>
+        <p class="info-value">{% if last_check %}{{ last_check | kontrol_gunu }}{% elif manual_check %}{{ manual_check | kontrol_gunu }}{% else %}henüz yapılmadı{% endif %}</p>
+        {% if manual_check and not last_check %}<p class="cell-note">elle bakıldı</p>
+        {% elif copy_day %}<p class="cell-note">web fiyatları resmi sayfanın {{ copy_day }} kopyasından</p>{% endif %}
+      </div>
+    </div>
+    <div class="info-box">
+      <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 5.5h13a1.5 1.5 0 0 1 1.5 1.5v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5V7a1.5 1.5 0 0 1 1.5-1.5zM4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
+      <div>
+        <p class="info-label">En son fiyat tarihi</p>
+        <p class="info-value">{{ summary.timing_text or "—" }}</p>
+      </div>
+    </div>
+    <div class="info-box">
+      <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.5 3.5H20V11l-8.7 8.7a1.7 1.7 0 0 1-2.4 0l-5.1-5.1a1.7 1.7 0 0 1 0-2.4zM16 8h.01"/></svg></span>
+      <div>
+        <p class="info-label">En ucuz paket</p>
+        {% if summary.headline %}
+        <p class="info-value">{{ summary.headline.current.amount | money(summary.headline.current.currency) }} {{ period_tag(summary.headline.plan.period) }}</p>
+        <p class="cell-note">{{ summary.headline.plan.name }}{% if summary.headline.plan.channel != "web" %} · {{ summary.headline.plan.channel | kanal }}{% endif %}</p>
+        {% else %}
+        <p class="info-value">—</p>
+        <p class="cell-note">veri bekleniyor</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if announcements %}
+<section class="announcement" aria-labelledby="duyuru-baslik">
+  <h2 id="duyuru-baslik" class="section-title">Duyurulan zam</h2>
+  <ul class="announcement-list">
+    {% for a in announcements %}
+    <li>
+      <strong>{{ a.plan.name }} · {{ a.plan.period | donem_adi }}</strong>:
+      {{ a.effective_date | tarih }} tarihinden itibaren <span class="price-inline">{{ a.new_amount | money(a.plan.currency) }}</span>
+      · <a href="{{ a.source_url }}" target="_blank" rel="nofollow noopener noreferrer">Resmi duyuru<span class="visually-hidden"> (yeni sekmede açılır)</span></a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="cell-note">Yürürlük tarihinde resmi sayfadan kontrol edilip fiyat güncellenecek.</p>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="paketler-baslik">
+  <h2 id="paketler-baslik" class="section-title">Paketler ve fiyatlar</h2>
+  {% set ns = namespace(number=0) %}
+  {% for row in package_rows %}
+  <div class="pack-row">
+    {% for package in row %}{% set ns.number = ns.number + 1 %}{{ package_box(package, ns.number) }}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-note">Bu servis için tanımlı paket yok.</p>
+  {% endfor %}
+</section>
+
+{% if tax_excluded %}
+<p class="usd-note">Resmi sayfa bu fiyatları vergi hariç gösteriyor; ödeme adımında toplam daha yüksek olabilir.</p>
+{% endif %}
+{% if has_usd %}
+<p class="usd-note">Dolar fiyatlı paketlerde ödeme dolar üzerinden alınır; TL karşılığı kura göre değişir.</p>
+{% endif %}
+
+<section class="section" aria-labelledby="gecmis-baslik">
+  <h2 id="gecmis-baslik" class="section-title">Fiyat geçmişi</h2>
+  {% if chart.series %}
+  <div class="card chart-card">
+    <div class="chip-row" role="group" aria-label="Paket seçin">
+      {% for s in chart.series %}
+      <button type="button" class="chip" data-plan="{{ s.id }}" aria-pressed="{{ 'true' if s.id == chart.selected else 'false' }}">{{ s.name }} {{ period_tag(s.period) }}</button>
+      {% endfor %}
+    </div>
+    <div class="chart-box">
+      <canvas id="price-chart" role="img" aria-label="Seçili paketin onaylı fiyat geçmişi grafiği"></canvas>
+    </div>
+    <details class="history-details">
+      <summary>Fiyat geçmişini tablo olarak göster</summary>
+      {% for pp in summary.plans if pp.history %}
+      <h3 class="history-title">{{ pp.plan.name }}{% if pp.plan.channel != "web" %} · {{ pp.plan.channel | kanal }}{% endif %} {{ period_tag(pp.plan.period) }}</h3>
+      <ul class="history-list">
+        {% for point in pp.history | reverse %}
+        <li><span>{{ point | kayit_tarihi }}</span> <span class="price-inline">{{ point.amount | money(point.currency) }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </details>
+  </div>
+  <script type="application/json" id="chart-data">{{ chart | tojson }}</script>
+  {% else %}
+  <p class="empty-note">Bu servis için henüz onaylı fiyat geçmişi yok.</p>
+  {% endif %}
+</section>
+
+<div class="service-actions">
+  <a class="button" href="/alarm?servis={{ service.slug | urlencode }}">Zam gelince haber ver</a>
+  <a class="text-link" href="/bildir?servis={{ service.slug | urlencode }}">Fiyat yanlış mı? Bildir</a>
+</div>
+{% endblock %}

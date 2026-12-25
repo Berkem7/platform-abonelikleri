@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Türkiye'deki dijital aboneliklerin güncel TL fiyatları, fiyat geçmişi ve zamları. Fiyatlar servislerin resmi sayfalarından alınır.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site_name }}">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  {# Tema CSS'ten önce ayarlanır: sayfa yüklenirken yanıp sönmez #}
+  <script src="{{ url_for('static', path='js/theme-init.js') }}"></script>
+  <link rel="preload" href="{{ url_for('static', path='fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="{{ url_for('static', path='icon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('category_colors') }}">
+  <script src="{{ url_for('static', path='js/theme.js') }}" defer></script>
+  <script src="{{ url_for('static', path='js/search.js') }}" defer></script>
+  <script src="{{ url_for('static', path='js/effects.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M12 19v-8M19 19V5"/></svg></span>{{ site_name }}</a>
+      <nav class="main-nav" aria-label="Ana menü">
+        {% for endpoint, label, icon in [("my_subscriptions_page", "Aboneliklerim", "M4 6.5l1.5 1.5L8 5M4 16.5 5.5 18 8 15M12 7h8M12 17h8"), ("increases_page", "Son zamlar", "M3 17l6-6 4 4 8-8M15 7h6v6"), ("compare_page", "Karşılaştır", "M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7")] %}
+        {% set href = url_for(endpoint) %}
+        <a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}{% if loop.first %} class="nav-highlight"{% endif %}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <form class="search" role="search" action="{{ url_for('search_page') }}" method="get">
+        <label class="visually-hidden" for="arama">Servis ara</label>
+        <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search-input" id="arama" name="q" type="search" placeholder="Servis ara…" maxlength="100" autocomplete="off"
+               value="{{ query | default('') }}"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="arama-onerileri"
+               data-api="{{ url_for('services_list') }}">
+        <ul class="search-suggestions" id="arama-onerileri" role="listbox" aria-label="Öneriler" hidden></ul>
+      </form>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="icerik" class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-notice">Fiyatlar servislerin resmi sayfalarından alınır. Ödeme yapmadan önce güncel fiyatı resmi sitede kontrol edin.</p>
+      <p class="footer-meta">{{ site_name }} · <a href="{{ url_for('alert_page') }}">Fiyat alarmı</a> · <a href="{{ url_for('report_page') }}">Yanlış fiyat bildir</a> · <a href="{{ url_for('method_page') }}">Fiyatlar nereden geliyor?</a> · <a href="{{ url_for('privacy_page') }}">Gizlilik</a></p>
+    </div>
+  </footer>
+</body>
+</html>

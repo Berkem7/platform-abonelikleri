@@ -1,0 +1,12 @@
+{% macro plan_select(plans, selected, errors, name="plan_id") -%}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="f-{{ name }}">Paket <span aria-hidden="true">*</span></label>
+  <select class="select" id="f-{{ name }}" name="{{ name }}" required>
+    <option value="">Seçin</option>
+    {% for plan in plans %}
+    <option value="{{ plan.id }}"{% if (selected | string) == (plan.id | string) %} selected{% endif %}>{{ plan.service.name }} — {{ plan.name }} · {{ plan.period | donem_adi }} · {{ plan.channel | kanal }} · {{ plan.currency }}{% if not plan.is_active %} (pasif){% endif %}</option>
+    {% endfor %}
+  </select>
+  {% if errors.get(name) %}<p class="field-error">{{ errors[name] }}</p>{% endif %}
+</div>
+{%- endmacro %}

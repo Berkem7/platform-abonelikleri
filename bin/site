@@ -1,0 +1,69 @@
+#!/bin/zsh
+# Web sunucusunu ve işçi sürecini yönetir (macOS LaunchAgent).
+# Kullanım: bin/site baslat | durdur | yeniden | durum | log  [web | isci]   (hedef yazılmazsa ikisi birden)
+set -u
+DOMAIN="gui/$(id -u)"
+LOG_DIR="$HOME/Library/Logs/PlatformAbonelikleri"
+URL="http://127.0.0.1:8000"
+
+# hedef → LaunchAgent adı (scripts/launchagents.py ile aynı)
+typeset -A NAMES=(web web isci worker)
+typeset -A TITLES=(web "Web sunucusu" isci "İşçi süreci")
+
+case "${2:-hepsi}" in
+  web|isci) TARGETS=("$2") ;;
+  hepsi) TARGETS=(web isci) ;;
+  *) echo "Hedef web veya isci olmalı."; exit 1 ;;
+esac
+
+label() { echo "com.platformabonelikleri.${NAMES[$1]}"; }
+plist() { echo "$HOME/Library/LaunchAgents/$(label "$1").plist"; }
+calisiyor_mu() { launchctl print "$DOMAIN/$(label "$1")" >/dev/null 2>&1; }
+kurulu_mu() {
+  [[ -f "$(plist "$1")" ]] && return 0
+  echo "${TITLES[$1]}: LaunchAgent kurulu değil. Önce: .venv/bin/python -m scripts.launchagents kur ${NAMES[$1]}"
+  return 1
+}
+
+case "${1:-}" in
+  baslat)
+    for t in $TARGETS; do
+      kurulu_mu "$t" || continue
+      if calisiyor_mu "$t"; then launchctl kickstart "$DOMAIN/$(label "$t")"; else launchctl bootstrap "$DOMAIN" "$(plist "$t")"; fi
+      echo "${TITLES[$t]} başlatıldı."
+    done
+    ;;
+  durdur)
+    # Bir sonraki oturum açılışında yine kendiliğinden başlar
+    for t in $TARGETS; do
+      if calisiyor_mu "$t"; then launchctl bootout "$DOMAIN/$(label "$t")" && echo "${TITLES[$t]} durduruldu."; else echo "${TITLES[$t]} zaten çalışmıyor."; fi
+    done
+    ;;
+  yeniden)
+    for t in $TARGETS; do
+      kurulu_mu "$t" || continue
+      if calisiyor_mu "$t"; then launchctl kickstart -k "$DOMAIN/$(label "$t")"; else launchctl bootstrap "$DOMAIN" "$(plist "$t")"; fi
+      echo "${TITLES[$t]} yeniden başlatıldı (kod ve .env değişiklikleri okundu)."
+    done
+    ;;
+  durum)
+    for t in $TARGETS; do
+      echo "${TITLES[$t]}:"
+      if calisiyor_mu "$t"; then
+        # Sadece ana bölümdeki ilk state ve pid satırları
+        launchctl print "$DOMAIN/$(label "$t")" | grep -m 2 -E "^\s+(state|pid) =" | sed 's/^[[:space:]]*/  /'
+        if [[ "$t" == web ]]; then echo "  sağlık: $(curl -s -m 3 "$URL/saglik" || echo 'yanıt yok')"; fi
+      else
+        echo "  Çalışmıyor."
+      fi
+    done
+    ;;
+  log)
+    files=()
+    for t in $TARGETS; do files+=("$LOG_DIR/${NAMES[$t]}.log"); done
+    tail -n 50 -f $files
+    ;;
+  *)
+    echo "Kullanım: bin/site baslat | durdur | yeniden | durum | log  [web | isci]"; exit 1
+    ;;
+esac

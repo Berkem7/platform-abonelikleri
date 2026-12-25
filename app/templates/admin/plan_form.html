@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form.html" import input, textarea, select, checkbox, csrf %}
+{% block title %}{% if plan %}Paket düzenle{% else %}Paket ekle{% endif %}{% endblock %}
+{% block content %}
+<p><a href="/yonetim/servisler/{{ service.id }}">← {{ service.name }}</a></p>
+<h1>{% if plan %}{{ plan.name }}{% else %}Yeni paket{% endif %} <span class="muted">· {{ service.name }}</span></h1>
+<form method="post" action="{% if plan %}/yonetim/paketler/{{ plan.id }}{% else %}/yonetim/servisler/{{ service.id }}/paket-ekle{% endif %}" class="card admin-card stack form-narrow">
+  {{ csrf(csrf_token) }}
+  {{ input("name", "Paket adı", data, errors, required=true, hint="Resmi sayfadaki adıyla (ör. Bireysel, Aile, Öğrenci)") }}
+  {{ select("period", "Dönem", [("monthly", "Aylık"), ("yearly", "Yıllık")], data, errors) }}
+  {{ select("channel", "Kanal", [("web", "Web"), ("app_store", "App Store"), ("google_play", "Google Play")], data, errors) }}
+  {{ select("currency", "Para birimi", [("TRY", "TL"), ("USD", "Dolar")], data, errors) }}
+  {% if has_prices %}<p class="cell-note">Bu paketin fiyat kayıtları var: dönem ve para birimi değiştirilemez.</p>{% endif %}
+  {{ input("source_url", "Kanala özel kaynak adresi", data, errors, type="url", hint="Ör. App Store TR sayfası. Boşsa servisin resmi sayfası kullanılır.") }}
+  {{ input("public_note", "Pakete dahil olanlar (sitede görünür)", data, errors, hint="Kısa yazın, aralarına · koyun. İlki belirgin, kalanı küçük görünür. Ör. + YT Lite · + 5 TB · en fazla 4 yıl") }}
+  {{ textarea("notes", "Notlar (sadece admin görür)", data, errors) }}
+  {{ input("sort_order", "Sıra", data, errors, type="number") }}
+  {{ checkbox("manual_check", "Fiyatı otomatik okunamaz, elle bakılır (ör. giriş isteyen sayfa)", data) }}
+  {{ checkbox("is_active", "Aktif", data) }}
+  <button type="submit" class="button">Kaydet</button>
+</form>
+{% endblock %}

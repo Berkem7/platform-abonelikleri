@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% block title %}Onay bekleyenler{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Onay bekleyenler</h1>
+    <p class="lead">Onaylanmadan hiçbir fiyat sitede görünmez. Her fiyatı resmi sayfasını açıp kendi gözünüzle kontrol edin.</p>
+  </div>
+</div>
+{% for warning in warnings %}
+<p class="notice notice-error" role="alert">{{ warning }}</p>
+{% endfor %}
+{% if items %}
+<div class="table-wrap">
+  <table class="price-table">
+    <thead>
+      <tr>
+        <th scope="col">Servis / paket</th>
+        <th scope="col" class="num">Yayındaki fiyat</th>
+        <th scope="col" class="num">Yeni fiyat</th>
+        <th scope="col" class="num">Fark</th>
+        <th scope="col">Kaynak</th>
+        <th scope="col">Görüldü</th>
+        <th scope="col"><span class="visually-hidden">İşlem</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      {% set p = item.point %}
+      <tr>
+        <th scope="row" data-label="Servis / paket">
+          {{ item.service.name }}
+          <span class="cell-note">{{ item.plan.name }} · {{ item.plan.period | donem_adi }} · {{ item.plan.channel | kanal }}</span>
+        </th>
+        <td data-label="Yayındaki fiyat" class="num">{% if item.current %}{{ item.current.amount | money(item.current.currency) }}{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td data-label="Yeni fiyat" class="num"><span class="price-inline">{{ p.amount | money(p.currency) }}</span></td>
+        <td data-label="Fark" class="num">
+          {% if item.diff_pct is not none %}<span class="badge {% if item.diff_pct > 0 %}badge-up{% else %}badge-neutral{% endif %}">{{ item.diff_pct | pct }}</span>{% else %}<span class="muted">—</span>{% endif %}
+        </td>
+        <td data-label="Kaynak">
+          {% if p.source_url %}<a href="{{ p.source_url }}" target="_blank" rel="nofollow noopener noreferrer">{{ source_type_labels[p.source_type] }}</a>
+          {% else %}<span class="badge badge-up">Kaynak yok</span>{% endif %}
+          {% if p.evidence_path %} · <a href="/yonetim/kanit/{{ p.id }}" target="_blank" rel="noopener">Kanıt</a>{% endif %}
+        </td>
+        <td data-label="Görüldü">{{ p.observed_at | kontrol_zamani }}</td>
+        <td data-label="İşlem"><a class="button button-secondary" href="/yonetim/onay/{{ p.id }}">İncele</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty-note">Onay bekleyen fiyat yok.</p>
+{% endif %}
+{% endblock %}

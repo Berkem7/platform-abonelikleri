@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Gizlilik ve KVKK — {{ site_name }}{% endblock %}
+{% block description %}Fiyat alarmı için verdiğiniz e-posta adresinin nasıl kullanıldığı ve nasıl silineceği.{% endblock %}
+
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ url_for('privacy_page') }}">{% endblock %}
+
+{% block content %}
+<article class="prose">
+  <h1>Gizlilik ve KVKK aydınlatma metni</h1>
+  <p>Siteye bakmak için hiçbir bilgi vermeniz gerekmez. Sadece fiyat alarmı kurarsanız e-posta adresinizi alırız.</p>
+
+  <h2>Veri sorumlusu</h2>
+  <p>{{ site_name }}. Bize ulaşmak için size gelen herhangi bir e-postamızı yanıtlayabilirsiniz.</p>
+
+  <h2>Hangi verileri saklıyoruz?</h2>
+  <ul>
+    <li>E-posta adresiniz, seçtiğiniz servisler, alarmı kurduğunuz ve onayladığınız zaman.</li>
+    <li>Size giden fiyat bildirimlerinin zamanı.</li>
+    <li>"Fiyat yanlış mı? Bildir" veya "Aboneliğiniz listede yok mu?" formunu kullanırsanız yazdıklarınız ve eklediyseniz ekran görüntüsü. Görüntünün içindeki konum gibi ek bilgiler kaydedilmeden silinir.</li>
+    <li>Sunucunun erişim kayıtlarında IP adresi ve açılan sayfa. Güvenlik ve hata bulma için tutulur.</li>
+  </ul>
+
+  <h2>Neden kullanıyoruz?</h2>
+  <p>E-posta adresinizi sadece seçtiğiniz servisin fiyatı değişince haber vermek için kullanırız. Hukuki dayanağı, formda verdiğiniz açık rızadır. Reklam göndermeyiz, adresinizi satmayız.</p>
+
+  <h2>Kimlerle paylaşılıyor?</h2>
+  <p>E-postalar bir e-posta servisi ({{ mail_service }}) üzerinden gönderilir; bu yüzden adresiniz ve e-postanın içeriği bu servisin yurt dışındaki sunucularından geçebilir. Başka kimseyle paylaşılmaz.</p>
+
+  <h2>Ne kadar saklanıyor?</h2>
+  <ul>
+    <li>Onaylamadığınız alarm 48 saat sonra silinir.</li>
+    <li>Açık alarm, siz kapatana kadar saklanır. Son alarmınızı kapatınca adresiniz de silinir.</li>
+    <li>Bildiriminizdeki ekran görüntüsü, bildirimle ilgilenilince hemen; mesaj 90 gün sonra silinir.</li>
+    <li>Güvenlik için veritabanı her gün yedeklenir. Sildiğiniz veriler bu yedeklerden de en fazla {{ backup_keep_days }} gün içinde silinir.</li>
+    <li>Bir adresle en fazla {{ max_services }} servis takip edilebilir.</li>
+  </ul>
+
+  <h2>Verilerimi nasıl silerim?</h2>
+  <p>Size gelen her e-postada bütün verilerinizi silen bir link vardır. Bu linkler bir yıl geçerlidir. E-postayı bulamazsanız <a href="{{ url_for('alert_page') }}">alarm formunu</a> yeniden doldurun, yeni link gönderelim.</p>
+
+  <h2>Çerezler</h2>
+  <p>Reklam veya takip çerezi yoktur. Alarm ve bildirim formlarında, formu başka sitelerin sizin adınıza göndermesini engelleyen bir saatlik zorunlu bir çerez kullanılır. Tema seçiminiz ve "Aboneliklerim" listeniz sadece tarayıcınızda saklanır, bize gönderilmez.</p>
+
+  <h2>Haklarınız</h2>
+  <p>KVKK'nın 11. maddesine göre verinizin işlenip işlenmediğini öğrenebilir, düzeltilmesini veya silinmesini isteyebilir, rızanızı istediğiniz an geri alabilirsiniz. Bunun için size gelen e-postamızı yanıtlamanız yeterlidir.</p>
+</article>
+{% endblock %}

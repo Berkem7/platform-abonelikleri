@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, period_tag %}
+
+{% block title %}{% if summaries %}{% for s in summaries %}{{ s.service.name }}{% if not loop.last %}, {% endif %}{% endfor %} karşılaştırma{% else %}Abonelik karşılaştır{% endif %} — {{ site_name }}{% endblock %}
+{% block description %}Dijital abonelikleri yan yana karşılaştırın: en ucuz paket, en üst paket, 1 yıllık maliyet, yıllık ödeme seçeneği ve son zam oranı.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ canonical }}">
+  <script src="{{ url_for('static', path='js/compare.js') }}" defer></script>{% endblock %}
+
+{% macro cell_note(row, cell) -%}
+{% if cell.plan and cell.value is not none -%}
+  {% if row.key == "increase" %}{{ cell.plan.name }}{% if cell.on %} · {{ cell.on }}{% endif %}
+  {%- elif row.key == "annual" %}{% if cell.period == "monthly" %}12 × aylık ({{ cell.plan.name }}){% else %}Yıllık paket ({{ cell.plan.name }}){% endif %}
+  {%- elif row.key == "yearly" %}{{ cell.plan.name }} · ayda {{ cell.detail_amount | money(cell.currency) }}
+  {%- else %}{{ cell.plan.name }}{% if cell.plan.channel != "web" %} · {{ cell.plan.channel | kanal }}{% endif %}
+  {%- endif %}
+{%- endif %}
+{%- endmacro %}
+
+{% block content %}
+<section class="vs-panel">
+  <div class="vs-head">
+    <h1>Hangisi daha <span class="hero-accent">hesaplı?</span></h1>
+    <p class="lead">2 veya 3 servis seçin, fiyatlarını yan yana görün.</p>
+  </div>
+
+  <form class="vs-form" method="get" action="{{ url_for('compare_page') }}">
+    {% for slot in slots %}
+    {% if not loop.first %}<span class="vs-mark" aria-hidden="true">VS</span>{% endif %}
+    <div class="vs-slot{% if slot %} is-filled{% endif %}">
+      {% set logo = logo_url(slot) if slot else none %}
+      <span class="vs-logo" aria-hidden="true"><img{% if logo %} src="{{ logo }}"{% else %} hidden{% endif %} alt="" width="64" height="64"><span class="vs-plus"{% if logo %} hidden{% endif %}>+</span></span>
+      <label for="servis-{{ loop.index }}">{{ loop.index }}. servis{% if loop.last %} (isteğe bağlı){% endif %}</label>
+      <select id="servis-{{ loop.index }}" name="s" class="select">
+        <option value="">Seçin</option>
+        {% for svc in services %}
+        <option value="{{ svc.slug }}"{% if svc.slug == slot %} selected{% endif %} data-logo="{{ logo_url(svc.slug) or '' }}">{{ svc.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endfor %}
+    <button type="submit" class="button vs-submit">Karşılaştır</button>
+  </form>
+</section>
+
+{% if selection.unknown %}
+<p class="notice" role="status">Bulunamayan servis: {{ selection.unknown | join(", ") }}</p>
+{% endif %}
+{% if selection.truncated %}
+<p class="notice" role="status">En fazla 3 servis karşılaştırılabilir; ilk 3 servis gösteriliyor.</p>
+{% endif %}
+
+{% if rows %}
+<ul class="vs-cards vs-cols-{{ summaries | length }}">
+  {% for s in summaries %}
+  {% set first = rows[0].cells[loop.index0] %}
+  <li class="vs-card glow{% if wins[loop.index0] and wins[loop.index0] == wins | max %} is-leader{% endif %}">
+    {{ avatar(s.service, "vs-avatar") }}
+    <a class="vs-name" href="{{ url_for('service_page', slug=s.service.slug) }}">{{ s.service.name }}</a>
+    <p class="vs-price">{% if first.value is none %}—{% else %}{{ first.value | money(first.currency) }} {{ period_tag(first.period) }}{% endif %}</p>
+    <p class="vs-from">{% if first.value is none %}veri bekleniyor{% else %}en ucuz paket{% endif %}</p>
+    {% if wins[loop.index0] %}<p class="vs-wins">{{ wins[loop.index0] }} başlıkta en uygun</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+
+<div class="duel-grid">
+  {% for row in rows %}
+  <section class="duel duel-{{ row.key }}">
+    <h2>{{ row.label }}</h2>
+    <ul>
+      {% for cell in row.cells %}
+      <li class="duel-row{% if cell.highlight %} is-best{% endif %}">
+        {{ avatar(summaries[loop.index0].service, "avatar-sm") }}
+        <span class="duel-name">{{ summaries[loop.index0].service.name }}</span>
+        <span class="duel-value">
+          {%- if cell.value is none %}<span class="muted">{{ cell.empty_text }}</span>
+          {%- elif row.key == "increase" %}{{ cell.value | pct }}
+          {%- else %}{{ cell.value | money(cell.currency) }}{% if row.key != "annual" %}<span class="price-period">{{ cell.period | donem }}</span>{% endif %}
+          {%- endif -%}
+        </span>
+        {% if cell.bar is not none %}<svg class="duel-bar" aria-hidden="true"><rect class="duel-track" width="100%" height="8" rx="4"/><rect class="duel-fill" width="{{ cell.bar }}%" height="8" rx="4"/></svg>{% endif %}
+        {% set note = cell_note(row, cell) | trim %}
+        {% if note or cell.highlight %}<span class="duel-note"><span class="duel-plan">{% if row.key in ("cheapest", "top", "yearly") and cell.period %}{{ period_tag(cell.period) }} {% endif %}{{ note }}</span>{% if cell.highlight %} <span class="best-label">En uygun</span>{% endif %}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+<p class="cell-note compare-footnote">Sadece doğrulanmış fiyatlar kullanılır. TL ile dolar, aylık ile yıllık fiyat birbiriyle karşılaştırılmaz. "—": doğrulanmış veri yok.</p>
+{% elif summaries | length == 1 %}
+<p class="empty-note">Karşılaştırmak için en az 2 servis seçin.</p>
+{% else %}
+<p class="empty-note">Karşılaştırmak istediğiniz servisleri yukarıdan seçin.</p>
+{% endif %}
+
+{% if suggestions %}
+<section class="vs-ideas">
+  <h2>Hazır karşılaştırmalar</h2>
+  <ul>
+    {% for group in suggestions %}
+    <li><a href="{{ url_for('compare_page') }}?s={{ group | map(attribute='slug') | join(',') }}">
+      <span class="vs-idea-logos">{% for svc in group %}{{ avatar(svc, "avatar-sm") }}{% endfor %}</span>
+      <span>{{ group | map(attribute='name') | join(" · ") }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

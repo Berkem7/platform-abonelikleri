@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, category_icon, channel_tag, extras, price, period_tag %}
+
+{% block title %}{{ category.name }} abonelik fiyatları — {{ site_name }}{% endblock %}
+{% block description %}{{ category.name }} kategorisindeki dijital aboneliklerin güncel TL fiyatları, paketleri ve zamları. Fiyatlar servislerin resmi sayfalarından alınır.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ url_for('category_page', slug=category.slug) }}">{% endblock %}
+
+{% block content %}
+<div class="layout">
+  {% include "_sidebar.html" %}
+
+  <div class="content">
+    <nav class="breadcrumb" aria-label="Konum">
+      <a href="{{ url_for('home') }}">Ana sayfa</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ category.name }}</span>
+    </nav>
+
+    <div class="page-head">
+      <div>
+        <h1 class="title-with-icon">{{ category_icon(category, "cat-icon-lg") }} {{ category.name }}</h1>
+        <p class="lead">{{ service_count }} servis, güncel TL fiyatları ve paketleri.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div class="title-row">
+        <h2 class="section-title">Paketler</h2>
+        <a class="ask-pill" href="{{ url_for('missing_page') }}">Aradığınız platform yok mu? <strong>Bize bildirin</strong></a>
+      </div>
+      <nav class="sort" aria-label="Kanal filtresi">
+        <a class="sort-link{% if channel_filter is none %} is-active{% endif %}" href="{{ url_for('category_page', slug=category.slug) }}"{% if channel_filter is none %} aria-current="true"{% endif %}>Tümü</a>
+        {% for f in channel_filters %}
+        <a class="sort-link{% if f == channel_filter %} is-active{% endif %}" href="{{ url_for('category_page', slug=category.slug) }}?kanal={{ f.value }}"{% if f == channel_filter %} aria-current="true"{% endif %}>{{ f.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    {% if groups %}
+    {# Her servis kendi kutusunda, paketleri içinde ayrı kartlar #}
+    {% for s, plans in groups %}
+    {% set logo = logo_url(s.service.slug) %}
+    {% set best = s.cheapest_monthly(usd_try) %}
+    <section class="service-panel plans-{{ plans | length }} cat-{{ s.service.category_id }}" aria-labelledby="servis-{{ s.service.slug }}">
+      <a class="panel-head" href="{{ url_for('service_page', slug=s.service.slug) }}">
+        {% if logo %}<img class="panel-aura" src="{{ logo }}" alt="" width="128" height="128" loading="lazy" decoding="async">{% endif %}
+        {{ avatar(s.service) }}
+        <div class="panel-title">
+          <h3 id="servis-{{ s.service.slug }}">{{ s.service.name }}</h3>
+          {% if plans[0] %}<span class="panel-sub">{{ plans | length }} paket</span>{% endif %}
+        </div>
+        <span class="panel-more">Detaylar <svg class="panel-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <ul class="plan-tiles">
+        {% for pp in plans %}
+        <li>
+          {% if pp %}
+          <a class="plan-tile glow{% if pp is sameas best %} is-best{% endif %}" href="{{ url_for('service_page', slug=s.service.slug) }}">
+            {% if pp is sameas best %}<span class="tile-flag">En ucuz aylık</span>{% endif %}
+            <span class="tile-top"><strong class="tile-name">{{ pp.plan.name }}</strong> {{ period_tag(pp.plan.period) }}</span>
+            <span class="tile-price">{{ price(pp, tag=false) }}</span>
+            {{ extras(pp.plan.public_note) }}
+            <span class="tile-meta">
+              {{ channel_tag(pp.plan.channel) }}
+              <span class="tile-date"><span class="tile-label">En son fiyat tarihi</span> {{ (pp.current | zamanlama if pp.current) or "—" }}</span>
+            </span>
+          </a>
+          {% else %}
+          <div class="plan-tile">
+            <span class="tile-top"><span class="muted">Paket bilgisi bekleniyor</span></span>
+            <span class="tile-price">{{ price(none, tag=false) }}</span>
+          </div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% else %}
+    <p class="empty-note">Bu kanalda paket yok.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

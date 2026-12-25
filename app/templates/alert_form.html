@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Fiyat alarmı — {{ site_name }}{% endblock %}
+{% block description %}Takip ettiğiniz aboneliğin fiyatı değişince e-posta alın.{% endblock %}
+
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ url_for('alert_page') }}">{% endblock %}
+
+{% block content %}
+<h1>Fiyat alarmı</h1>
+<p class="lead">Bir servis seçin; fiyatı değişince size e-posta gönderelim. Hesap açmanız gerekmez.</p>
+
+<div class="card form-card">
+  {% if errors.get('form') %}<p class="notice notice-error" role="alert">{{ errors.form }}</p>{% endif %}
+  <form method="post" action="{{ url_for('alert_page') }}" class="stack" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field{% if errors.get('servis') %} has-error{% endif %}">
+      <label for="servis">Servis</label>
+      <select class="select" id="servis" name="servis" required{% if errors.get('servis') %} aria-describedby="servis-hata"{% endif %}>
+        <option value="">Seçin</option>
+        {% for s in services %}
+        <option value="{{ s.slug }}"{% if s.slug == selected %} selected{% endif %}>{{ s.name }}</option>
+        {% endfor %}
+      </select>
+      {% if errors.get('servis') %}<p class="field-error" id="servis-hata">{{ errors.servis }}</p>{% endif %}
+    </div>
+    <div class="field{% if errors.get('eposta') %} has-error{% endif %}">
+      <label for="eposta">E-posta adresiniz</label>
+      <input class="input" id="eposta" name="eposta" type="email" inputmode="email" autocomplete="email" maxlength="254" required value="{{ email }}"{% if errors.get('eposta') %} aria-describedby="eposta-hata"{% endif %}>
+      {% if errors.get('eposta') %}<p class="field-error" id="eposta-hata">{{ errors.eposta }}</p>{% endif %}
+    </div>
+    <div class="form-trap" aria-hidden="true">
+      <label for="website">Bu alanı boş bırakın</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field">
+      <div class="checkbox consent">
+        <input type="checkbox" id="onay" name="onay" value="1" required{% if errors.get('onay') %} aria-describedby="onay-hata"{% endif %}>
+        <label for="onay">E-posta adresimin, seçtiğim servisin fiyatı değişince bana haber vermek için kullanılmasını kabul ediyorum.</label>
+      </div>
+      {% if errors.get('onay') %}<p class="field-error" id="onay-hata">{{ errors.onay }}</p>{% endif %}
+      <p class="field-hint"><a href="{{ url_for('privacy_page') }}">Gizlilik ve KVKK metni</a></p>
+    </div>
+    <button type="submit" class="button">Alarm kur</button>
+  </form>
+</div>
+<p class="muted form-note">Alarmı her e-postadaki linkle kapatabilirsiniz. Linki bulamazsanız aynı formu yeniden doldurun, yenisini gönderelim.</p>
+{% endblock %}

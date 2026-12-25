@@ -1,0 +1,15 @@
+# Görüntüye girmeyecekler: gizli ayarlar, kişisel veri, yerel dosyalar
+.env
+.env.*
+.git
+.*
+.venv
+**/__pycache__
+.pytest_cache
+.DS_Store
+evidence
+uploads
+yedekler
+tests
+docs
+*.md

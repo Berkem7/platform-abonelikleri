@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Aboneliğiniz listede yok mu? — {{ site_name }}{% endblock %}
+{% block description %}Listede bulamadığınız aboneliği bize bildirin, resmi fiyatını bulup ekleyelim.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ site_url }}{{ url_for('missing_page') }}">{% endblock %}
+
+{% block content %}
+<h1>Aboneliğiniz listede yok mu?</h1>
+<p class="lead">Adını yazın. Resmi fiyatını bulabilirsek siteye ekleyelim.</p>
+
+<div class="card form-card">
+  {% if errors.get('form') %}<p class="notice notice-error" role="alert">{{ errors.form }}</p>{% endif %}
+  <form method="post" action="{{ url_for('missing_page') }}" class="stack" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field{% if errors.get('ad') %} has-error{% endif %}">
+      <label for="ad">Hangi abonelik?</label>
+      <input class="input" id="ad" name="ad" type="text" value="{{ name }}" maxlength="{{ max_name }}" required autocomplete="off" aria-describedby="ad-ipucu{% if errors.get('ad') %} ad-hata{% endif %}">
+      <p class="field-hint" id="ad-ipucu">Servisin veya eksik paketin adı.</p>
+      {% if errors.get('ad') %}<p class="field-error" id="ad-hata">{{ errors.ad }}</p>{% endif %}
+    </div>
+    <div class="field{% if errors.get('mesaj') %} has-error{% endif %}">
+      <label for="mesaj">Eklemek istediğiniz not (isteğe bağlı)</label>
+      <textarea class="input" id="mesaj" name="mesaj" rows="3" maxlength="{{ max_message }}" aria-describedby="mesaj-ipucu{% if errors.get('mesaj') %} mesaj-hata{% endif %}">{{ message }}</textarea>
+      <p class="field-hint" id="mesaj-ipucu">Örnek: Aile paketi, internet sitesinden alınıyor. Kişisel bilgi yazmayın.</p>
+      {% if errors.get('mesaj') %}<p class="field-error" id="mesaj-hata">{{ errors.mesaj }}</p>{% endif %}
+    </div>
+    <div class="form-trap" aria-hidden="true">
+      <label for="website">Bu alanı boş bırakın</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <p class="field-hint"><a href="{{ url_for('privacy_page') }}">Gizlilik ve KVKK metni</a></p>
+    <button type="submit" class="button">Gönder</button>
+  </form>
+</div>
+{% endblock %}

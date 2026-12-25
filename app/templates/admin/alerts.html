@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block title %}Alarmlar{% endblock %}
+{% block content %}
+<h1>Alarmlar</h1>
+<p class="lead">Açık alarm: {{ total }} · Gönderilmeyi bekleyen bildirim: {{ waiting }}</p>
+<p class="muted">Sadece sayılar gösterilir; ziyaretçilerin e-posta adresleri listelenmez.</p>
+{% if counts %}
+<ul class="card admin-card admin-list">
+  {% for service, count in counts %}
+  <li><span>{{ service.name }}</span> <strong>{{ count }}</strong></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-note">Henüz açık alarm yok.</p>
+{% endif %}
+{% endblock %}

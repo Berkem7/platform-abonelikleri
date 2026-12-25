@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% block title %}Servisler{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Servisler</h1>
+  <a class="button" href="/yonetim/servisler/yeni">Yeni servis</a>
+</div>
+<div class="table-wrap">
+  <table class="price-table">
+    <thead><tr><th scope="col">Servis</th><th scope="col">Kategori</th><th scope="col">Paket</th><th scope="col">Resmi sayfa</th><th scope="col">Kontrol</th><th scope="col">Durum</th><th scope="col"><span class="visually-hidden">İşlem</span></th></tr></thead>
+    <tbody>
+      {% for s in services %}
+      <tr>
+        <th scope="row" data-label="Servis">{{ s.name }} <span class="cell-note">/{{ s.slug }}</span></th>
+        <td data-label="Kategori">{{ s.category.name }}</td>
+        <td data-label="Paket">{{ s.plans | length }}</td>
+        <td data-label="Resmi sayfa">{% if s.official_url %}<a href="{{ s.official_url }}" target="_blank" rel="nofollow noopener noreferrer">Aç</a>{% else %}<span class="badge badge-up">Yok</span>{% endif %}</td>
+        <td data-label="Kontrol">{{ "Otomatik" if s.check_mode.value == "auto" else "Elle" }}</td>
+        <td data-label="Durum">{% if s.is_active %}Aktif{% else %}<span class="muted">Pasif</span>{% endif %}</td>
+        <td data-label="İşlem"><a class="button button-secondary" href="/yonetim/servisler/{{ s.id }}">Düzenle</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

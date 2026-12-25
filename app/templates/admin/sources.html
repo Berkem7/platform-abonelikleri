@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% block title %}Kaynak sağlığı{% endblock %}
+{% set icons = {"ok": "✅", "pending": "🔔", "failed": "❌", "none": "—"} %}
+{% set status_labels = {"ok": "Sorun yok", "pending": "Onay bekleyen değişiklik", "failed": "Başarısız", "none": "Henüz kontrol edilmedi"} %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Kaynak sağlığı</h1>
+    <p class="lead">Her servisin son resmi sayfa kontrolü. Başarısız olanlar en üstte. Okunamayan fiyat tahmin edilmez; yayındaki fiyat aynen kalır.</p>
+  </div>
+</div>
+<div class="table-wrap">
+  <table class="price-table">
+    <thead>
+      <tr>
+        <th scope="col">Servis</th>
+        <th scope="col">Durum</th>
+        <th scope="col">Son kontrol</th>
+        <th scope="col">Mod</th>
+        <th scope="col" class="num">Bekleyen</th>
+        <th scope="col">Mesaj</th>
+        <th scope="col"><span class="visually-hidden">İşlem</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row" data-label="Servis"><a href="/yonetim/servisler/{{ row.service.id }}">{{ row.service.name }}</a></th>
+        <td data-label="Durum"><span aria-hidden="true">{{ icons[row.status] }}</span> {{ status_labels[row.status] }}</td>
+        <td data-label="Son kontrol">{% if row.last_run and row.last_run.finished_at %}{{ row.last_run.finished_at | kontrol_zamani }}{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td data-label="Mod">{{ row.mode }}</td>
+        <td data-label="Bekleyen" class="num">{% if row.pending_count %}<a href="/yonetim">{{ row.pending_count }}</a>{% else %}0{% endif %}</td>
+        <td data-label="Mesaj"><span class="health-message">{{ row.last_run.message if row.last_run and row.last_run.message else "" }}</span></td>
+        <td data-label="İşlem">
+          {% if row.mode == "Otomatik" %}
+          <form method="post" action="/yonetim/kaynaklar/{{ row.service.id }}/kontrol">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="button button-secondary">Şimdi kontrol et</button>
+          </form>
+          {% elif row.mode == "Elle kontrol" %}
+          <a class="text-link" href="/yonetim/servisler/{{ row.service.id }}">Otomatiğe al</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

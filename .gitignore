@@ -1,0 +1,23 @@
+# Gizli ayarlar
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Kanıt kopyaları (git'e eklenmez)
+evidence/*
+!evidence/.gitkeep
+
+# Veritabanı yedekleri (alarm e-postaları da içindedir)
+yedekler/
+
+# Ziyaretçilerin yüklediği ekran görüntüleri
+uploads/
+
+# Sistem / editör
+.DS_Store
+.idea/
+.vscode/

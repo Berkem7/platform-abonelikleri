@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, channel_tag, period_tag %}
+
+{% block title %}Son zamlar{% if category %}: {{ category.name }}{% endif %} — {{ site_name }}{% endblock %}
+{% block description %}Türkiye'deki dijital aboneliklere gelen onaylı zamlar: eski ve yeni fiyat, artış oranı ve tarih. Fiyatlar servislerin resmi sayfalarından alınır.{% endblock %}
+{% block head %}
+<link rel="canonical" href="{{ site_url }}{{ url_for('increases_page') }}">
+{% if period or category or page.number > 1 %}<meta name="robots" content="noindex, follow">{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Son zamlar</h1>
+    <p class="lead">Onaylanmış tüm fiyat artışları, en yeni üstte.</p>
+  </div>
+</div>
+
+<div class="filters">
+  <nav class="sort" aria-label="Dönem filtresi">
+    {% for p, label, href in period_urls %}
+    <a class="sort-link{% if p == period %} is-active{% endif %}" href="{{ href }}"{% if p == period %} aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+
+  <form class="inline-form" method="get" action="{{ url_for('increases_page') }}">
+    {% if period %}<input type="hidden" name="donem" value="{{ period.value }}">{% endif %}
+    <label for="kategori-sec" class="visually-hidden">Kategori</label>
+    <select id="kategori-sec" name="kategori" class="select">
+      <option value="">Tüm kategoriler</option>
+      {% for item in categories %}
+      <option value="{{ item.category.slug }}"{% if category and item.category.id == category.id %} selected{% endif %}>{{ item.category.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="button button-secondary">Filtrele</button>
+  </form>
+</div>
+
+{% if page.items %}
+<div class="table-wrap">
+  <table class="price-table">
+    <thead>
+      <tr>
+        <th scope="col">Tarih</th>
+        <th scope="col">Servis</th>
+        <th scope="col">Paket</th>
+        <th scope="col" class="num">Eski fiyat</th>
+        <th scope="col" class="num">Yeni fiyat</th>
+        <th scope="col" class="num">Artış</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in page.items %}
+      {% set inc = row.increase %}
+      <tr>
+        <td data-label="Tarih">{{ inc.new | degisim or "—" }}</td>
+        <td data-label="Servis">
+          <a class="table-service" href="{{ url_for('service_page', slug=row.summary.service.slug) }}">{{ avatar(row.summary.service) }} {{ row.summary.service.name }}</a>
+        </td>
+        <td data-label="Paket"><span class="plan-line">{{ inc.plan.name }} {{ period_tag(inc.plan.period) }} {{ channel_tag(inc.plan.channel) }}</span></td>
+        <td data-label="Eski fiyat" class="num"><span class="old-price">{{ inc.old.amount | money(inc.old.currency) }}</span></td>
+        <td data-label="Yeni fiyat" class="num"><span class="price-inline">{{ inc.new.amount | money(inc.new.currency) }}</span></td>
+        <td data-label="Artış" class="num"><span class="badge badge-up">{{ inc.pct | pct }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if page.total_pages > 1 %}
+<nav class="pagination" aria-label="Sayfalar">
+  {% if prev_url %}<a class="button button-secondary" href="{{ prev_url }}" rel="prev">← Önceki</a>{% endif %}
+  <span>Sayfa {{ page.number }} / {{ page.total_pages }}</span>
+  {% if next_url %}<a class="button button-secondary" href="{{ next_url }}" rel="next">Sonraki →</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<p class="empty-note">Bu filtreye uyan onaylı zam yok.</p>
+{% endif %}
+{% endblock %}

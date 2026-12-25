@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form.html" import input, textarea, csrf %}
+{% from "admin/_plan_select.html" import plan_select %}
+{% block title %}Geçmiş fiyat ekle{% endblock %}
+{% block content %}
+<h1>Geçmiş fiyat ekle</h1>
+<p class="lead">Resmi sayfanın Internet Archive'daki eski kopyasını açın, fiyatı okuyun, buraya yazın.</p>
+
+<form method="get" action="/yonetim/gecmis" class="card admin-card stack form-narrow">
+  <h2 class="section-title">1. Paketi seçin</h2>
+  {{ plan_select(plans, plan.id if plan else "", {}, name="paket") }}
+  {% if plan %}
+  <div class="field">
+    <label for="adres">Resmi sayfa adresi</label>
+    <input class="input" id="adres" name="adres" type="url" value="{{ address }}" list="adresler">
+    <datalist id="adresler">{% for u in urls %}<option value="{{ u }}"></option>{% endfor %}</datalist>
+    <p class="field-hint">Sayfanın adresi eskiden farklıysa değiştirin. Servisin kendi sitesinde olmalı.</p>
+  </div>
+  {% endif %}
+  <button type="submit" class="button button-secondary">{{ "Eski kopyaları listele" if plan else "Devam" }}</button>
+</form>
+
+{% if copies is not none %}
+<section class="card admin-card form-narrow">
+  <h2 class="section-title">2. Bir kopyayı açın</h2>
+  {% if copies %}
+  <p class="cell-note">Her aydan bir kopya. Yeni sekmede açılır; fiyatın bu tutarla ilk göründüğü kopyayı bulun, linkini aşağıya yapıştırın.</p>
+  <ul class="admin-list">
+    {% for c in copies %}
+    <li><a href="{{ c.url }}" target="_blank" rel="nofollow noopener noreferrer">{{ c.day | tarih }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-note">Bu adresin 2020'den sonraki kopyası bulunamadı. Başka bir resmi adres deneyin.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if plan %}
+<form method="post" action="/yonetim/gecmis/{{ plan.id }}" class="card admin-card stack form-narrow">
+  {{ csrf(csrf_token) }}
+  <h2 class="section-title">3. Fiyatı yazın</h2>
+  <p class="cell-note">{{ plan.service.name }} — {{ plan.name }} · {{ plan.period | donem_adi }}. Kampanya veya ilk ay fiyatını yazmayın.</p>
+  {{ input("archive_url", "Arşiv kopyasının linki", data, errors, type="url", required=true, hint="https://web.archive.org/web/... ile başlar") }}
+  {{ input("amount", "O günkü tutar (" ~ plan.currency ~ ")", data, errors, required=true, hint="Örnek: 149,99") }}
+  {{ input("effective_from", "Geçerlilik tarihi", data, errors, type="date", required=true, hint="Zam günü resmi kaynakta yazıyorsa o gün; yoksa kopyanın tarihi") }}
+  {{ textarea("note", "Not (sadece admin görür)", data, errors) }}
+  <button type="submit" class="button">Geçmiş fiyatı ekle</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form.html" import csrf %}
+{% block title %}Bildirimler{% endblock %}
+{% block content %}
+<h1>Kullanıcı bildirimleri</h1>
+<p class="lead">Ziyaretçilerin yazdıkları doğru olmayabilir. Resmi sayfaya bakın; fiyat değiştiyse "Elle fiyat gir" ile ekleyin.</p>
+{% for r in waiting %}
+<article class="card admin-card stack">
+  <h2 class="section-title">{{ r.service.name if r.service else "Listede yok: " ~ r.missing_name }}</h2>
+  <p class="cell-note">{{ r.created_at | kontrol_zamani }}</p>
+  <p>{{ r.message or "Not yazılmamış." }}</p>
+  <div class="inline-form">
+    {% if r.screenshot_path %}<a class="button button-secondary" href="/yonetim/bildirimler/{{ r.id }}/ekran" target="_blank" rel="noopener">Ekran görüntüsü</a>{% endif %}
+    {% if r.service and r.service.official_url %}<a class="button button-secondary" href="{{ r.service.official_url }}" target="_blank" rel="nofollow noopener noreferrer">Resmi sayfa</a>{% endif %}
+    <form method="post" action="/yonetim/bildirimler/{{ r.id }}/kapat">{{ csrf(csrf_token) }}<button type="submit" class="button">İlgilenildi</button></form>
+  </div>
+</article>
+{% else %}
+<p class="empty-note">Bekleyen bildirim yok.</p>
+{% endfor %}
+{% if handled %}
+<h2 class="section-title">İlgilenilenler</h2>
+<ul class="card admin-card admin-list">
+  {% for r in handled %}<li><span><strong>{{ r.service.name if r.service else "Listede yok: " ~ r.missing_name }}</strong>{% if r.message %} — {{ r.message }}{% endif %}</span> <span class="muted">{{ r.handled_at | kontrol_zamani }}</span></li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

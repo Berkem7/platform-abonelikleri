@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% from "admin/_form.html" import input, csrf %}
+{% from "admin/_plan_select.html" import plan_select %}
+{% block title %}Duyurulan zam{% endblock %}
+{% block content %}
+<h1>Duyurulan zam</h1>
+<p class="lead">Servis zammı resmi olarak duyurdu ama henüz başlamadıysa buraya ekleyin. Servis sayfasında ayrı bir kutuda görünür; yayındaki fiyat değişmez.</p>
+{% if items %}
+<ul class="card admin-card admin-list">
+  {% for a in items %}
+  <li>
+    <span><strong>{{ a.plan.service.name }}</strong> — {{ a.plan.name }} · {{ a.plan.period | donem_adi }}: {{ a.new_amount | money(a.plan.currency) }}, {{ a.effective_date | tarih }}
+      · <a href="{{ a.source_url }}" target="_blank" rel="nofollow noopener noreferrer">Kaynak</a>{% if a.effective_date <= today %} <span class="badge badge-up">Tarihi geldi</span>{% endif %}</span>
+    <form method="post" action="/yonetim/duyurular/{{ a.id }}/iptal">{{ csrf(csrf_token) }}<button type="submit" class="button button-secondary">İptal et</button></form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-note">Açık duyuru yok.</p>
+{% endif %}
+<form method="post" action="/yonetim/duyurular" class="card admin-card stack form-narrow">
+  {{ csrf(csrf_token) }}
+  <h2 class="section-title">Yeni duyuru</h2>
+  {{ plan_select(plans, data.get("plan_id", ""), errors) }}
+  {{ input("new_amount", "Yeni tutar", data, errors, required=true, hint="Örnek: 189,99") }}
+  {{ input("effective_date", "Başlayacağı gün", data, errors, type="date", required=true) }}
+  {{ input("source_url", "Resmi duyuru linki", data, errors, type="url", required=true, hint="Haber sitesi değil, servisin kendi duyurusu") }}
+  <button type="submit" class="button">Duyuruyu ekle</button>
+</form>
+{% endblock %}

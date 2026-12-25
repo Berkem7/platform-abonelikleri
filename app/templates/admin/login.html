@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block title %}Giriş{% endblock %}
+{% block content %}
+<div class="auth-box card">
+  <h1>Yönetim girişi</h1>
+  <form method="post" action="/yonetim/giris" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="email">E-posta</label>
+      <input class="input" id="email" name="email" type="email" autocomplete="username" required value="{{ email | default('') }}">
+    </div>
+    <div class="field">
+      <label for="password">Şifre</label>
+      <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="button">Devam</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+# Web
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+Jinja2==3.1.6
+
+# Fiyat okuyucular
+httpx==0.29.0
+selectolax==1.0.2
+playwright==1.66.1   # JavaScript ile yüklenen resmi sayfalar (Grok, Disney+ yardım); Mac'teki Chrome'u kullanır
+
+# Veritabanı
+SQLAlchemy==2.1.10
+PyMySQL==1.2.4
+cryptography==51.0.1   # MySQL 9 caching_sha2_password girişi için gerekli
+alembic==1.20.1
+
+# Admin güvenliği
+argon2-cffi==25.1.0
+pyotp==2.12.4
+slowapi==0.1.10
+python-multipart==0.0.34   # FastAPI form verisi
+qrcode==8.2   # create_admin: terminalde TOTP QR kodu
+
+# Ayarlar ve doğrulama
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# Zamanlanmış işler (işçi süreci)
+APScheduler==3.11.3
+
+# Test
+pytest==9.2.0
