@@ -1,0 +1,11 @@
+/* Gezilebilir kopyanın kendi notu; renkler sitenin değişkenlerinden gelir. */
+.vitrin-note {
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: center;
+}
+.vitrin-note a {
+  color: var(--text);
+  font-weight: 600;
+}

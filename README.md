@@ -2,6 +2,8 @@
 
 Türkiye'deki dijital aboneliklerin (Netflix, Spotify, ChatGPT, iCloud+ ve diğerleri) **güncel TL fiyatlarını, fiyat geçmişini ve zamlarını** gösteren web uygulaması. Fiyatlar yalnızca servislerin resmi sayfalarından okunur ve onaylanmadan yayınlanmaz.
 
+**Siteyi gezin / Live demo:** https://berkem7.github.io/platform-abonelikleri/ (gezilebilir kopya: fiyatlar hazırlandığı güne aittir, formlar kapalıdır)
+
 > **In English:** A web app that tracks official Turkish prices of digital subscriptions. It reads 79 services' official pages twice a day, detects price changes, keeps a full price history, and publishes nothing without review. Built with Python, FastAPI, SQLAlchemy and MySQL.
 
 ![Ana sayfa](docs/ana-sayfa.png)
