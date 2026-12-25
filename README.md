@@ -1,10 +1,10 @@
 # Platform Abonelikleri
 
-Türkiye'deki dijital aboneliklerin (Netflix, Spotify, ChatGPT, iCloud+ ve diğerleri) **güncel TL fiyatlarını, fiyat geçmişini ve zamlarını** gösteren web uygulaması. Fiyatlar yalnızca servislerin resmi sayfalarından okunur ve onaylanmadan yayınlanmaz.
+Türkiye'deki dijital aboneliklerin (Netflix, Spotify, ChatGPT, iCloud+ ve diğerleri) **güncel TL fiyatlarını, fiyat geçmişini ve zamlarını** gösteren web uygulaması. Şu an **79 servis ve 254 paket** var. Fiyatlar yalnızca servislerin resmi sayfalarından okunur ve onaylanmadan yayınlanmaz.
 
 **Siteyi gezin / Live demo:** https://berkem7.github.io/platform-abonelikleri/ (gezilebilir kopya: fiyatlar hazırlandığı güne aittir, formlar kapalıdır)
 
-> **In English:** A web app that tracks official Turkish prices of digital subscriptions. It reads 79 services' official pages twice a day, detects price changes, keeps a full price history, and publishes nothing without review. Built with Python, FastAPI, SQLAlchemy and MySQL.
+> **In English:** A web app that tracks official Turkish prices of digital subscriptions: **254 plans from 79 services**. It reads the official pages twice a day, detects price changes, keeps a full price history, and publishes nothing without review. Built with Python, FastAPI, SQLAlchemy and MySQL.
 
 ![Ana sayfa](docs/ana-sayfa.png)
 
@@ -20,7 +20,7 @@ Türkiye'deki dijital aboneliklerin (Netflix, Spotify, ChatGPT, iCloud+ ve diğe
 
 ## Neler yapıyor?
 
-- **Fiyat takibi:** 79 servisin fiyatı her gün 11:00 ve 20:00'de resmi kaynağından okunur. Farklı bir fiyat iki ayrı kontrolde aynı çıkarsa onaya düşer. Her kontrolden sonra yöneticiye tek özet e-posta gider: kaç paket okundu, hangisine zam geldi.
+- **Fiyat takibi:** 79 servisin paket fiyatları her gün 11:00 ve 20:00'de resmi kaynaklarından okunur. Farklı bir fiyat iki ayrı kontrolde aynı çıkarsa onaya düşer. Her kontrolden sonra yöneticiye tek özet e-posta gider: kaç paket okundu, hangisine zam geldi.
 - **Fiyat geçmişi:** Eski fiyatlar resmi sayfaların Internet Archive kopyalarından bulunur, grafikte gösterilir.
 - **Haber uyarısı:** 17 haber kaynağının başlıkları saatte bir taranır. Haberdeki fiyat kullanılmaz; sadece resmi sayfanın hemen kontrol edilmesini sağlar.
 - **Zam alarmı:** Ziyaretçi hesap açmadan e-postayla alarm kurar, tek tıkla kapatır veya verisini siler.
