@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Abonelik karşılaştır — Platform Abonelikleri</title>
+  <meta name="description" content="Dijital abonelikleri yan yana karşılaştırın: en ucuz paket, en üst paket, 1 yıllık maliyet, yıllık ödeme seçeneği ve son zam oranı.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Platform Abonelikleri">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Abonelik karşılaştır — Platform Abonelikleri">
+  <meta property="og:description" content="Dijital abonelikleri yan yana karşılaştırın: en ucuz paket, en üst paket, 1 yıllık maliyet, yıllık ödeme seçeneği ve son zam oranı.">
+  <script src="/platform-abonelikleri/static/js/theme-init.js?v=1a29f3ce9af"></script>
+  <link rel="preload" href="/platform-abonelikleri/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/platform-abonelikleri/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/platform-abonelikleri/static/css/site.css?v=1a2aa2d971f">
+  <link rel="stylesheet" href="/platform-abonelikleri/renkler.css">
+  <script src="/platform-abonelikleri/static/js/theme.js?v=1a29f3ce9af" defer></script>
+  <script src="/platform-abonelikleri/static/js/search.js?v=1a29fdce145" defer></script>
+  <script src="/platform-abonelikleri/static/js/effects.js?v=1a29f5ac8a9" defer></script>
+<link rel="canonical" href="https://berkem7.github.io/platform-abonelikleri/karsilastir/">
+  <script src="/platform-abonelikleri/static/js/compare.js?v=1a2a306d654" defer></script>  <link rel="stylesheet" href="/platform-abonelikleri/vitrin.css">
+  <script src="/platform-abonelikleri/vitrin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/platform-abonelikleri/"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M12 19v-8M19 19V5"/></svg></span>Platform Abonelikleri</a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="/platform-abonelikleri/aboneliklerim/" class="nav-highlight"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5M4 16.5 5.5 18 8 15M12 7h8M12 17h8"/></svg>Aboneliklerim</a>
+        <a href="/platform-abonelikleri/zamlar/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Son zamlar</a>
+        <a href="/platform-abonelikleri/karsilastir/" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg>Karşılaştır</a>
+      </nav>
+      <form class="search" role="search" action="/platform-abonelikleri/ara/" method="get">
+        <label class="visually-hidden" for="arama">Servis ara</label>
+        <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search-input" id="arama" name="q" type="search" placeholder="Servis ara…" maxlength="100" autocomplete="off"
+               value=""
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="arama-onerileri"
+               data-api="/platform-abonelikleri/api/servisler.json">
+        <ul class="search-suggestions" id="arama-onerileri" role="listbox" aria-label="Öneriler" hidden></ul>
+      </form>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+  <p class="vitrin-note container">Bu, projenin gezilebilir kopyasıdır. Fiyatlar 25 Aralık 2026 tarihlidir, formlar kapalıdır. <a href="https://github.com/Berkem7/platform-abonelikleri">Kodlar GitHub'da</a></p>
+
+  <main id="icerik" class="container">
+<section class="vs-panel">
+  <div class="vs-head">
+    <h1>Hangisi daha <span class="hero-accent">hesaplı?</span></h1>
+    <p class="lead">2 veya 3 servis seçin, fiyatlarını yan yana görün.</p>
+  </div>
+
+  <form class="vs-form" method="get" action="/platform-abonelikleri/karsilastir/">
+    <div class="vs-slot">
+      <span class="vs-logo" aria-hidden="true"><img hidden alt="" width="64" height="64"><span class="vs-plus">+</span></span>
+      <label for="servis-1">1. servis</label>
+      <select id="servis-1" name="s" class="select">
+        <option value="">Seçin</option>
+        <option value="1password" data-logo="/platform-abonelikleri/static/logos/1password.png?v=1a2a48eae92">1Password</option>
+        <option value="adguard" data-logo="/platform-abonelikleri/static/logos/adguard.png?v=1a2a48eaea4">AdGuard</option>
+        <option value="adobe-cc" data-logo="/platform-abonelikleri/static/logos/adobe-cc.png?v=1a29fdc6b31">Adobe Creative Cloud</option>
+        <option value="amazon-prime" data-logo="/platform-abonelikleri/static/logos/amazon-prime.png?v=1a29fdc6b28">Amazon Prime</option>
+        <option value="apple-arcade" data-logo="/platform-abonelikleri/static/logos/apple-arcade.png?v=1a29fdc6b31">Apple Arcade</option>
+        <option value="apple-music" data-logo="/platform-abonelikleri/static/logos/apple-music.png?v=1a29fdc6b28">Apple Music</option>
+        <option value="babbel" data-logo="/platform-abonelikleri/static/logos/babbel.png?v=1a29fdc6b28">Babbel</option>
+        <option value="beautyplus" data-logo="/platform-abonelikleri/static/logos/beautyplus.png?v=1a2a48eaeb5">BeautyPlus</option>
+        <option value="bein-connect" data-logo="/platform-abonelikleri/static/logos/bein-connect.png?v=1a29fdc6b29">beIN CONNECT</option>
+        <option value="bitdefender" data-logo="/platform-abonelikleri/static/logos/bitdefender.png?v=1a2a48eaec5">Bitdefender</option>
+        <option value="canva" data-logo="/platform-abonelikleri/static/logos/canva.png?v=1a29fdc6b29">Canva</option>
+        <option value="capcut" data-logo="/platform-abonelikleri/static/logos/capcut.png?v=1a29fdc6b29">CapCut</option>
+        <option value="character-ai" data-logo="/platform-abonelikleri/static/logos/character-ai.png?v=1a29fdc6b29">Character.AI</option>
+        <option value="chatgpt" data-logo="/platform-abonelikleri/static/logos/chatgpt.png?v=1a29fdc6b29">ChatGPT</option>
+        <option value="claude" data-logo="/platform-abonelikleri/static/logos/claude.png?v=1a29fdc6b29">Claude</option>
+        <option value="coursera-plus" data-logo="/platform-abonelikleri/static/logos/coursera-plus.png?v=1a29fdc6b29">Coursera Plus</option>
+        <option value="crunchyroll" data-logo="/platform-abonelikleri/static/logos/crunchyroll.png?v=1a29fdc6b29">Crunchyroll</option>
+        <option value="d-smart-go" data-logo="/platform-abonelikleri/static/logos/d-smart-go.png?v=1a29fdc6b2a">D-Smart GO</option>
+        <option value="deezer" data-logo="/platform-abonelikleri/static/logos/deezer.png?v=1a29fdc6b2a">Deezer</option>
+        <option value="disney-plus" data-logo="/platform-abonelikleri/static/logos/disney-plus.png?v=1a29fdc6b2a">Disney+</option>
+        <option value="diyetkolik" data-logo="/platform-abonelikleri/static/logos/diyetkolik.png?v=1a2a48eaed6">Diyetkolik</option>
+        <option value="dropbox" data-logo="/platform-abonelikleri/static/logos/dropbox.png?v=1a29fdc6b2a">Dropbox</option>
+        <option value="duolingo" data-logo="/platform-abonelikleri/static/logos/duolingo.png?v=1a29fdc6b2a">Duolingo</option>
+        <option value="ea-play" data-logo="/platform-abonelikleri/static/logos/ea-play.png?v=1a29fdc6b31">EA Play</option>
+        <option value="elevenlabs" data-logo="/platform-abonelikleri/static/logos/elevenlabs.png?v=1a29fdc6b2b">ElevenLabs</option>
+        <option value="exxen" data-logo="/platform-abonelikleri/static/logos/exxen.png?v=1a29fdc6b2b">Exxen</option>
+        <option value="exxen-spor" data-logo="/platform-abonelikleri/static/logos/exxen-spor.png?v=1a29fdc6b30">Exxen Spor</option>
+        <option value="fizy" data-logo="/platform-abonelikleri/static/logos/fizy.png?v=1a29fdc6b2b">fizy</option>
+        <option value="gain" data-logo="/platform-abonelikleri/static/logos/gain.png?v=1a29fdc6b2b">Gain</option>
+        <option value="geforce-now" data-logo="/platform-abonelikleri/static/logos/geforce-now.png?v=1a29fdc6b31">GeForce NOW (GAME+)</option>
+        <option value="getcontact" data-logo="/platform-abonelikleri/static/logos/getcontact.png?v=1a2a48eaee6">Getcontact</option>
+        <option value="github-copilot" data-logo="/platform-abonelikleri/static/logos/github-copilot.png?v=1a29fdc6b2b">GitHub Copilot</option>
+        <option value="goodnotes" data-logo="/platform-abonelikleri/static/logos/goodnotes.png?v=1a29fdc6b2b">Goodnotes</option>
+        <option value="google-ai" data-logo="/platform-abonelikleri/static/logos/google-ai.png?v=1a29fdc6b2b">Google AI (Gemini)</option>
+        <option value="google-one" data-logo="/platform-abonelikleri/static/logos/google-one.png?v=1a29fdc6b2c">Google One</option>
+        <option value="grammarly" data-logo="/platform-abonelikleri/static/logos/grammarly.png?v=1a29fdc6b2c">Grammarly</option>
+        <option value="grok" data-logo="/platform-abonelikleri/static/logos/grok.png?v=1a29fdc6b2c">Grok (X Premium)</option>
+        <option value="hbo-max" data-logo="/platform-abonelikleri/static/logos/hbo-max.png?v=1a29fdc6b2c">HBO Max</option>
+        <option value="hepsiburada-premium" data-logo="/platform-abonelikleri/static/logos/hepsiburada-premium.png?v=1a29fdc6b2c">Hepsiburada Premium</option>
+        <option value="hevy" data-logo="/platform-abonelikleri/static/logos/hevy.png?v=1a2a48eaef6">Hevy</option>
+        <option value="inshot" data-logo="/platform-abonelikleri/static/logos/inshot.png?v=1a2a48eaf06">InShot</option>
+        <option value="icloud-plus" data-logo="/platform-abonelikleri/static/logos/icloud-plus.png?v=1a29fdc6b31">iCloud+</option>
+        <option value="lifebox" data-logo="/platform-abonelikleri/static/logos/lifebox.png?v=1a29fdc6b2c">lifebox</option>
+        <option value="linkedin-premium" data-logo="/platform-abonelikleri/static/logos/linkedin-premium.png?v=1a29fdc6b2c">LinkedIn Premium</option>
+        <option value="meditopia" data-logo="/platform-abonelikleri/static/logos/meditopia.png?v=1a2a48eaf17">Meditopia</option>
+        <option value="meta-verified" data-logo="/platform-abonelikleri/static/logos/meta-verified.png?v=1a29fdc6b2d">Meta Verified</option>
+        <option value="microsoft-365" data-logo="/platform-abonelikleri/static/logos/microsoft-365.png?v=1a29fdc6b31">Microsoft 365</option>
+        <option value="midjourney" data-logo="/platform-abonelikleri/static/logos/midjourney.png?v=1a29fdc6b31">Midjourney</option>
+        <option value="mubi" data-logo="/platform-abonelikleri/static/logos/mubi.png?v=1a29fdc6b2d">MUBI</option>
+        <option value="muud" data-logo="/platform-abonelikleri/static/logos/muud.png?v=1a29fdc6b2d">Muud</option>
+        <option value="myfitnesspal" data-logo="/platform-abonelikleri/static/logos/myfitnesspal.png?v=1a2a48eaf28">MyFitnessPal</option>
+        <option value="nba-league-pass" data-logo="/platform-abonelikleri/static/logos/nba-league-pass.png?v=1a29fdc6b2d">NBA League Pass</option>
+        <option value="netflix" data-logo="/platform-abonelikleri/static/logos/netflix.png?v=1a29fdc6b2d">Netflix</option>
+        <option value="notion" data-logo="/platform-abonelikleri/static/logos/notion.png?v=1a29fdc6b2d">Notion</option>
+        <option value="perplexity" data-logo="/platform-abonelikleri/static/logos/perplexity.png?v=1a29fdc6b2d">Perplexity</option>
+        <option value="picsart" data-logo="/platform-abonelikleri/static/logos/picsart.png?v=1a2a48eaf39">Picsart</option>
+        <option value="ps-plus" data-logo="/platform-abonelikleri/static/logos/ps-plus.png?v=1a29fdc6b2e">PlayStation Plus</option>
+        <option value="poe" data-logo="/platform-abonelikleri/static/logos/poe.png?v=1a29fdc6b2d">Poe</option>
+        <option value="runway" data-logo="/platform-abonelikleri/static/logos/runway.png?v=1a29fdc6b2e">Runway</option>
+        <option value="s-sport-plus" data-logo="/platform-abonelikleri/static/logos/s-sport-plus.png?v=1a29fdc6b2e">S Sport Plus</option>
+        <option value="snapchat-plus" data-logo="/platform-abonelikleri/static/logos/snapchat-plus.png?v=1a29fdc6b2e">Snapchat+</option>
+        <option value="spotify" data-logo="/platform-abonelikleri/static/logos/spotify.png?v=1a29fdc6b2e">Spotify</option>
+        <option value="storytel" data-logo="/platform-abonelikleri/static/logos/storytel.png?v=1a29fdc6b2e">Storytel</option>
+        <option value="strava" data-logo="/platform-abonelikleri/static/logos/strava.png?v=1a29fdc6b2e">Strava</option>
+        <option value="suno" data-logo="/platform-abonelikleri/static/logos/suno.png?v=1a29fdc6b2f">Suno</option>
+        <option value="tabii" data-logo="/platform-abonelikleri/static/logos/tabii.png?v=1a29fdc6b2f">tabii</option>
+        <option value="telegram-premium" data-logo="/platform-abonelikleri/static/logos/telegram-premium.png?v=1a29fdc6b2f">Telegram Premium</option>
+        <option value="tivibu" data-logo="/platform-abonelikleri/static/logos/tivibu.png?v=1a29fdc6b2f">Tivibu</option>
+        <option value="tod" data-logo="/platform-abonelikleri/static/logos/tod.png?v=1a29fdc6b2f">TOD</option>
+        <option value="todoist" data-logo="/platform-abonelikleri/static/logos/todoist.png?v=1a29fdc6b2f">Todoist</option>
+        <option value="trendyol-plus" data-logo="/platform-abonelikleri/static/logos/trendyol-plus.png?v=1a29fdc6b30">Trendyol Plus</option>
+        <option value="tv-plus" data-logo="/platform-abonelikleri/static/logos/tv-plus.png?v=1a29fdc6b30">TV+</option>
+        <option value="uber-one" data-logo="/platform-abonelikleri/static/logos/uber-one.png?v=1a29fdc6b30">Uber One</option>
+        <option value="ubisoft-plus" data-logo="/platform-abonelikleri/static/logos/ubisoft-plus.png?v=1a29fdc6b31">Ubisoft+ (GAME+)</option>
+        <option value="vn" data-logo="/platform-abonelikleri/static/logos/vn.png?v=1a2a48eaf4a">VN Video Editör</option>
+        <option value="vsco" data-logo="/platform-abonelikleri/static/logos/vsco.png?v=1a2a48eaf5c">VSCO</option>
+        <option value="xbox-game-pass" data-logo="/platform-abonelikleri/static/logos/xbox-game-pass.png?v=1a29fdc6b30">Xbox Game Pass</option>
+        <option value="youtube-premium" data-logo="/platform-abonelikleri/static/logos/youtube-premium.png?v=1a29fdc6b30">YouTube Premium</option>
+        <option value="zoom" data-logo="/platform-abonelikleri/static/logos/zoom.png?v=1a29fdc6b30">Zoom</option>
+      </select>
+    </div>
+<span class="vs-mark" aria-hidden="true">VS</span>    <div class="vs-slot">
+      <span class="vs-logo" aria-hidden="true"><img hidden alt="" width="64" height="64"><span class="vs-plus">+</span></span>
+      <label for="servis-2">2. servis</label>
+      <select id="servis-2" name="s" class="select">
+        <option value="">Seçin</option>
+        <option value="1password" data-logo="/platform-abonelikleri/static/logos/1password.png?v=1a2a48eae92">1Password</option>
+        <option value="adguard" data-logo="/platform-abonelikleri/static/logos/adguard.png?v=1a2a48eaea4">AdGuard</option>
+        <option value="adobe-cc" data-logo="/platform-abonelikleri/static/logos/adobe-cc.png?v=1a29fdc6b31">Adobe Creative Cloud</option>
+        <option value="amazon-prime" data-logo="/platform-abonelikleri/static/logos/amazon-prime.png?v=1a29fdc6b28">Amazon Prime</option>
+        <option value="apple-arcade" data-logo="/platform-abonelikleri/static/logos/apple-arcade.png?v=1a29fdc6b31">Apple Arcade</option>
+        <option value="apple-music" data-logo="/platform-abonelikleri/static/logos/apple-music.png?v=1a29fdc6b28">Apple Music</option>
+        <option value="babbel" data-logo="/platform-abonelikleri/static/logos/babbel.png?v=1a29fdc6b28">Babbel</option>
+        <option value="beautyplus" data-logo="/platform-abonelikleri/static/logos/beautyplus.png?v=1a2a48eaeb5">BeautyPlus</option>
+        <option value="bein-connect" data-logo="/platform-abonelikleri/static/logos/bein-connect.png?v=1a29fdc6b29">beIN CONNECT</option>
+        <option value="bitdefender" data-logo="/platform-abonelikleri/static/logos/bitdefender.png?v=1a2a48eaec5">Bitdefender</option>
+        <option value="canva" data-logo="/platform-abonelikleri/static/logos/canva.png?v=1a29fdc6b29">Canva</option>
+        <option value="capcut" data-logo="/platform-abonelikleri/static/logos/capcut.png?v=1a29fdc6b29">CapCut</option>
+        <option value="character-ai" data-logo="/platform-abonelikleri/static/logos/character-ai.png?v=1a29fdc6b29">Character.AI</option>
+        <option value="chatgpt" data-logo="/platform-abonelikleri/static/logos/chatgpt.png?v=1a29fdc6b29">ChatGPT</option>
+        <option value="claude" data-logo="/platform-abonelikleri/static/logos/claude.png?v=1a29fdc6b29">Claude</option>
+        <option value="coursera-plus" data-logo="/platform-abonelikleri/static/logos/coursera-plus.png?v=1a29fdc6b29">Coursera Plus</option>
+        <option value="crunchyroll" data-logo="/platform-abonelikleri/static/logos/crunchyroll.png?v=1a29fdc6b29">Crunchyroll</option>
+        <option value="d-smart-go" data-logo="/platform-abonelikleri/static/logos/d-smart-go.png?v=1a29fdc6b2a">D-Smart GO</option>
+        <option value="deezer" data-logo="/platform-abonelikleri/static/logos/deezer.png?v=1a29fdc6b2a">Deezer</option>
+        <option value="disney-plus" data-logo="/platform-abonelikleri/static/logos/disney-plus.png?v=1a29fdc6b2a">Disney+</option>
+        <option value="diyetkolik" data-logo="/platform-abonelikleri/static/logos/diyetkolik.png?v=1a2a48eaed6">Diyetkolik</option>
+        <option value="dropbox" data-logo="/platform-abonelikleri/static/logos/dropbox.png?v=1a29fdc6b2a">Dropbox</option>
+        <option value="duolingo" data-logo="/platform-abonelikleri/static/logos/duolingo.png?v=1a29fdc6b2a">Duolingo</option>
+        <option value="ea-play" data-logo="/platform-abonelikleri/static/logos/ea-play.png?v=1a29fdc6b31">EA Play</option>
+        <option value="elevenlabs" data-logo="/platform-abonelikleri/static/logos/elevenlabs.png?v=1a29fdc6b2b">ElevenLabs</option>
+        <option value="exxen" data-logo="/platform-abonelikleri/static/logos/exxen.png?v=1a29fdc6b2b">Exxen</option>
+        <option value="exxen-spor" data-logo="/platform-abonelikleri/static/logos/exxen-spor.png?v=1a29fdc6b30">Exxen Spor</option>
+        <option value="fizy" data-logo="/platform-abonelikleri/static/logos/fizy.png?v=1a29fdc6b2b">fizy</option>
+        <option value="gain" data-logo="/platform-abonelikleri/static/logos/gain.png?v=1a29fdc6b2b">Gain</option>
+        <option value="geforce-now" data-logo="/platform-abonelikleri/static/logos/geforce-now.png?v=1a29fdc6b31">GeForce NOW (GAME+)</option>
+        <option value="getcontact" data-logo="/platform-abonelikleri/static/logos/getcontact.png?v=1a2a48eaee6">Getcontact</option>
+        <option value="github-copilot" data-logo="/platform-abonelikleri/static/logos/github-copilot.png?v=1a29fdc6b2b">GitHub Copilot</option>
+        <option value="goodnotes" data-logo="/platform-abonelikleri/static/logos/goodnotes.png?v=1a29fdc6b2b">Goodnotes</option>
+        <option value="google-ai" data-logo="/platform-abonelikleri/static/logos/google-ai.png?v=1a29fdc6b2b">Google AI (Gemini)</option>
+        <option value="google-one" data-logo="/platform-abonelikleri/static/logos/google-one.png?v=1a29fdc6b2c">Google One</option>
+        <option value="grammarly" data-logo="/platform-abonelikleri/static/logos/grammarly.png?v=1a29fdc6b2c">Grammarly</option>
+        <option value="grok" data-logo="/platform-abonelikleri/static/logos/grok.png?v=1a29fdc6b2c">Grok (X Premium)</option>
+        <option value="hbo-max" data-logo="/platform-abonelikleri/static/logos/hbo-max.png?v=1a29fdc6b2c">HBO Max</option>
+        <option value="hepsiburada-premium" data-logo="/platform-abonelikleri/static/logos/hepsiburada-premium.png?v=1a29fdc6b2c">Hepsiburada Premium</option>
+        <option value="hevy" data-logo="/platform-abonelikleri/static/logos/hevy.png?v=1a2a48eaef6">Hevy</option>
+        <option value="inshot" data-logo="/platform-abonelikleri/static/logos/inshot.png?v=1a2a48eaf06">InShot</option>
+        <option value="icloud-plus" data-logo="/platform-abonelikleri/static/logos/icloud-plus.png?v=1a29fdc6b31">iCloud+</option>
+        <option value="lifebox" data-logo="/platform-abonelikleri/static/logos/lifebox.png?v=1a29fdc6b2c">lifebox</option>
+        <option value="linkedin-premium" data-logo="/platform-abonelikleri/static/logos/linkedin-premium.png?v=1a29fdc6b2c">LinkedIn Premium</option>
+        <option value="meditopia" data-logo="/platform-abonelikleri/static/logos/meditopia.png?v=1a2a48eaf17">Meditopia</option>
+        <option value="meta-verified" data-logo="/platform-abonelikleri/static/logos/meta-verified.png?v=1a29fdc6b2d">Meta Verified</option>
+        <option value="microsoft-365" data-logo="/platform-abonelikleri/static/logos/microsoft-365.png?v=1a29fdc6b31">Microsoft 365</option>
+        <option value="midjourney" data-logo="/platform-abonelikleri/static/logos/midjourney.png?v=1a29fdc6b31">Midjourney</option>
+        <option value="mubi" data-logo="/platform-abonelikleri/static/logos/mubi.png?v=1a29fdc6b2d">MUBI</option>
+        <option value="muud" data-logo="/platform-abonelikleri/static/logos/muud.png?v=1a29fdc6b2d">Muud</option>
+        <option value="myfitnesspal" data-logo="/platform-abonelikleri/static/logos/myfitnesspal.png?v=1a2a48eaf28">MyFitnessPal</option>
+        <option value="nba-league-pass" data-logo="/platform-abonelikleri/static/logos/nba-league-pass.png?v=1a29fdc6b2d">NBA League Pass</option>
+        <option value="netflix" data-logo="/platform-abonelikleri/static/logos/netflix.png?v=1a29fdc6b2d">Netflix</option>
+        <option value="notion" data-logo="/platform-abonelikleri/static/logos/notion.png?v=1a29fdc6b2d">Notion</option>
+        <option value="perplexity" data-logo="/platform-abonelikleri/static/logos/perplexity.png?v=1a29fdc6b2d">Perplexity</option>
+        <option value="picsart" data-logo="/platform-abonelikleri/static/logos/picsart.png?v=1a2a48eaf39">Picsart</option>
+        <option value="ps-plus" data-logo="/platform-abonelikleri/static/logos/ps-plus.png?v=1a29fdc6b2e">PlayStation Plus</option>
+        <option value="poe" data-logo="/platform-abonelikleri/static/logos/poe.png?v=1a29fdc6b2d">Poe</option>
+        <option value="runway" data-logo="/platform-abonelikleri/static/logos/runway.png?v=1a29fdc6b2e">Runway</option>
+        <option value="s-sport-plus" data-logo="/platform-abonelikleri/static/logos/s-sport-plus.png?v=1a29fdc6b2e">S Sport Plus</option>
+        <option value="snapchat-plus" data-logo="/platform-abonelikleri/static/logos/snapchat-plus.png?v=1a29fdc6b2e">Snapchat+</option>
+        <option value="spotify" data-logo="/platform-abonelikleri/static/logos/spotify.png?v=1a29fdc6b2e">Spotify</option>
+        <option value="storytel" data-logo="/platform-abonelikleri/static/logos/storytel.png?v=1a29fdc6b2e">Storytel</option>
+        <option value="strava" data-logo="/platform-abonelikleri/static/logos/strava.png?v=1a29fdc6b2e">Strava</option>
+        <option value="suno" data-logo="/platform-abonelikleri/static/logos/suno.png?v=1a29fdc6b2f">Suno</option>
+        <option value="tabii" data-logo="/platform-abonelikleri/static/logos/tabii.png?v=1a29fdc6b2f">tabii</option>
+        <option value="telegram-premium" data-logo="/platform-abonelikleri/static/logos/telegram-premium.png?v=1a29fdc6b2f">Telegram Premium</option>
+        <option value="tivibu" data-logo="/platform-abonelikleri/static/logos/tivibu.png?v=1a29fdc6b2f">Tivibu</option>
+        <option value="tod" data-logo="/platform-abonelikleri/static/logos/tod.png?v=1a29fdc6b2f">TOD</option>
+        <option value="todoist" data-logo="/platform-abonelikleri/static/logos/todoist.png?v=1a29fdc6b2f">Todoist</option>
+        <option value="trendyol-plus" data-logo="/platform-abonelikleri/static/logos/trendyol-plus.png?v=1a29fdc6b30">Trendyol Plus</option>
+        <option value="tv-plus" data-logo="/platform-abonelikleri/static/logos/tv-plus.png?v=1a29fdc6b30">TV+</option>
+        <option value="uber-one" data-logo="/platform-abonelikleri/static/logos/uber-one.png?v=1a29fdc6b30">Uber One</option>
+        <option value="ubisoft-plus" data-logo="/platform-abonelikleri/static/logos/ubisoft-plus.png?v=1a29fdc6b31">Ubisoft+ (GAME+)</option>
+        <option value="vn" data-logo="/platform-abonelikleri/static/logos/vn.png?v=1a2a48eaf4a">VN Video Editör</option>
+        <option value="vsco" data-logo="/platform-abonelikleri/static/logos/vsco.png?v=1a2a48eaf5c">VSCO</option>
+        <option value="xbox-game-pass" data-logo="/platform-abonelikleri/static/logos/xbox-game-pass.png?v=1a29fdc6b30">Xbox Game Pass</option>
+        <option value="youtube-premium" data-logo="/platform-abonelikleri/static/logos/youtube-premium.png?v=1a29fdc6b30">YouTube Premium</option>
+        <option value="zoom" data-logo="/platform-abonelikleri/static/logos/zoom.png?v=1a29fdc6b30">Zoom</option>
+      </select>
+    </div>
+<span class="vs-mark" aria-hidden="true">VS</span>    <div class="vs-slot">
+      <span class="vs-logo" aria-hidden="true"><img hidden alt="" width="64" height="64"><span class="vs-plus">+</span></span>
+      <label for="servis-3">3. servis (isteğe bağlı)</label>
+      <select id="servis-3" name="s" class="select">
+        <option value="">Seçin</option>
+        <option value="1password" data-logo="/platform-abonelikleri/static/logos/1password.png?v=1a2a48eae92">1Password</option>
+        <option value="adguard" data-logo="/platform-abonelikleri/static/logos/adguard.png?v=1a2a48eaea4">AdGuard</option>
+        <option value="adobe-cc" data-logo="/platform-abonelikleri/static/logos/adobe-cc.png?v=1a29fdc6b31">Adobe Creative Cloud</option>
+        <option value="amazon-prime" data-logo="/platform-abonelikleri/static/logos/amazon-prime.png?v=1a29fdc6b28">Amazon Prime</option>
+        <option value="apple-arcade" data-logo="/platform-abonelikleri/static/logos/apple-arcade.png?v=1a29fdc6b31">Apple Arcade</option>
+        <option value="apple-music" data-logo="/platform-abonelikleri/static/logos/apple-music.png?v=1a29fdc6b28">Apple Music</option>
+        <option value="babbel" data-logo="/platform-abonelikleri/static/logos/babbel.png?v=1a29fdc6b28">Babbel</option>
+        <option value="beautyplus" data-logo="/platform-abonelikleri/static/logos/beautyplus.png?v=1a2a48eaeb5">BeautyPlus</option>
+        <option value="bein-connect" data-logo="/platform-abonelikleri/static/logos/bein-connect.png?v=1a29fdc6b29">beIN CONNECT</option>
+        <option value="bitdefender" data-logo="/platform-abonelikleri/static/logos/bitdefender.png?v=1a2a48eaec5">Bitdefender</option>
+        <option value="canva" data-logo="/platform-abonelikleri/static/logos/canva.png?v=1a29fdc6b29">Canva</option>
+        <option value="capcut" data-logo="/platform-abonelikleri/static/logos/capcut.png?v=1a29fdc6b29">CapCut</option>
+        <option value="character-ai" data-logo="/platform-abonelikleri/static/logos/character-ai.png?v=1a29fdc6b29">Character.AI</option>
+        <option value="chatgpt" data-logo="/platform-abonelikleri/static/logos/chatgpt.png?v=1a29fdc6b29">ChatGPT</option>
+        <option value="claude" data-logo="/platform-abonelikleri/static/logos/claude.png?v=1a29fdc6b29">Claude</option>
+        <option value="coursera-plus" data-logo="/platform-abonelikleri/static/logos/coursera-plus.png?v=1a29fdc6b29">Coursera Plus</option>
+        <option value="crunchyroll" data-logo="/platform-abonelikleri/static/logos/crunchyroll.png?v=1a29fdc6b29">Crunchyroll</option>
+        <option value="d-smart-go" data-logo="/platform-abonelikleri/static/logos/d-smart-go.png?v=1a29fdc6b2a">D-Smart GO</option>
+        <option value="deezer" data-logo="/platform-abonelikleri/static/logos/deezer.png?v=1a29fdc6b2a">Deezer</option>
+        <option value="disney-plus" data-logo="/platform-abonelikleri/static/logos/disney-plus.png?v=1a29fdc6b2a">Disney+</option>
+        <option value="diyetkolik" data-logo="/platform-abonelikleri/static/logos/diyetkolik.png?v=1a2a48eaed6">Diyetkolik</option>
+        <option value="dropbox" data-logo="/platform-abonelikleri/static/logos/dropbox.png?v=1a29fdc6b2a">Dropbox</option>
+        <option value="duolingo" data-logo="/platform-abonelikleri/static/logos/duolingo.png?v=1a29fdc6b2a">Duolingo</option>
+        <option value="ea-play" data-logo="/platform-abonelikleri/static/logos/ea-play.png?v=1a29fdc6b31">EA Play</option>
+        <option value="elevenlabs" data-logo="/platform-abonelikleri/static/logos/elevenlabs.png?v=1a29fdc6b2b">ElevenLabs</option>
+        <option value="exxen" data-logo="/platform-abonelikleri/static/logos/exxen.png?v=1a29fdc6b2b">Exxen</option>
+        <option value="exxen-spor" data-logo="/platform-abonelikleri/static/logos/exxen-spor.png?v=1a29fdc6b30">Exxen Spor</option>
+        <option value="fizy" data-logo="/platform-abonelikleri/static/logos/fizy.png?v=1a29fdc6b2b">fizy</option>
+        <option value="gain" data-logo="/platform-abonelikleri/static/logos/gain.png?v=1a29fdc6b2b">Gain</option>
+        <option value="geforce-now" data-logo="/platform-abonelikleri/static/logos/geforce-now.png?v=1a29fdc6b31">GeForce NOW (GAME+)</option>
+        <option value="getcontact" data-logo="/platform-abonelikleri/static/logos/getcontact.png?v=1a2a48eaee6">Getcontact</option>
+        <option value="github-copilot" data-logo="/platform-abonelikleri/static/logos/github-copilot.png?v=1a29fdc6b2b">GitHub Copilot</option>
+        <option value="goodnotes" data-logo="/platform-abonelikleri/static/logos/goodnotes.png?v=1a29fdc6b2b">Goodnotes</option>
+        <option value="google-ai" data-logo="/platform-abonelikleri/static/logos/google-ai.png?v=1a29fdc6b2b">Google AI (Gemini)</option>
+        <option value="google-one" data-logo="/platform-abonelikleri/static/logos/google-one.png?v=1a29fdc6b2c">Google One</option>
+        <option value="grammarly" data-logo="/platform-abonelikleri/static/logos/grammarly.png?v=1a29fdc6b2c">Grammarly</option>
+        <option value="grok" data-logo="/platform-abonelikleri/static/logos/grok.png?v=1a29fdc6b2c">Grok (X Premium)</option>
+        <option value="hbo-max" data-logo="/platform-abonelikleri/static/logos/hbo-max.png?v=1a29fdc6b2c">HBO Max</option>
+        <option value="hepsiburada-premium" data-logo="/platform-abonelikleri/static/logos/hepsiburada-premium.png?v=1a29fdc6b2c">Hepsiburada Premium</option>
+        <option value="hevy" data-logo="/platform-abonelikleri/static/logos/hevy.png?v=1a2a48eaef6">Hevy</option>
+        <option value="inshot" data-logo="/platform-abonelikleri/static/logos/inshot.png?v=1a2a48eaf06">InShot</option>
+        <option value="icloud-plus" data-logo="/platform-abonelikleri/static/logos/icloud-plus.png?v=1a29fdc6b31">iCloud+</option>
+        <option value="lifebox" data-logo="/platform-abonelikleri/static/logos/lifebox.png?v=1a29fdc6b2c">lifebox</option>
+        <option value="linkedin-premium" data-logo="/platform-abonelikleri/static/logos/linkedin-premium.png?v=1a29fdc6b2c">LinkedIn Premium</option>
+        <option value="meditopia" data-logo="/platform-abonelikleri/static/logos/meditopia.png?v=1a2a48eaf17">Meditopia</option>
+        <option value="meta-verified" data-logo="/platform-abonelikleri/static/logos/meta-verified.png?v=1a29fdc6b2d">Meta Verified</option>
+        <option value="microsoft-365" data-logo="/platform-abonelikleri/static/logos/microsoft-365.png?v=1a29fdc6b31">Microsoft 365</option>
+        <option value="midjourney" data-logo="/platform-abonelikleri/static/logos/midjourney.png?v=1a29fdc6b31">Midjourney</option>
+        <option value="mubi" data-logo="/platform-abonelikleri/static/logos/mubi.png?v=1a29fdc6b2d">MUBI</option>
+        <option value="muud" data-logo="/platform-abonelikleri/static/logos/muud.png?v=1a29fdc6b2d">Muud</option>
+        <option value="myfitnesspal" data-logo="/platform-abonelikleri/static/logos/myfitnesspal.png?v=1a2a48eaf28">MyFitnessPal</option>
+        <option value="nba-league-pass" data-logo="/platform-abonelikleri/static/logos/nba-league-pass.png?v=1a29fdc6b2d">NBA League Pass</option>
+        <option value="netflix" data-logo="/platform-abonelikleri/static/logos/netflix.png?v=1a29fdc6b2d">Netflix</option>
+        <option value="notion" data-logo="/platform-abonelikleri/static/logos/notion.png?v=1a29fdc6b2d">Notion</option>
+        <option value="perplexity" data-logo="/platform-abonelikleri/static/logos/perplexity.png?v=1a29fdc6b2d">Perplexity</option>
+        <option value="picsart" data-logo="/platform-abonelikleri/static/logos/picsart.png?v=1a2a48eaf39">Picsart</option>
+        <option value="ps-plus" data-logo="/platform-abonelikleri/static/logos/ps-plus.png?v=1a29fdc6b2e">PlayStation Plus</option>
+        <option value="poe" data-logo="/platform-abonelikleri/static/logos/poe.png?v=1a29fdc6b2d">Poe</option>
+        <option value="runway" data-logo="/platform-abonelikleri/static/logos/runway.png?v=1a29fdc6b2e">Runway</option>
+        <option value="s-sport-plus" data-logo="/platform-abonelikleri/static/logos/s-sport-plus.png?v=1a29fdc6b2e">S Sport Plus</option>
+        <option value="snapchat-plus" data-logo="/platform-abonelikleri/static/logos/snapchat-plus.png?v=1a29fdc6b2e">Snapchat+</option>
+        <option value="spotify" data-logo="/platform-abonelikleri/static/logos/spotify.png?v=1a29fdc6b2e">Spotify</option>
+        <option value="storytel" data-logo="/platform-abonelikleri/static/logos/storytel.png?v=1a29fdc6b2e">Storytel</option>
+        <option value="strava" data-logo="/platform-abonelikleri/static/logos/strava.png?v=1a29fdc6b2e">Strava</option>
+        <option value="suno" data-logo="/platform-abonelikleri/static/logos/suno.png?v=1a29fdc6b2f">Suno</option>
+        <option value="tabii" data-logo="/platform-abonelikleri/static/logos/tabii.png?v=1a29fdc6b2f">tabii</option>
+        <option value="telegram-premium" data-logo="/platform-abonelikleri/static/logos/telegram-premium.png?v=1a29fdc6b2f">Telegram Premium</option>
+        <option value="tivibu" data-logo="/platform-abonelikleri/static/logos/tivibu.png?v=1a29fdc6b2f">Tivibu</option>
+        <option value="tod" data-logo="/platform-abonelikleri/static/logos/tod.png?v=1a29fdc6b2f">TOD</option>
+        <option value="todoist" data-logo="/platform-abonelikleri/static/logos/todoist.png?v=1a29fdc6b2f">Todoist</option>
+        <option value="trendyol-plus" data-logo="/platform-abonelikleri/static/logos/trendyol-plus.png?v=1a29fdc6b30">Trendyol Plus</option>
+        <option value="tv-plus" data-logo="/platform-abonelikleri/static/logos/tv-plus.png?v=1a29fdc6b30">TV+</option>
+        <option value="uber-one" data-logo="/platform-abonelikleri/static/logos/uber-one.png?v=1a29fdc6b30">Uber One</option>
+        <option value="ubisoft-plus" data-logo="/platform-abonelikleri/static/logos/ubisoft-plus.png?v=1a29fdc6b31">Ubisoft+ (GAME+)</option>
+        <option value="vn" data-logo="/platform-abonelikleri/static/logos/vn.png?v=1a2a48eaf4a">VN Video Editör</option>
+        <option value="vsco" data-logo="/platform-abonelikleri/static/logos/vsco.png?v=1a2a48eaf5c">VSCO</option>
+        <option value="xbox-game-pass" data-logo="/platform-abonelikleri/static/logos/xbox-game-pass.png?v=1a29fdc6b30">Xbox Game Pass</option>
+        <option value="youtube-premium" data-logo="/platform-abonelikleri/static/logos/youtube-premium.png?v=1a29fdc6b30">YouTube Premium</option>
+        <option value="zoom" data-logo="/platform-abonelikleri/static/logos/zoom.png?v=1a29fdc6b30">Zoom</option>
+      </select>
+    </div>
+    <button type="submit" class="button vs-submit">Karşılaştır</button>
+  </form>
+</section>
+
+
+<p class="empty-note">Karşılaştırmak istediğiniz servisleri yukarıdan seçin.</p>
+
+<section class="vs-ideas">
+  <h2>Hazır karşılaştırmalar</h2>
+  <ul>
+    <li><a href="/platform-abonelikleri/karsilastir/?s=netflix,disney-plus,hbo-max">
+      <span class="vs-idea-logos"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/netflix.png?v=1a29fdc6b2d" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/disney-plus.png?v=1a29fdc6b2a" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/hbo-max.png?v=1a29fdc6b2c" alt="" width="42" height="42" decoding="async"></span>
+      <span>Netflix · Disney+ · HBO Max</span></a></li>
+    <li><a href="/platform-abonelikleri/karsilastir/?s=spotify,youtube-premium,apple-music">
+      <span class="vs-idea-logos"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/spotify.png?v=1a29fdc6b2e" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/youtube-premium.png?v=1a29fdc6b30" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/apple-music.png?v=1a29fdc6b28" alt="" width="42" height="42" decoding="async"></span>
+      <span>Spotify · YouTube Premium · Apple Music</span></a></li>
+    <li><a href="/platform-abonelikleri/karsilastir/?s=chatgpt,claude,google-ai">
+      <span class="vs-idea-logos"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/chatgpt.png?v=1a29fdc6b29" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/claude.png?v=1a29fdc6b29" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/google-ai.png?v=1a29fdc6b2b" alt="" width="42" height="42" decoding="async"></span>
+      <span>ChatGPT · Claude · Google AI (Gemini)</span></a></li>
+    <li><a href="/platform-abonelikleri/karsilastir/?s=icloud-plus,google-one,dropbox">
+      <span class="vs-idea-logos"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/icloud-plus.png?v=1a29fdc6b31" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/google-one.png?v=1a29fdc6b2c" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/dropbox.png?v=1a29fdc6b2a" alt="" width="42" height="42" decoding="async"></span>
+      <span>iCloud+ · Google One · Dropbox</span></a></li>
+    <li><a href="/platform-abonelikleri/karsilastir/?s=ps-plus,xbox-game-pass,ea-play">
+      <span class="vs-idea-logos"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/ps-plus.png?v=1a29fdc6b2e" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/xbox-game-pass.png?v=1a29fdc6b30" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/ea-play.png?v=1a29fdc6b31" alt="" width="42" height="42" decoding="async"></span>
+      <span>PlayStation Plus · Xbox Game Pass · EA Play</span></a></li>
+    <li><a href="/platform-abonelikleri/karsilastir/?s=amazon-prime,hepsiburada-premium">
+      <span class="vs-idea-logos"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/amazon-prime.png?v=1a29fdc6b28" alt="" width="42" height="42" decoding="async"><img class="avatar avatar-logo avatar-sm" src="/platform-abonelikleri/static/logos/hepsiburada-premium.png?v=1a29fdc6b2c" alt="" width="42" height="42" decoding="async"></span>
+      <span>Amazon Prime · Hepsiburada Premium</span></a></li>
+  </ul>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-notice">Fiyatlar servislerin resmi sayfalarından alınır. Ödeme yapmadan önce güncel fiyatı resmi sitede kontrol edin.</p>
+      <p class="footer-meta">Platform Abonelikleri · <a href="/platform-abonelikleri/alarm/">Fiyat alarmı</a> · <a href="/platform-abonelikleri/bildir/">Yanlış fiyat bildir</a> · <a href="/platform-abonelikleri/yontem/">Fiyatlar nereden geliyor?</a> · <a href="/platform-abonelikleri/gizlilik/">Gizlilik</a></p>
+    </div>
+  </footer>
+</body>
+</html>

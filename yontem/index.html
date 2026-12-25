@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Fiyatlar nereden geliyor? — Platform Abonelikleri</title>
+  <meta name="description" content="Abonelik fiyatlarının nereden alındığı, ne sıklıkla kontrol edildiği ve nasıl onaylandığı.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Platform Abonelikleri">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Fiyatlar nereden geliyor? — Platform Abonelikleri">
+  <meta property="og:description" content="Abonelik fiyatlarının nereden alındığı, ne sıklıkla kontrol edildiği ve nasıl onaylandığı.">
+  <script src="/platform-abonelikleri/static/js/theme-init.js?v=1a29f3ce9af"></script>
+  <link rel="preload" href="/platform-abonelikleri/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/platform-abonelikleri/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/platform-abonelikleri/static/css/site.css?v=1a2aa2d971f">
+  <link rel="stylesheet" href="/platform-abonelikleri/renkler.css">
+  <script src="/platform-abonelikleri/static/js/theme.js?v=1a29f3ce9af" defer></script>
+  <script src="/platform-abonelikleri/static/js/search.js?v=1a29fdce145" defer></script>
+  <script src="/platform-abonelikleri/static/js/effects.js?v=1a29f5ac8a9" defer></script>
+<link rel="canonical" href="https://berkem7.github.io/platform-abonelikleri/yontem/">  <link rel="stylesheet" href="/platform-abonelikleri/vitrin.css">
+  <script src="/platform-abonelikleri/vitrin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/platform-abonelikleri/"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M12 19v-8M19 19V5"/></svg></span>Platform Abonelikleri</a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="/platform-abonelikleri/aboneliklerim/" class="nav-highlight"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5M4 16.5 5.5 18 8 15M12 7h8M12 17h8"/></svg>Aboneliklerim</a>
+        <a href="/platform-abonelikleri/zamlar/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Son zamlar</a>
+        <a href="/platform-abonelikleri/karsilastir/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg>Karşılaştır</a>
+      </nav>
+      <form class="search" role="search" action="/platform-abonelikleri/ara/" method="get">
+        <label class="visually-hidden" for="arama">Servis ara</label>
+        <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search-input" id="arama" name="q" type="search" placeholder="Servis ara…" maxlength="100" autocomplete="off"
+               value=""
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="arama-onerileri"
+               data-api="/platform-abonelikleri/api/servisler.json">
+        <ul class="search-suggestions" id="arama-onerileri" role="listbox" aria-label="Öneriler" hidden></ul>
+      </form>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+  <p class="vitrin-note container">Bu, projenin gezilebilir kopyasıdır. Fiyatlar 25 Aralık 2026 tarihlidir, formlar kapalıdır. <a href="https://github.com/Berkem7/platform-abonelikleri">Kodlar GitHub'da</a></p>
+
+  <main id="icerik" class="container">
+<article class="prose">
+  <h1>Fiyatlar nereden geliyor?</h1>
+  <p>Sitedeki her fiyatın resmi bir kaynağı vardır. Servis sayfalarındaki "Kaynak" linkinden kendiniz de bakabilirsiniz.</p>
+
+  <h2>Kaynaklarımız</h2>
+  <ul>
+    <li>Servisin kendi Türkiye fiyat sayfası.</li>
+    <li>App Store Türkiye sayfası. Uygulamadan alınan abonelik web'dekinden farklı olabildiği için ayrı satırda gösterilir.</li>
+    <li>Şirketin resmi duyuruları ve raporları.</li>
+    <li>Resmi sayfaların Internet Archive'daki kopyaları: eski fiyatlar için ve sayfası programlara kapalı olan servislerde güncel fiyat için. İkinci durumda servis sayfasında kopyanın günü yazar.</li>
+  </ul>
+  <p>Haber sitelerindeki, forumlardaki ve karşılaştırma sitelerindeki fiyatları kullanmayız. Bir zam haberi çıkarsa bu bize sadece resmi sayfaya bakmamız gerektiğini söyler.</p>
+
+  <h2>Ne sıklıkla kontrol ediliyor?</h2>
+  <p>Otomatik okunabilen fiyatlara her gün şu saatlerde bakılması planlanır: 11.00 ve 20.00. Sayfası programlara kapalı olan serviste resmi sayfanın Internet Archive'daki en yeni kopyasına bakılır; bu kopya birkaç gün geriden gelebilir. Her servis sayfasında son kontrol tarihi yazar.</p>
+
+  <h2>Fiyat nasıl yayınlanıyor?</h2>
+  <p>Değişen fiyat kendiliğinden yayınlanmaz. Yeni fiyatın iki ayrı kontrolde aynı çıkması gerekir. Sonra bir kişi resmi kaynakla karşılaştırır ve onaylar. Kampanya, deneme süresi ve "ilk ay" fiyatlarını yazmayız.</p>
+
+  <h2>En son fiyat tarihi ne demek?</h2>
+  <p>En son fiyat tarihi, son zammın tarihidir. Hiç zam gelmediyse paketin o fiyatla çıktığı tarih yazar. Gün yazıyorsa o günü resmi sayfadan veya zammı duyuran haberlerden doğruladık. Haberleri sadece tarih için kullanırız; fiyatın kendisi her zaman resmi kaynaktandır. Kesin günü bulamadıysak sadece ayı yazarız: bu, yeni fiyatın resmi kaynakta ilk görüldüğü aydır; değişim ondan biraz önce olmuş olabilir. Zam da çıkış tarihi de bulunamadıysa fiyatı resmi sayfada gördüğümüz en eski ay yazar. Hiçbirini bilmiyorsak "—" yazar.</p>
+
+  <h2>"—" ne demek?</h2>
+  <p>Fiyat yerinde yazıyorsa o paketin fiyatını resmi kaynaktan doğrulayamadık demektir. Tahmini fiyat yazmayız.</p>
+
+  <h2>Servisler neye göre sıralanıyor?</h2>
+  <p>Kategori sayfalarında en popülerden en aza doğru sıralarız. Bu sıra kesin bir ölçüm değildir; Türkiye'deki bilinirliğe ve App Store'daki oy sayılarına bakarak hazırladık.</p>
+
+  <h2>Logolar kime ait?</h2>
+  <p>Logolar ve marka adları sahiplerine aittir. Sadece hangi servisten söz edildiğini göstermek için kullanılır; bu sitenin o şirketlerle bir bağlantısı yoktur.</p>
+
+  <h2>Yanlış bir fiyat mı gördünüz?</h2>
+  <p><a href="/platform-abonelikleri/bildir/">Bize bildirin</a>, resmi sayfadan yeniden kontrol edelim.</p>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-notice">Fiyatlar servislerin resmi sayfalarından alınır. Ödeme yapmadan önce güncel fiyatı resmi sitede kontrol edin.</p>
+      <p class="footer-meta">Platform Abonelikleri · <a href="/platform-abonelikleri/alarm/">Fiyat alarmı</a> · <a href="/platform-abonelikleri/bildir/">Yanlış fiyat bildir</a> · <a href="/platform-abonelikleri/yontem/">Fiyatlar nereden geliyor?</a> · <a href="/platform-abonelikleri/gizlilik/">Gizlilik</a></p>
+    </div>
+  </footer>
+</body>
+</html>
