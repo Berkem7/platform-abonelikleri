@@ -20,3 +20,7 @@ class InShotFetcher(AppStoreFetcher):
         "pro-monthly": Product("InShot Pro - Monthly"),
         "pro-yearly": Product("InShot Pro - Yearly"),
     }
+    turkish_names = {
+        "InShot Pro - Aylık": "InShot Pro - Monthly",
+        "InShot Pro - Yıllık": "InShot Pro - Yearly",
+    }

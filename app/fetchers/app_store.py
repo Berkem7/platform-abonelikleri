@@ -4,19 +4,26 @@ Sayfanın "In-App Purchases" / "Uygulama İçi Satın Almalar" bölümünde her 
 TL fiyatıdır ("Claude Pro - Monthly" / "₺999,99"). App Store bu listede dönem bilgisi vermez;
 bu yüzden sadece adında dönemi açıkça yazan ürünler okunur (okuyucu eşlemesinde belirtilir) ve
 ürün listede tek bir fiyatla geçmelidir. Aynı ad farklı fiyatlarla geçiyorsa okunmaz.
+
+Liste en fazla 10 üründür ve her açılışta başka 10 ürün gelebilir. Apple her sayfayı 15 dakika hafızasında tutar
+(Cache-Control: max-age=900), yani eksik liste birkaç dakika sonra yine aynı gelir. Aynı sayfanın Türkçe görünümü
+(?l=tr) ayrı tutulur ve listesi farklı olabilir: ana sayfada çıkmayan paket için ona da bir kez bakılır.
 """
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import timedelta
 from decimal import Decimal
 from typing import Literal
 
 from selectolax.lexbor import LexborHTMLParser
 
-from app.fetchers.base import Fetcher, FetchResult, NotListedError, ParseError, parse_tr_amount, snippet
-from app.models.enums import Currency
+from app.fetchers.base import Fetcher, FetchResult, NotListedError, ParseError, PlanSpec, parse_tr_amount, snippet
+from app.models.enums import Channel, Currency
 
-HEADINGS = ("In-App Purchases", "Uygulama İçi Satın Almalar")
+HEADINGS = ("In-App Purchases", "Uygulama İçi Satın Almalar", "Uygulama İçi Satın Alımlar")
+TURKISH_VIEW = "?l=tr"
+CACHE_TIME = timedelta(minutes=15)  # Apple'ın sayfayı hafızasında tuttuğu süre; bundan önce yeniden bakmak işe yaramaz
 # App Store en fazla bu kadar satır gösterir; daha çok ürünü olan uygulamada her açılışta başkaları çıkabilir
 FULL_LIST = 10
 # checks.py bu sebeple okunmayan paketi 7 gün boyunca hiç görünmezse bildirir
@@ -77,7 +84,52 @@ class Product:
     ratio: tuple[Decimal, Decimal] = YEARLY_RATIO  # farklıysa servisin resmi yıllık indirim oranına dayanır
 
 
-class AppStoreFetcher(Fetcher):
+class AppStorePage(Fetcher):
+    """Ana sayfası App Store Türkiye olan okuyucu. Listede çıkmayan paket için Türkçe görünüme de bakar."""
+
+    # Türkçe sayfadaki ürün adı → İngilizce sayfadaki ad. Sadece iki sayfada da görülüp doğrulanan adlar yazılır;
+    # burada olmayan ad iki sayfada aynıdır veya bilinmiyordur, tahmin edilmez.
+    turkish_names: dict[str, str] = {}
+
+    def read(self, purchases: dict[str, set[str]], url: str, full: bool) -> list[FetchResult]:
+        """Ürün listesinden paketleri okur. full: liste dolu, yani görünmeyen ürün bu seferlik çıkmamış olabilir."""
+        raise NotImplementedError
+
+    def parse(self, html: str, url: str) -> list[FetchResult]:
+        return self.read(in_app_purchases(html, url), url, len(_rows(html, url)) >= FULL_LIST)
+
+    def other_view(self, missing: list[PlanSpec]) -> str | None:
+        if all(spec.channel != Channel.APP_STORE for spec in missing):
+            return None
+        return self.url.split("?")[0] + TURKISH_VIEW
+
+    def parse_other_view(self, pages: list[tuple[str, str]], keys: set[str], strict: bool) -> list[FetchResult]:
+        """Önce Türkçe sayfanın kendi listesi, yetmezse bütün sayfaların birleşimi okunur (aylık fiyat birinde, yıllık öbüründe
+        olabilir). strict ise sadece birleşim: sayfalar farklı fiyat gösterdiyse paket yine okunmaz."""
+        url, html = pages[-1]
+        view: dict[str, set[str]] = {}
+        for name, prices in in_app_purchases(html, url).items():
+            view.setdefault(self.turkish_names.get(name, name), set()).update(prices)
+        merged = {name: set(prices) for name, prices in view.items()}
+        for page_url, page in pages[:-1]:
+            if "apps.apple.com/tr/" not in page_url:
+                continue
+            try:
+                listed = in_app_purchases(page, page_url)
+            except ParseError:
+                continue
+            for name, prices in listed.items():
+                merged.setdefault(name, set()).update(prices)
+
+        found: dict[str, FetchResult] = {}
+        for purchases in (merged,) if strict else (view, merged):
+            for result in self.read(purchases, url, full=True):
+                if result.plan_key in keys:
+                    found.setdefault(result.plan_key, replace(result, raw_snippet=snippet(f"{result.raw_snippet} (Türkçe sayfa)")))
+        return list(found.values())
+
+
+class AppStoreFetcher(AppStorePage):
     """Fiyatı sadece App Store Türkiye sayfasından okunan servisler.
 
     Beklenen ürün yoksa veya fiyatı tek anlamlı değilse o paket okunmaz: kontrol "başarısız" olur ve
@@ -88,9 +140,7 @@ class AppStoreFetcher(Fetcher):
 
     products: dict[str, Product]
 
-    def parse(self, html: str, url: str) -> list[FetchResult]:
-        purchases = in_app_purchases(html, url)
-        full = len(_rows(html, url)) >= FULL_LIST
+    def read(self, purchases: dict[str, set[str]], url: str, full: bool) -> list[FetchResult]:
         results = []
         for key, product in self.products.items():
             if product.name not in purchases and full:

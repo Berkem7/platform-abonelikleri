@@ -19,3 +19,7 @@ class DiyetkolikFetcher(AppStoreFetcher):
         "premium-monthly": Product("Monthly"),
         "premium-yearly": Product("Yearly Subscription"),
     }
+    turkish_names = {
+        "1 Aylık Abonelik": "Monthly",
+        "Yıllık Abonelik": "Yearly Subscription",
+    }

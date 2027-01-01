@@ -136,7 +136,7 @@ def sitemap(request: Request, db: Session = Depends(get_db)) -> Response:
     site = get_settings().site_url.rstrip("/")
     pages: list[tuple[str, str | None]] = [
         (request.url_for(name).path, None)
-        for name in ("home", "my_subscriptions_page", "increases_page", "compare_page", "alert_page", "report_page", "missing_page", "method_page", "privacy_page")
+        for name in ("home", "my_subscriptions_page", "increases_page", "compare_page", "alert_page", "contact_page", "report_page", "missing_page", "method_page", "privacy_page")
     ]
     pages += [(f"/kategori/{c.category.slug}", None) for c in category_counts(db)]
     for summary in sorted(load_summaries(db, today_istanbul()), key=lambda s: s.service.slug):

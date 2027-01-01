@@ -111,7 +111,7 @@ async def security_headers(request: Request, call_next):
         # dış sitelere adres gitmez. no-referrer olursa Safari form POST'unda "Origin: null" gönderir
         # ve giriş "Güvenlik doğrulaması başarısız" hatasıyla reddedilir.
         response.headers["Referrer-Policy"] = "same-origin"
-    elif request.url.path in ("/alarm", "/bildir", "/eksik-abonelik") or request.url.path.startswith("/alarm/"):
+    elif request.url.path in ("/alarm", "/bildir", "/bize-ulasin", "/eksik-abonelik") or request.url.path.startswith("/alarm/"):
         # Adreste gizli link anahtarı olabilir: önbelleğe alınmaz, dış siteye gönderilmez (form için same-origin)
         response.headers["Cache-Control"] = "no-store"
         response.headers["Referrer-Policy"] = "same-origin"

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import MYSQL_TABLE_ARGS, Base, UTCDateTime, str_enum, utcnow
 from app.models.catalog import Service
-from app.models.enums import CheckResult, CheckTrigger
+from app.models.enums import CheckResult, CheckTrigger, ContactTopic
 
 
 class CheckRun(Base):
@@ -67,9 +67,17 @@ class UserReport(Base):
     # Boşsa bildirim sitede olmayan bir abonelik içindir; adı missing_name'dedir
     service_id: Mapped[int | None] = mapped_column(ForeignKey("services.id"))
     missing_name: Mapped[str | None] = mapped_column(String(80))
+    # Sadece "Bize ulaşın" formundan gelenlerde dolu
+    topic: Mapped[ContactTopic | None] = mapped_column(str_enum(ContactTopic, "contact_topic"))
     message: Mapped[str] = mapped_column(Text)
     screenshot_path: Mapped[str | None] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     handled_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
 
     service: Mapped[Service | None] = relationship()
+
+    @property
+    def title(self) -> str:
+        if self.topic:
+            return self.topic.label + (f": {self.service.name}" if self.service else "")
+        return self.service.name if self.service else f"Listede yok: {self.missing_name}"

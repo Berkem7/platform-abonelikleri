@@ -1,4 +1,4 @@
-"""Ziyaretçi bildirimleri: /bildir (fiyat yanlış / zam geldi) ve /eksik-abonelik (listede olmayan abonelik)."""
+"""Ziyaretçi bildirimleri: /bize-ulasin (konu seçmeli form), /bildir (fiyat yanlış / zam geldi) ve /eksik-abonelik (listede olmayan abonelik)."""
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from fastapi.concurrency import run_in_threadpool
@@ -9,6 +9,7 @@ from starlette.exceptions import HTTPException
 
 from app.db import SessionLocal, engine, get_db
 from app.models.base import utcnow
+from app.models.enums import ContactTopic
 from app.ratelimit import REPORT_LIMIT, limiter
 from app.services import reports
 from app.services.images import MAX_BYTES, ImageRejected
@@ -147,5 +148,65 @@ def _handle_missing(request: Request, background: BackgroundTasks, db: Session, 
         request, "alert_message.html",
         {"title": "Teşekkürler, bildiriminizi aldık", "button": None, "link": ("/aboneliklerim", "Aboneliklerim sayfasına dön"),
          "text": "Resmi fiyatını araştıracağız. Bulabilirsek siteye ekleyeceğiz."},
+        background=background,
+    )
+
+
+def _contact_page(request: Request, db: Session, *, konu="", servis="", message="", errors=None, status=200):
+    csrf = form_token(request)
+    response = templates.TemplateResponse(
+        request, "contact_form.html",
+        {"topics": list(ContactTopic), "topic": konu, "services": active_services(db), "selected": servis,
+         "message": message[:reports.MAX_MESSAGE], "errors": errors or {}, "csrf_token": csrf, "max_message": reports.MAX_MESSAGE},
+        status_code=status,
+    )
+    set_form_token(response, csrf)
+    return response
+
+
+@router.get("/bize-ulasin", response_class=HTMLResponse)
+def contact_page(request: Request, db: Session = Depends(get_db)):
+    return _contact_page(request, db)
+
+
+@router.post("/bize-ulasin", response_class=HTMLResponse)
+@limiter.limit(REPORT_LIMIT)
+async def contact_submit(request: Request, background: BackgroundTasks, db: Session = Depends(get_db)):
+    try:
+        form = await request.form(max_files=0, max_fields=10)
+    except HTTPException:
+        return await run_in_threadpool(_contact_page, request, db, errors={"form": "Form okunamadı. Lütfen tekrar deneyin."}, status=400)
+    text = {k: v for k, v in form.items() if isinstance(v, str)}
+    return await run_in_threadpool(_handle_contact, request, background, db, text)
+
+
+def _handle_contact(request: Request, background: BackgroundTasks, db: Session, text: dict[str, str]):
+    konu, servis, message = text.get("konu", ""), text.get("servis", ""), _clean(text.get("mesaj", ""))
+    typed = {"konu": konu, "servis": servis, "message": message}
+    if not form_token_ok(request, text.get("csrf_token")):
+        return _contact_page(request, db, **typed, status=403, errors={"form": "Sayfa uzun süre açık kalmış. Lütfen tekrar gönderin."})
+    topic = next((t for t in ContactTopic if t.value == konu), None)
+    service = next((s for s in active_services(db) if s.slug == servis), None)
+    errors = {}
+    if topic is None:
+        errors["konu"] = "Listeden bir konu seçin."
+    elif service is None and (servis or topic.is_price):
+        errors["servis"] = "Hangi servis olduğunu listeden seçin."
+    if not reports.MIN_MESSAGE <= len(message) <= reports.MAX_MESSAGE:
+        errors["mesaj"] = f"Mesaj {reports.MIN_MESSAGE} ile {reports.MAX_MESSAGE} karakter arasında olmalı."
+    if not errors and not text.get("website"):  # doluysa bot: aynı cevap verilir, kayıt açılmaz
+        try:
+            report = reports.save_contact(db, topic, service, message, utcnow())
+            db.commit()
+            background.add_task(follow_up, report.id)
+        except reports.ReportsFull:
+            errors["form"] = "Şu anda yeni mesaj alamıyoruz. Lütfen daha sonra deneyin."
+    if errors:
+        db.rollback()
+        return _contact_page(request, db, **typed, errors=errors, status=400)
+    return templates.TemplateResponse(
+        request, "alert_message.html",
+        {"title": "Teşekkürler, mesajınızı aldık", "button": None, "link": ("/", "Ana sayfaya dön"),
+         "text": "Fiyatı resmi sayfadan kontrol edeceğiz." if topic.is_price else "Yazdığınızı okuyup ilgileneceğiz."},
         background=background,
     )

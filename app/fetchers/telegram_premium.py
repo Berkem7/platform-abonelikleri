@@ -12,15 +12,15 @@ Bu yüzden ek kontrol yapılır: yıllık fiyat aylıktan büyük ve 12 aylıkta
 import re
 from decimal import Decimal
 
-from app.fetchers.app_store import NOT_LISTED, in_app_purchases
-from app.fetchers.base import Fetcher, FetchResult, PlanSpec, parse_tr_amount, snippet
+from app.fetchers.app_store import NOT_LISTED, AppStorePage
+from app.fetchers.base import FetchResult, PlanSpec, parse_tr_amount, snippet
 from app.models.enums import Channel, Currency, Period
 
 MONTHLY, YEARLY = "Telegram Premium", "Telegram Premium Annual"
 _TRY = re.compile(r"^₺(\d{1,3}(?:\.\d{3})*,\d{2})$")
 
 
-class TelegramPremiumFetcher(Fetcher):
+class TelegramPremiumFetcher(AppStorePage):
     service_slug = "telegram-premium"
     url = "https://apps.apple.com/tr/app/telegram-messenger/id686449807"
     plans = (
@@ -35,8 +35,7 @@ class TelegramPremiumFetcher(Fetcher):
             return None
         return parse_tr_amount(match[1])
 
-    def parse(self, html: str, url: str) -> list[FetchResult]:
-        purchases = in_app_purchases(html, url)
+    def read(self, purchases: dict[str, set[str]], url: str, full: bool) -> list[FetchResult]:
         monthly = self._price("monthly", MONTHLY, purchases)
         yearly = self._price("yearly", YEARLY, purchases)
         if monthly is not None and (yearly is None or not monthly < yearly < monthly * 12):

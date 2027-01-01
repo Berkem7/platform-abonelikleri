@@ -23,3 +23,7 @@ class VscoFetcher(AppStoreFetcher):
         "pro-monthly": Product("Monthly Pro"),
         "pro-yearly": Product("Yearly Pro"),
     }
+    turkish_names = {
+        "Aylık Pro": "Monthly Pro",
+        "Yıllık Pro": "Yearly Pro",
+    }

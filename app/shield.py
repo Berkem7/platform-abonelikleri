@@ -120,7 +120,7 @@ class PageCacheMiddleware:
     - Sıkıştırma sadece burada yapılır: cookie veya gizli anahtar taşıyan sayfalar sıkıştırılmaz (BREACH).
     """
 
-    SKIP = ("/static/", "/yonetim", "/alarm", "/bildir", "/eksik-abonelik", "/saglik", "/ara")
+    SKIP = ("/static/", "/yonetim", "/alarm", "/bildir", "/bize-ulasin", "/eksik-abonelik", "/saglik", "/ara")
     PARAMS = {"/": ("sirala",), "/zamlar": ("donem", "kategori", "sayfa"), "/karsilastir": ("s",)}
     TEXT = (b"text/", b"application/json", b"application/xml")
 

@@ -276,14 +276,15 @@ def test_package_left_out_of_a_changing_list_is_reported_only_after_a_week(seede
     label = "Kişisel (yıllık) · App Store"
     run(seeded, "adguard", fixture("adguard_app_store.html"))
     memory_email.clear()
-    outcome = run(seeded, "adguard", fixture("adguard_rotated.html"), at=T + timedelta(hours=9))
+    rotated = [(200, fixture("adguard_rotated.html"))] * 2  # ana sayfa ve Türkçe görünümü
+    outcome = run_pages(seeded, "adguard", *rotated, at=T + timedelta(hours=9))
     assert outcome.run.result == CheckResult.CHANGED and outcome.created == []  # diğer üçü hâlâ onay bekliyor
     assert f"{label}: App Store bu açılışta paketi listelemedi" in outcome.run.message and memory_email == []
 
     for day in (3, 6):
-        run(seeded, "adguard", fixture("adguard_rotated.html"), at=T + timedelta(days=day))
+        run_pages(seeded, "adguard", *rotated, at=T + timedelta(days=day))
     assert memory_email == []
-    late = run(seeded, "adguard", fixture("adguard_rotated.html"), at=T + timedelta(days=8))
+    late = run_pages(seeded, "adguard", *rotated, at=T + timedelta(days=8))
     assert late.run.result == CheckResult.FAILED and len(memory_email) == 1
     assert f"{label}: en az 7 gündür listede yok" in memory_email[0].body
 
@@ -406,7 +407,7 @@ def test_every_plan_increase_is_caught_and_reported(seeded, memory_email, slug):
 
 def test_duolingo_missing_from_rotating_list_is_reported_only_after_a_week(seeded, memory_email):
     def check(name, when):
-        site = FakeSite([(200, fixture(name))] * 2)  # iPhone ve iPad sayfası
+        site = FakeSite([(200, fixture(name))] * 3)  # iPhone ve iPad sayfası, gerekirse Türkçe görünüm
         return check_service(seeded, service(seeded, "duolingo"), CheckTrigger.SCHEDULE, site.client([]), clock=lambda: when)
 
     assert check("duolingo_app_store.html", T).created and memory_email == []

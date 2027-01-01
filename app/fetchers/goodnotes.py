@@ -20,3 +20,7 @@ class GoodnotesFetcher(AppStoreFetcher):
         "essential-yearly": Product("Essential (Yearly)"),
         "pro-yearly": Product("Pro (Yearly)"),
     }
+    turkish_names = {
+        "Temel (yıllık)": "Essential (Yearly)",
+        "Pro (yıllık)": "Pro (Yearly)",
+    }

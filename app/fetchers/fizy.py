@@ -39,6 +39,9 @@ class FizyFetcher(AppStoreFetcher):
     products = {
         "student": Product("fizy Premium Student 1 Month"),
     }
+    turkish_names = {
+        "fizy Premium Öğrenci": "fizy Premium Student 1 Month",
+    }
 
     def parse_web(self, text: str, url: str) -> list[FetchResult]:
         try:

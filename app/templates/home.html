@@ -21,14 +21,16 @@
         <p class="lead">Türkiye'deki dijital aboneliklerin güncel TL fiyatları ve zamları.</p>
       </div>
       <div class="hero-card" id="aboneliklerim-kutu">
-        <p class="hero-avatars" aria-hidden="true">{% for service in popular %}{{ avatar(service) }}{% endfor %}</p>
         <h2 class="section-title">Aboneliklerinize ayda ne kadar ödüyorsunuz?</h2>
         <p class="my-promo-text">Kullandığınız servisleri ve paketleri seçin, toplamı hemen görün.</p>
-        <a class="button" href="{{ url_for('my_subscriptions_page') }}">Toplamımı hesapla</a>
+        <div class="hero-card-foot">
+          <p class="hero-avatars" aria-hidden="true">{% for service in popular %}{{ avatar(service) }}{% endfor %}</p>
+          <a class="button" href="{{ url_for('my_subscriptions_page') }}">Toplamımı hesapla</a>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="son-zamlar-baslik">
+    <section class="section section-near" aria-labelledby="son-zamlar-baslik">
       <h2 id="son-zamlar-baslik" class="section-title">En son zam alanlar</h2>
       {% if latest %}
       <div class="increase-grid">

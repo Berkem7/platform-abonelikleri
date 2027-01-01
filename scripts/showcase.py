@@ -28,7 +28,7 @@ from app.timeutil import MONTHS_FULL
 FILES = Path(__file__).parent / "showcase_files"
 STATIC = Path(__file__).parent.parent / "app" / "static"
 
-START_PAGES = ("/", "/aboneliklerim", "/zamlar", "/karsilastir", "/ara", "/alarm", "/bildir", "/eksik-abonelik", "/yontem", "/gizlilik")
+START_PAGES = ("/", "/aboneliklerim", "/zamlar", "/karsilastir", "/ara", "/alarm", "/bize-ulasin", "/bildir", "/eksik-abonelik", "/yontem", "/gizlilik")
 # Bu ekler ayrı sayfa olur (sıra klasör adını belirler); diğer ekler (?servis=, ?s=, ?q=) sayfayı değiştirmez
 PAGE_PARAMS = ("sirala", "kanal", "donem", "kategori", "sayfa")
 COMPARE_PARTS = "karsilastir/parcalar.html"

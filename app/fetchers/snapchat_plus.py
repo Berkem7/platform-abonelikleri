@@ -8,8 +8,8 @@ Aile paketi tek adla geçer: "Snapchat+ Monthly Family Plan". Hediye paketleri v
 
 import re
 
-from app.fetchers.app_store import NOT_LISTED, in_app_purchases
-from app.fetchers.base import Fetcher, FetchResult, PlanSpec, parse_tr_amount, snippet
+from app.fetchers.app_store import NOT_LISTED, AppStorePage
+from app.fetchers.base import FetchResult, PlanSpec, parse_tr_amount, snippet
 from app.models.enums import Channel, Currency, Period
 
 PRODUCTS = {
@@ -19,7 +19,7 @@ PRODUCTS = {
 _TRY = re.compile(r"^₺(\d{1,3}(?:\.\d{3})*,\d{2})$")
 
 
-class SnapchatPlusFetcher(Fetcher):
+class SnapchatPlusFetcher(AppStorePage):
     service_slug = "snapchat-plus"
     url = "https://apps.apple.com/tr/app/snapchat/id447188370"
     plans = (
@@ -27,8 +27,7 @@ class SnapchatPlusFetcher(Fetcher):
         PlanSpec(key="family", name="Aile", period=Period.MONTHLY, channel=Channel.APP_STORE),
     )
 
-    def parse(self, html: str, url: str) -> list[FetchResult]:
-        purchases = in_app_purchases(html, url)
+    def read(self, purchases: dict[str, set[str]], url: str, full: bool) -> list[FetchResult]:
         results = []
         for key, names in PRODUCTS.items():
             prices = set().union(*(purchases.get(name, set()) for name in names))

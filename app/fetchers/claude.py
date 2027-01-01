@@ -13,8 +13,8 @@ from decimal import Decimal
 
 from selectolax.lexbor import LexborHTMLParser
 
-from app.fetchers.app_store import NOT_LISTED, in_app_purchases
-from app.fetchers.base import Fetcher, FetchResult, ParseError, PlanSpec, parse_tr_amount, snippet
+from app.fetchers.app_store import NOT_LISTED, AppStorePage
+from app.fetchers.base import FetchResult, ParseError, PlanSpec, parse_tr_amount, snippet
 from app.models.enums import Channel, Currency, Period
 
 APP_STORE_URL = "https://apps.apple.com/tr/app/claude-by-anthropic/id6473753684"
@@ -33,7 +33,7 @@ def _text(node) -> str:
     return " ".join(node.text().replace("\xa0", " ").split())
 
 
-class ClaudeFetcher(Fetcher):
+class ClaudeFetcher(AppStorePage):
     service_slug = "claude"
     url = APP_STORE_URL
     extra_urls = (PRICING_URL,)
@@ -45,9 +45,7 @@ class ClaudeFetcher(Fetcher):
         PlanSpec(key="pro-web", name="Pro", period=Period.MONTHLY, currency=Currency.USD),
     )
 
-    def parse(self, html: str, url: str) -> list[FetchResult]:
-        """Sadece App Store sayfası (tek sayfayla deneme)."""
-        purchases = in_app_purchases(html, url)
+    def read(self, purchases: dict[str, set[str]], url: str, full: bool) -> list[FetchResult]:
         results = []
         for key, product in APP_PRODUCTS.items():
             prices = purchases.get(product, set())

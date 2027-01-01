@@ -19,3 +19,7 @@ class MeditopiaFetcher(AppStoreFetcher):
         "premium-monthly": Product("Meditopia Premium Monthly"),
         "premium-yearly": Product("Meditopia Premium Annual"),
     }
+    # Türkçe sayfadaki "Meditopia Premium Yıllık" yazılmaz: aynı ad kampanya fiyatında da geçiyor
+    turkish_names = {
+        "Meditopia Premium Aylık": "Meditopia Premium Monthly",
+    }

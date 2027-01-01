@@ -1,4 +1,4 @@
-""""Fiyat yanlış mı? Bildir" ve "Aboneliğiniz listede yok mu?" formları: kayıt, admin'e haber, ekstra resmi sayfa kontrolü ve eski kayıtların silinmesi.
+""""Bize ulaşın", "Fiyat yanlış mı? Bildir" ve "Aboneliğiniz listede yok mu?" formları: kayıt, admin'e haber, ekstra resmi sayfa kontrolü ve eski kayıtların silinmesi.
 
 Bildirimdeki fiyat hiçbir zaman kendiliğinden kullanılmaz; sadece "resmi sayfaya bak" uyarısıdır.
 """
@@ -16,7 +16,7 @@ from app.email.sender import try_send_email
 from app.fetchers.base import PageClient
 from app.models import CheckRun, Service, UserReport
 from app.models.base import utcnow
-from app.models.enums import CheckTrigger
+from app.models.enums import CheckTrigger, ContactTopic
 from app.services.images import clean_image
 
 logger = logging.getLogger("app.reports")
@@ -66,6 +66,16 @@ def save_missing(db: Session, name: str, message: str, now: datetime) -> UserRep
     return report
 
 
+def save_contact(db: Session, topic: ContactTopic, service: Service | None, message: str, now: datetime) -> UserReport:
+    """"Bize ulaşın" formu."""
+    if open_count(db) >= MAX_OPEN:
+        raise ReportsFull
+    report = UserReport(topic=topic, service=service, message=message, created_at=now)
+    db.add(report)
+    db.flush()
+    return report
+
+
 def screenshot_file(report: UserReport) -> Path | None:
     if not report.screenshot_path:
         return None
@@ -96,7 +106,7 @@ def list_reports(db: Session) -> tuple[list[UserReport], list[UserReport]]:
 def follow_up(session_factory: sessionmaker, engine: Engine, report_id: int, client_factory=PageClient) -> None:
     """Formdan sonra arka planda: admin'e e-posta ve servisin resmi sayfasına ekstra kontrol.
 
-    Sitede olmayan abonelik bildiriminde sadece e-posta gider.
+    Resmi sayfaya sadece fiyatla ilgili bildirimde bakılır; diğerlerinde sadece e-posta gider.
     """
     from app.scheduler.jobs import check_one  # jobs bu modülü kullanır (purge); döngü olmasın
 
@@ -108,6 +118,16 @@ def follow_up(session_factory: sessionmaker, engine: Engine, report_id: int, cli
         service = report.service
         today = db.scalar(select(func.count()).select_from(UserReport).where(UserReport.created_at > now - timedelta(days=1)))
         settings = get_settings()
+        if report.topic and not (report.topic.is_price and service):
+            if settings.admin_notify_email and today <= MAX_MAILS_PER_DAY:
+                try_send_email(
+                    settings.admin_notify_email, f"[Bize ulaşın] {report.title}",
+                    f"Bir ziyaretçi \"Bize ulaşın\" formundan yazdı.\n\nKonu: {report.topic.label}\n"
+                    + (f"Servis: {service.name}\n" if service else "")
+                    + f"\nYazdığı:\n{report.message}\n\n"
+                    f"Bildirimi aç:\n{settings.site_url.rstrip('/')}/yonetim/bildirimler\n",
+                )
+            return
         if service is None:
             if settings.admin_notify_email and today <= MAX_MAILS_PER_DAY:
                 try_send_email(
@@ -121,6 +141,7 @@ def follow_up(session_factory: sessionmaker, engine: Engine, report_id: int, cli
             try_send_email(
                 settings.admin_notify_email, f"[Bildirim] {service.name} fiyatı yanlış olabilir",
                 f"Bir ziyaretçi {service.name} için bildirim gönderdi. Doğru olmayabilir; sitede hiçbir şey değişmedi.\n\n"
+                + (f"Konu: {report.topic.label}\n\n" if report.topic else "") +
                 f"Yazdığı:\n{report.message}\n\n"
                 + ("Ekran görüntüsü de ekledi.\n\n" if report.screenshot_path else "")
                 + f"1) Resmi sayfaya bak:\n{service.official_url or '(resmi adres kayıtlı değil)'}\n\n"

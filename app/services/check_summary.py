@@ -2,7 +2,8 @@
 
 Her planlı kontrolden sonra tek e-posta gider. "Hepsi kontrol edildi" sadece her
 aktif paketin fiyatı o kontrolde gerçekten okunduysa yazılır (check_runs.details); okunamayan varsa adı yazılır.
-"Zam geldi" sadece iki ayrı kontrolde aynı görülüp kesinleşen fiyat için yazılır.
+Zamdan sadece iki ayrı kontrolde aynı görülüp kesinleşen fiyat için söz edilir: bir kez görülen farklı fiyat ve
+haber sitelerindeki zam haberleri e-postaya yazılmaz.
 """
 
 import logging
@@ -11,7 +12,6 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.config import get_settings
 from app.email.sender import try_send_email
 from app.fetchers import get_fetcher
-from app.models import Category, CheckRun, JobMark, NewsAlert, Plan, PricePoint, Service
+from app.models import Category, CheckRun, JobMark, Plan, PricePoint, Service
 from app.models.enums import CheckMode, PriceStatus
 from app.services.checks import UNCONFIRMED, package_label
 from app.services.pricing import COPY_READ
@@ -29,9 +29,7 @@ from app.timeutil import MONTHS_FULL, to_istanbul
 logger = logging.getLogger("app.summary")
 
 MARK = "check-summary"  # job_marks: özeti gönderilen son planlı saat
-LATE = timedelta(minutes=45)  # kontrol bundan geç bittiyse e-postada "gecikmeli" yazar
-NEWS_AGE = timedelta(days=7)
-NEWS_SITES = 2  # tek bir haber yanlış olabilir
+LATE = timedelta(minutes=45)  # kontrol bundan geç başladıysa e-postada "gecikmeli" yazar
 LOW_DISK = 1024 ** 3  # 1 GB'ın altında: disk dolarsa kanıt ve yedek kaydedilemez, fiyat kontrolü durur
 
 
@@ -59,10 +57,9 @@ class Summary:
     read: int = 0
     changes: list[Change] = field(default_factory=list)
     unread: list[tuple[str, list[str], bool]] = field(default_factory=list)  # servis, paketler, uzun süredir mi
-    unconfirmed: list[str] = field(default_factory=list)  # farklı fiyat bir kez görüldü, henüz kesin değil
+    unconfirmed: list[str] = field(default_factory=list)  # farklı fiyat bir kez görüldü; e-postada adı yazılmaz, sadece "hepsi aynı" denmez
     copies: list[tuple[str, int, str]] = field(default_factory=list)  # arşiv kopyasından okunan: servis, paket, kopyanın günü
     waiting: list[str] = field(default_factory=list)  # daha önce bildirilmiş, onay bekleyen fiyatlar
-    news: list[tuple[str, str, list[str]]] = field(default_factory=list)  # servis, resmi adres, haber linkleri
     by_hand: list[tuple[str, list[str], str]] = field(default_factory=list)  # giriş isteyen sayfa: servis, paketler, adres
     # Fiyatı giriş isteyen, teklifine herkese açık sayfadan bakılan öğrenci paketleri: servis, paket, değişiklik, adres
     offers: list[tuple[str, str, str, str]] = field(default_factory=list)
@@ -114,17 +111,6 @@ def unread_services(db: Session, slot: datetime) -> list[tuple[int, str]]:
             if s.id in missing and s.check_mode == CheckMode.AUTO and get_fetcher(s.slug) is not None]
 
 
-def _raise_news(db: Session, service: Service, slot: datetime) -> list[str]:
-    """Resmi sayfasına canlı bakılamayan serviste, zammı en az iki ayrı haber sitesi yazdıysa linkleri."""
-    fetcher = get_fetcher(service.slug)
-    by_hand = any(p.is_active and p.manual_check for p in service.plans)
-    if fetcher is not None and not fetcher.archived_pages and service.check_mode == CheckMode.AUTO and not by_hand:
-        return []
-    alerts = db.scalars(select(NewsAlert).where(NewsAlert.service_id == service.id, NewsAlert.found_at >= slot - NEWS_AGE))
-    sites = {(urlsplit(a.url).hostname or "").removeprefix("www."): a.url for a in alerts}
-    return list(sites.values()) if len(sites) >= NEWS_SITES else []
-
-
 def build_summary(db: Session, slot: datetime) -> Summary:
     services, runs = _active_services(db), _runs(db, slot)
     missing, offers = _unread(services, runs), _seen_offers(runs)
@@ -160,8 +146,6 @@ def build_summary(db: Session, slot: datetime) -> Summary:
         copy = next((line.rsplit(" — ", 1)[1] for line in lines if line.startswith(COPY_READ)), None)
         if copy:
             summary.copies.append((service.name, looked, copy))
-        if links := _raise_news(db, service, slot):
-            summary.news.append((service.name, service.official_url or "", links))
     summary.categories = [(name, *numbers) for name, numbers in counts.items()]
 
     old = {c["price_id"]: Decimal(c["old"]) for run in runs for c in (run.details or {}).get("changes", ())}
@@ -239,7 +223,7 @@ def summary_email(summary: Summary, site: str) -> tuple[str, str]:
         rest = summary.read - len(rises)
         parts.append(f"SONUÇ: {len(rises)} PAKETE ZAM GELDİ. Kontrol edip onayla:\n\n{_change_block(rises)}\n\n"
                      f"{'Bu fiyatlar' if len(rises) > 1 else 'Bu fiyat'} resmi kaynakta iki ayrı kontrolde aynı görüldü."
-                     + (f" Diğer {rest} pakette zam yok." if rest else ""))
+                     + (f" Diğer {rest} pakette {'kesinleşmiş ' if summary.unconfirmed else ''}zam yok." if rest else ""))
     elif summary.unconfirmed:
         parts.append("SONUÇ: KESİNLEŞMİŞ ZAM YOK.")
     elif complete and summary.waiting:
@@ -254,9 +238,6 @@ def summary_email(summary: Summary, site: str) -> tuple[str, str]:
         parts.append(f"Fiyatı düşenler (kontrol edip onayla):\n\n{_change_block(drops)}")
     if summary.changes:
         parts.append(f"Sitede yayınlamak için onayla:\n{site}/yonetim\nSen onaylayana kadar sitede eski fiyat görünür.")
-    if summary.unconfirmed:
-        parts.append(f"Henüz kesin değil: {', '.join(summary.unconfirmed)} için farklı bir fiyat ilk kez görüldü. Sonraki "
-                     "kontrollerde de aynı çıkarsa zam diye yazacağım. Şimdilik bir şey yapma.")
     if summary.unread:
         rows = [f"- {name}: {', '.join(labels)}" + (" (uzun süredir okunamıyor, elle bakmak gerekiyor)" if long else "")
                 for name, labels, long in summary.unread]
@@ -277,9 +258,6 @@ def summary_email(summary: Summary, site: str) -> tuple[str, str]:
     if summary.waiting:
         parts.append("Daha önce bulunan, hâlâ onayını bekleyenler:\n" + "\n".join(f"- {line}" for line in summary.waiting)
                      + f"\n{site}/yonetim")
-    for name, url, links in summary.news:
-        parts.append(f"Kesin değil, kendin bak: {name} zammını {len(links)} haber sitesi yazdı ama bütün fiyatlarına canlı bakamıyorum.\n"
-                     f"Resmi sayfa: {url}\nHaberler:\n" + "\n".join(f"- {link}" for link in links))
     parts.append("Kategori kategori bakılanlar:\n" + "\n".join(
         f"- {name}: {services} platform, {plans} paket" for name, services, plans in summary.categories))
     for name, count, day in summary.copies:
@@ -287,7 +265,7 @@ def summary_email(summary: Summary, site: str) -> tuple[str, str]:
                      "kopyasından baktım.")
     if summary.started and summary.finished:
         start, end = to_istanbul(summary.started), to_istanbul(summary.finished)
-        late = f" (planlanan {slot:%H:%M}, gecikmeli yapıldı)" if summary.finished - summary.slot > LATE else ""
+        late = f" (planlanan {slot:%H:%M}, gecikmeli yapıldı)" if summary.started - summary.slot > LATE else ""
         parts.append(f"Kontrol saati: {start:%d.%m.%Y %H:%M}–{end:%H:%M}{late}")
     return subject, "\n\n".join(parts) + "\n"
 

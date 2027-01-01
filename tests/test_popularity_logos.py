@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.logos import LOGO_DIR, logo_url
 from app.main import app
-from app.services.popularity import POPULAR, category_key, overall_key
+from app.services.popularity import OVERALL, POPULAR, category_key, overall_key
 from scripts.seed import DEFAULT_SEED_PATH
 from tests.factories import make_category, make_plan, make_service
 
@@ -60,6 +60,11 @@ def test_logo_files_are_small_square_pngs():
         assert data[:8] == b"\x89PNG\r\n\x1a\n", path.name
         assert struct.unpack(">II", data[16:24]) == (128, 128), path.name
         assert len(data) < 60_000, path.name
+
+
+def test_overall_list_has_every_service_once():
+    assert len(OVERALL) == len(set(OVERALL))
+    assert set(OVERALL) == {slug for slugs in POPULAR.values() for slug in slugs}
 
 
 def test_unknown_service_goes_last_and_keeps_initials(db, client):

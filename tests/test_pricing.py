@@ -198,10 +198,10 @@ def test_cheapest_sort_compares_yearly_as_monthly_equivalent(db: Session):
     assert _order(db, SortMode.CHEAPEST, {yearly.id, monthly.id}) == ["Yıllık", "Aylık"]
 
 
-def test_sort_mode_parse_defaults_to_last_increase():
+def test_sort_mode_parse_defaults_to_popular():
     assert SortMode.parse("en-ucuz") is SortMode.CHEAPEST
-    assert SortMode.parse("yanlis") is SortMode.LAST_INCREASE
-    assert SortMode.parse(None) is SortMode.LAST_INCREASE
+    assert SortMode.parse("yanlis") is SortMode.POPULAR
+    assert SortMode.parse(None) is SortMode.POPULAR
 
 
 def test_latest_increases_returns_newest_three(db: Session):

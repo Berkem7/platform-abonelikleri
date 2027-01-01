@@ -19,3 +19,7 @@ class ZoomFetcher(AppStoreFetcher):
         "pro-monthly": Product("Zoom Workplace Pro (Monthly)"),
         "pro-yearly": Product("Zoom Workplace Pro (Annual)"),
     }
+    turkish_names = {
+        "Zoom Workplace Pro (Aylık)": "Zoom Workplace Pro (Monthly)",
+        "Zoom Workplace Pro (Yıllık)": "Zoom Workplace Pro (Annual)",
+    }

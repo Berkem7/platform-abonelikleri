@@ -6,7 +6,7 @@
 <p class="lead">Ziyaretçilerin yazdıkları doğru olmayabilir. Resmi sayfaya bakın; fiyat değiştiyse "Elle fiyat gir" ile ekleyin.</p>
 {% for r in waiting %}
 <article class="card admin-card stack">
-  <h2 class="section-title">{{ r.service.name if r.service else "Listede yok: " ~ r.missing_name }}</h2>
+  <h2 class="section-title">{{ r.title }}</h2>
   <p class="cell-note">{{ r.created_at | kontrol_zamani }}</p>
   <p>{{ r.message or "Not yazılmamış." }}</p>
   <div class="inline-form">
@@ -21,7 +21,7 @@
 {% if handled %}
 <h2 class="section-title">İlgilenilenler</h2>
 <ul class="card admin-card admin-list">
-  {% for r in handled %}<li><span><strong>{{ r.service.name if r.service else "Listede yok: " ~ r.missing_name }}</strong>{% if r.message %} — {{ r.message }}{% endif %}</span> <span class="muted">{{ r.handled_at | kontrol_zamani }}</span></li>{% endfor %}
+  {% for r in handled %}<li><span><strong>{{ r.title }}</strong>{% if r.message %} — {{ r.message }}{% endif %}</span> <span class="muted">{{ r.handled_at | kontrol_zamani }}</span></li>{% endfor %}
 </ul>
 {% endif %}
 {% endblock %}

@@ -26,6 +26,7 @@ Türkiye'deki dijital aboneliklerin (Netflix, Spotify, ChatGPT, iCloud+ ve diğe
 - **Zam alarmı:** Ziyaretçi hesap açmadan e-postayla alarm kurar, tek tıkla kapatır veya verisini siler.
 - **Aboneliklerim:** Ziyaretçi kendi paketlerini seçer, aylık ve yıllık toplamını görür. Liste sadece kendi tarayıcısında durur. Listede olmayan aboneliği formla bildirebilir.
 - **Karşılaştırma ve arama:** En fazla üç servis yan yana, yıllık maliyetiyle birlikte.
+- **Bize ulaşın:** Ziyaretçi konusunu listeden seçip yazar, mesaj yöneticiye e-posta ile gider. Fiyatla ilgiliyse servisin resmi sayfası hemen kontrol edilir.
 - **Yönetim paneli:** Onay, elle fiyat girişi, geçmiş fiyat, kaynak sağlığı, kullanıcı bildirimleri.
 - Açık ve koyu tema, telefonda da çalışan tasarım.
 

@@ -194,6 +194,17 @@ class Fetcher(ABC):
             self.offers: dict[str, str] = {}
         self.offers[key] = problem
 
+    def other_view(self, missing: list[PlanSpec]) -> str | None:
+        """Okunamayan paketler için aynı kontrolde bir kez bakılacak ikinci resmi sayfa (ör. App Store'un Türkçe görünümü)."""
+        return None
+
+    def parse_other_view(self, pages: list[tuple[str, str]], keys: set[str], strict: bool) -> list[FetchResult]:
+        """pages'in sonuna eklenen ikinci sayfayla sadece eksik paketleri (keys) okur.
+
+        strict: ilk sayfalar çelişkili fiyat verdi; ikinci sayfa tek başına yeterli sayılmaz.
+        """
+        return []
+
     def spec(self, key: str) -> PlanSpec:
         return next(p for p in self.plans if p.key == key)
 
@@ -535,6 +546,29 @@ def validate(fetcher: Fetcher, results: list[FetchResult], previous: dict[str, D
     return checks
 
 
+def _read(fetcher: Fetcher, pages: list[tuple[str, str]], open_page: Callable[[str], tuple[str, str]] | None) -> list[FetchResult]:
+    """Sayfaları okur; eksik paket kalırsa ve okuyucunun ikinci resmi sayfası varsa ona da bir kez bakar."""
+    failure: ParseError | None = None
+    try:
+        results = fetcher.parse_pages(pages)
+    except ParseError as exc:
+        if any(spec.channel != Channel.APP_STORE for spec in fetcher.plans):
+            raise
+        results, failure = [], exc
+    found = {r.plan_key for r in results}
+    missing = [spec for spec in fetcher.plans if spec.key not in found]
+    view = fetcher.other_view(missing) if missing and open_page else None
+    if view:
+        try:
+            strict = failure is not None and not isinstance(failure, NotListedError)
+            results = results + fetcher.parse_other_view([*pages, open_page(view)], {spec.key for spec in missing}, strict)
+        except FetchError as exc:  # ikinci sayfa olmasa da ilk sayfadan okunanlar geçerlidir
+            fetcher.page_error(view, exc)
+    if failure is not None and not results:
+        raise failure
+    return results
+
+
 def run_fetcher(
     fetcher: Fetcher,
     client: PageClient,
@@ -590,7 +624,14 @@ def run_fetcher(
                 report.evidence_path = report.evidence_path or path
                 report.copy_times[page.url] = taken
                 pages.append((page.url, page.text))
-        report.checks = validate(fetcher, fetcher.parse_pages(pages), previous)
+
+        def open_page(requested: str) -> tuple[str, str]:
+            page = client.get(requested)
+            path = save_evidence(fetcher.service_slug, page, evidence_dir or EVIDENCE_DIR, part=len(pages) + 1)
+            report.evidence_paths[page.url] = path
+            return page.url, page.text
+
+        report.checks = validate(fetcher, _read(fetcher, pages, open_page if html is None else None), previous)
     except FetchError as exc:
         report.error = exc
     return report

@@ -271,6 +271,7 @@ class ServiceSummary:
 
 
 class SortMode(StrEnum):
+    POPULAR = "populer"
     LAST_INCREASE = "son-zam"
     CHEAPEST = "en-ucuz"
     YEARLY_INCREASE = "yillik-artis"
@@ -278,6 +279,7 @@ class SortMode(StrEnum):
     @property
     def label(self) -> str:
         return {
+            SortMode.POPULAR: "En popüler",
             SortMode.LAST_INCREASE: "En son zam",
             SortMode.CHEAPEST: "En ucuz",
             SortMode.YEARLY_INCREASE: "1 yılda en çok artan",
@@ -288,13 +290,15 @@ class SortMode(StrEnum):
         try:
             return cls(value)
         except ValueError:
-            return cls.LAST_INCREASE
+            return cls.POPULAR
 
 
 def sort_summaries(summaries: list[ServiceSummary], mode: SortMode) -> list[ServiceSummary]:
     """Değeri olmayan servisler sona gider; eşitlikte popülerlik sırası."""
     by_popularity = sorted(summaries, key=lambda s: overall_key(s.service))
 
+    if mode == SortMode.POPULAR:
+        return by_popularity
     if mode == SortMode.CHEAPEST:
         with_value = [s for s in by_popularity if s.headline is not None]
         with_value.sort(key=lambda s: (s.headline.current.currency != Currency.TRY, s.monthly_equivalent))

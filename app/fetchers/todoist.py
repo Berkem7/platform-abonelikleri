@@ -19,3 +19,7 @@ class TodoistFetcher(AppStoreFetcher):
         "pro-monthly": Product("Todoist Pro - Monthly"),
         "pro-yearly": Product("Todoist Pro - Yearly"),
     }
+    turkish_names = {
+        "Todoist Pro - Aylık": "Todoist Pro - Monthly",
+        "Todoist Pro - Yıllık": "Todoist Pro - Yearly",
+    }

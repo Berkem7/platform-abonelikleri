@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from email.utils import format_datetime
 
 import pytest
 from sqlalchemy import func, select
@@ -91,7 +92,8 @@ def test_news_triggers_an_official_check_and_never_an_email(seeded, session_fact
     """Haber kesin bilgi değildir: resmi sayfaya hemen bakılır, haberdeki fiyat hiçbir yere yazılmaz."""
     svc = service(seeded, slug)
     prices = seeded.scalar(select(func.count(PricePoint.id)).where(PricePoint.amount == Decimal("999.90")))
-    site = site_with(*[feed(f"{svc.name} zamlandı: 999,90 TL oldu", site=s) for s in "abc"])
+    today = format_datetime(datetime.now(UTC))  # run_news_scan gerçek saati kullanır; 7 günden eski haber sayılmaz
+    site = site_with(*[feed(f"{svc.name} zamlandı: 999,90 TL oldu", date=today, site=s) for s in "abc"])
     site.page_responses += fixture_responses(slug)
     assert run_news_scan(session_factory, engine, client_factory=lambda: site.client([])) == len(FEEDS)
     [check] = seeded.scalars(select(CheckRun)).all()  # üç site yazsa da tek ekstra kontrol

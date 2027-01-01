@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_macros.html" import brand_mark %}<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="{{ url_for('static', path='css/site.css') }}">
   <link rel="stylesheet" href="{{ url_for('category_colors') }}">
   <script src="{{ url_for('static', path='js/theme.js') }}" defer></script>
+  <script src="{{ url_for('static', path='js/page-tools.js') }}" defer></script>
   <script src="{{ url_for('static', path='js/search.js') }}" defer></script>
   <script src="{{ url_for('static', path='js/effects.js') }}" defer></script>
   {% block head %}{% endblock %}
@@ -26,9 +27,14 @@
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M12 19v-8M19 19V5"/></svg></span>{{ site_name }}</a>
+      <div class="page-tools" role="group" aria-label="Sayfada gezinme">
+        {% for id, label, icon in [("geri", "Geri", "M19 12H5M11 6l-6 6 6 6"), ("ileri", "İleri", "M5 12h14M13 6l6 6-6 6"), ("yenile", "Sayfayı yenile", "M20 11.5A8 8 0 1 0 18 17.3M20.5 5.5v6h-6")] %}
+        <button type="button" id="sayfa-{{ id }}" aria-label="{{ label }}" title="{{ label }}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg></button>
+        {% endfor %}
+      </div>
+      <a class="brand" href="{{ url_for('home') }}">{{ brand_mark() }}<span class="brand-name">{{ site_name }}</span></a>
       <nav class="main-nav" aria-label="Ana menü">
-        {% for endpoint, label, icon in [("my_subscriptions_page", "Aboneliklerim", "M4 6.5l1.5 1.5L8 5M4 16.5 5.5 18 8 15M12 7h8M12 17h8"), ("increases_page", "Son zamlar", "M3 17l6-6 4 4 8-8M15 7h6v6"), ("compare_page", "Karşılaştır", "M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7")] %}
+        {% for endpoint, label, icon in [("my_subscriptions_page", "Aboneliklerim", "M4 6.5l1.5 1.5L8 5M4 16.5 5.5 18 8 15M12 7h8M12 17h8"), ("increases_page", "Son zamlar", "M3 17l6-6 4 4 8-8M15 7h6v6"), ("compare_page", "Karşılaştır", "M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"), ("contact_page", "Bize ulaşın", "M5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5zM4 7l8 6 8-6")] %}
         {% set href = url_for(endpoint) %}
         <a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}{% if loop.first %} class="nav-highlight"{% endif %}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}</a>
         {% endfor %}
@@ -56,7 +62,7 @@
   <footer class="site-footer">
     <div class="container">
       <p class="footer-notice">Fiyatlar servislerin resmi sayfalarından alınır. Ödeme yapmadan önce güncel fiyatı resmi sitede kontrol edin.</p>
-      <p class="footer-meta">{{ site_name }} · <a href="{{ url_for('alert_page') }}">Fiyat alarmı</a> · <a href="{{ url_for('report_page') }}">Yanlış fiyat bildir</a> · <a href="{{ url_for('method_page') }}">Fiyatlar nereden geliyor?</a> · <a href="{{ url_for('privacy_page') }}">Gizlilik</a></p>
+      <p class="footer-meta">{{ site_name }} · <a href="{{ url_for('alert_page') }}">Fiyat alarmı</a> · <a href="{{ url_for('method_page') }}">Fiyatlar nereden geliyor?</a> · <a href="{{ url_for('privacy_page') }}">Gizlilik</a></p>
     </div>
   </footer>
 </body>

@@ -437,22 +437,61 @@ a {
   text-decoration: none;
   white-space: nowrap;
 }
-.brand-mark .icon {
-  width: 20px;
-  height: 20px;
-  stroke-width: 3;
-}
+/* Logo: üstünde ₺ olan fiyat etiketi */
 .brand-mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.brand-from {
+  stop-color: var(--grad-from);
+}
+.brand-to {
+  stop-color: var(--grad-to);
+}
+.brand-tag {
+  stroke-width: 1.6;
+}
+.brand-hole {
+  fill: var(--accent-text);
+}
+.brand-lira {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Geri, ileri, yenile (page-tools.js) */
+.page-tools {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  box-shadow: inset 0 0 0 1px var(--nav-ring);
+}
+.page-tools button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--grad-from), var(--grad-to));
-  color: var(--accent-text);
-  box-shadow: var(--btn-shadow);
+  width: 40px;
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.page-tools button:hover:not(:disabled) {
+  background: var(--nav-hover);
+}
+.page-tools button:disabled {
+  color: var(--text-2);
+  opacity: 0.45;
+  cursor: default;
 }
 
 .theme-toggle {
@@ -846,6 +885,9 @@ h1 {
 
 .section {
   margin-bottom: 36px;
+}
+.section-near {
+  margin-bottom: 22px;
 }
 
 .section-head {
@@ -3054,8 +3096,8 @@ fieldset.field legend {
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
   align-items: center;
   gap: 28px;
-  margin-bottom: 30px;
-  padding: clamp(16px, 1.6vw, 24px) clamp(20px, 2.6vw, 38px);
+  margin-bottom: 24px;
+  padding: clamp(14px, 1vw, 18px) clamp(20px, 2.6vw, 38px);
   overflow: hidden;
   --spot: var(--hero-spot);
   background: var(--hero-bg);
@@ -3088,8 +3130,8 @@ fieldset.field legend {
 }
 .hero h1 {
   color: var(--hero-text);
-  margin-top: 12px;
-  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  margin-top: 8px;
+  font-size: clamp(2rem, 3.2vw, 3rem);
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
@@ -3101,7 +3143,7 @@ fieldset.field legend {
 }
 .hero .lead {
   color: var(--hero-text-2);
-  margin-top: 12px;
+  margin-top: 8px;
   font-size: 1.05rem;
 }
 .hero .status-chip {
@@ -3116,19 +3158,24 @@ fieldset.field legend {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-.hero-card .button {
-  width: 100%;
+.hero-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
   margin-top: 12px;
-  min-height: 44px;
+}
+.hero-card .button {
+  flex: 1 1 150px;
+  padding: 0 10px;
 }
 .hero-avatars {
   display: flex;
-  gap: 7px;
-  margin-bottom: 10px;
+  gap: 6px;
 }
 .hero-avatars .avatar {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
 }
 
 /* Fareyi izleyen ışık: konumu effects.js verir */
@@ -3177,10 +3224,21 @@ fieldset.field legend {
   mix-blend-mode: normal;
 }
 
+/* Dar masaüstü: logolar ve buton yan yana sığsın, kutu uzamasın */
+@media (min-width: 1041px) and (max-width: 1480px) {
+  .hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1041px) and (max-width: 1340px) {
+  .hero-avatars .avatar:nth-child(n + 5) {
+    display: none;
+  }
+}
 @media (max-width: 1040px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: 14px;
   }
 }
 
@@ -3191,6 +3249,11 @@ fieldset.field legend {
   }
   to {
     transform: translate3d(5%, 4%, 0) rotate(8deg);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
   }
 }
 @keyframes status-pulse {
@@ -3231,6 +3294,9 @@ fieldset.field legend {
   .theme-toggle:hover .icon {
     transform: rotate(-18deg);
   }
+  .page-tools .is-busy .icon {
+    animation: turn 0.7s linear infinite;
+  }
   .hero::before {
     animation: hero-drift 16s ease-in-out infinite alternate;
   }
@@ -3269,13 +3335,38 @@ fieldset.field legend {
 }
 
 /* ---------- Mobil ---------- */
-/* Orta genişlik: menü ile arama tek satıra sığsın */
-@media (min-width: 641px) and (max-width: 1040px) {
+/* Orta genişlik: butonlar, menü ve arama tek satıra sığsın */
+@media (max-width: 1340px) {
   .main-nav .icon {
     display: none;
   }
   .main-nav a {
-    padding: 0 12px;
+    padding: 0 11px;
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 721px) and (max-width: 1180px) {
+  .header-inner {
+    gap: 10px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 1rem;
+  }
+  .main-nav a {
+    padding: 0 8px;
+    font-size: 0.88rem;
+  }
+  .page-tools button {
+    width: 34px;
   }
 }
 @media (max-width: 860px) {
@@ -3510,7 +3601,13 @@ fieldset.field legend {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .site-header {
+    padding-inline: 10px;
+  }
+  .header-inner {
+    padding-inline: 8px;
+  }
   .theme-toggle {
     margin-left: auto;
   }
@@ -3518,6 +3615,14 @@ fieldset.field legend {
     order: 5;
     flex-basis: 100%;
     margin-left: 0;
+  }
+  /* Geri, ileri, yenile telefonda arama kutusuyla aynı satırda: üst şerit uzamasın */
+  .page-tools {
+    order: 9;
+  }
+  .search {
+    flex-basis: 0;
+    min-width: 0;
   }
   .main-nav a {
     flex: 1;
@@ -3532,9 +3637,6 @@ fieldset.field legend {
   .brand {
     font-size: 1rem;
   }
-  .main-nav .icon {
-    display: none;
-  }
   .main-nav a {
     padding: 0 6px;
     font-size: 0.9rem;
@@ -3545,16 +3647,28 @@ fieldset.field legend {
   }
 }
 
-@media (max-width: 359px) {
-  .hero-avatars .avatar:nth-child(n + 5) {
-    display: none;
-  }
+@media (max-width: 430px) {
   .main-nav {
     gap: 0;
   }
   .main-nav a {
-    padding: 0 3px;
+    padding: 0 4px;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 400px) {
+  .main-nav a {
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-avatars .avatar:nth-child(n + 5) {
+    display: none;
+  }
+  .main-nav a {
+    padding: 0 1px;
+    font-size: 0.75rem;
   }
 }
 

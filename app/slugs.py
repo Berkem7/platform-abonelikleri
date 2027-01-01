@@ -11,6 +11,7 @@ RESERVED_SLUGS = frozenset(
         "api",
         "ara",
         "bildir",
+        "bize-ulasin",
         "eksik-abonelik",
         "gizlilik",
         "karsilastir",

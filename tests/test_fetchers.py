@@ -1676,3 +1676,62 @@ def test_headers_with_turkish_letters_do_not_break_the_read():
 
     client = PageClient(client=httpx.Client(transport=httpx.MockTransport(handler)), sleep=lambda _: None)
     assert client.get(URL).text == "ücret ₺"
+
+
+# ---------- App Store'un Türkçe görünümü (ikinci bakış) ----------
+
+
+def look(slug: str, *pages: str, previous=None, tmp_path) -> tuple[dict[str, str], list[str], object]:
+    site = FakeSite([(200, p) if isinstance(p, str) else p for p in pages])
+    report = run_fetcher(get_fetcher(slug), site.client([]), previous or {}, tmp_path)
+    read = {c.spec.key: str(c.result.amount) for c in report.checks if c.result}
+    return read, [str(r.url) for r in site.page_requests()], report
+
+
+def test_package_missing_from_the_list_is_read_from_the_turkish_view(tmp_path):
+    """30 Aralık 2026 20:00: Apple InShot, VSCO ve fizy paketlerini üç bakışta da listelemedi."""
+    read, asked, report = look("inshot", fixture("inshot_rotated.html"), fixture("inshot_turkish.html"), tmp_path=tmp_path)
+    assert read == {"pro-monthly": "229.99", "pro-yearly": "799.99"} and report.ok
+    assert asked == [get_fetcher("inshot").url, "https://apps.apple.com/tr/app/inshot-ai-video-editor/id997362197?l=tr"]
+    assert all(c.result.page_url.endswith("?l=tr") and "Türkçe sayfa" in c.result.raw_snippet for c in report.checks)
+    assert report.evidence_for(asked[1]) != report.evidence_path  # ikinci sayfanın kanıtı ayrı saklanır
+
+    read, asked, _ = look("fizy", fixture("fizy_rotated.html"), fixture("fizy_texts.json"), fixture("fizy_turkish.html"), tmp_path=tmp_path)
+    assert read["student"] == "34.99" and len(read) == 5 and len(asked) == 3
+
+
+def test_turkish_view_is_not_opened_when_everything_is_read(tmp_path):
+    read, asked, _ = look("inshot", fixture("inshot_app_store.html"), tmp_path=tmp_path)
+    assert len(read) == 2 and len(asked) == 1
+
+
+def test_package_missing_from_both_views_stays_unread(tmp_path):
+    read, asked, report = look("inshot", fixture("inshot_rotated.html"), fixture("inshot_rotated.html"), tmp_path=tmp_path)
+    assert read == {} and isinstance(report.error, NotListedError) and len(asked) == 2
+    read, _, report = look("inshot", fixture("inshot_rotated.html"), (404, "yok"), tmp_path=tmp_path)
+    assert read == {} and isinstance(report.error, NotListedError)
+
+
+def test_old_prices_in_the_first_list_do_not_hide_a_clear_second_list(tmp_path):
+    """28 Aralık 2026: Perplexity Pro aynı adla beş fiyatla listelendi; hangisinin güncel olduğu belli değildi."""
+    mixed, clear = fixture("perplexity_mixed.html"), fixture("perplexity_turkish.html")
+    assert look("perplexity", mixed, clear, tmp_path=tmp_path)[0] == {"pro": "999.99", "pro-yearly": "9999.99"}
+    assert look("perplexity", mixed, mixed, tmp_path=tmp_path)[0] == {}  # tahmin edilmez
+
+
+def test_two_views_with_different_prices_are_not_settled_by_the_third(tmp_path):
+    iphone, ipad = fixture("duolingo_app_store.html"), fixture("duolingo_ipad.html").replace("₺1.439,99", "₺1.799,99")
+    read, asked, report = look("duolingo", iphone, ipad, iphone, tmp_path=tmp_path)
+    assert read == {} and "farklı" in str(report.error) and len(asked) == 3
+    rotated = fixture("duolingo_rotated.html")
+    assert look("duolingo", rotated, rotated, iphone, tmp_path=tmp_path)[0] == {"family-yearly": "1439.99"}
+
+
+@pytest.mark.parametrize("slug", ["canva", "diyetkolik", "fizy", "goodnotes", "inshot", "todoist", "tv-plus", "vsco", "zoom"])
+def test_turkish_names_give_the_same_prices(slug):
+    f = get_fetcher(slug)
+    keys = {p.key for p in f.plans if p.channel == Channel.APP_STORE}
+    page = fixture(f"{slug.replace('-', '_')}_turkish.html")
+    results = f.parse_other_view([(f"{f.url.split('?')[0]}?l=tr", page)], keys, strict=False)
+    assert {r.plan_key for r in results} == keys
+    assert set(f.turkish_names.values()) <= {p.name for p in f.products.values()}

@@ -13,7 +13,7 @@ from app.fetchers import FETCHERS
 from app.models import CheckRun, JobMark, NewsAlert, Plan, PricePoint, Service
 from app.models.enums import Channel, CheckMode, CheckResult, CheckTrigger, Currency, Period, PriceStatus, SourceType
 from app.scheduler.jobs import check_one, run_scheduled_checks
-from app.scheduler.report import EXTRA_LOOKS, LOOK_AGAIN_GAP, MAIL_RETRY, CheckReporter
+from app.scheduler.report import LONG_GAP, LOOK_AGAIN, MAIL_RETRY, SHORT_GAP, CheckReporter
 from app.services import check_summary
 from app.services.check_summary import MARK, build_summary, summary_email, unread_services
 from app.services.checks import UNCONFIRMED, check_service, plan_for_spec
@@ -170,7 +170,8 @@ def test_rise_is_written_only_after_the_second_look(three, memory_email):
     first = check(three, "icloud-plus", icloud("59,99"))
     subject, body = mail(three)
     assert UNCONFIRMED in first.message and subject.startswith("✅ Kesinleşen zam yok — ") and "ZAM GELDİ" not in body
-    assert "Henüz kesin değil: iCloud+" in body and "59,99" not in body
+    assert "KESİNLEŞMİŞ ZAM YOK" in body and "hiçbirinde" not in body.lower()
+    assert "59,99" not in body and "iCloud" not in body + subject  # kesinleşmeden hiçbir servisin adı zamla anılmaz
 
     evening = SLOT.replace(hour=20)
     for slug in ("netflix", "hepsiburada-premium"):
@@ -217,20 +218,16 @@ def test_blocked_service_is_listed_until_it_is_solved(three):
     assert "- Netflix: Temel (aylık), Standart (aylık), Premium (aylık) (uzun süredir okunamıyor" in mail(three)[1]
 
 
-def test_news_about_the_closed_site_is_a_note_not_a_rise(three):
-    def news(slug: str, host: str) -> None:
-        three.add(NewsAlert(service=service(three, slug), title="zam", url=f"https://{host}/1", url_hash=f"{slug}{host}"[:64],
-                            found_at=SLOT - timedelta(hours=2), notified=False))
-        three.commit()
-
-    news("hepsiburada-premium", "a.example")
+def test_news_of_a_rise_is_never_in_the_mail(three):
+    """Haber siteleri yazsa da resmi kaynakta kesinleşmeyen zamdan söz edilmez."""
     for host in ("a.example", "b.example"):
-        news("netflix", host)  # canlı okunan serviste nota gerek yok
-    assert "Kesin değil, kendin bak" not in mail(three)[1]
-    news("hepsiburada-premium", "b.example")
+        three.add(NewsAlert(service=service(three, "hepsiburada-premium"), title="zam", url=f"https://{host}/1",
+                            url_hash=host, found_at=SLOT - timedelta(hours=2), notified=False))
+    three.commit()
+    for slug in ("icloud-plus", "netflix", "hepsiburada-premium"):
+        check(three, slug)
     subject, body = mail(three)
-    assert "ZAM VAR" not in subject and "Kesin değil, kendin bak: Hepsiburada Premium zammını 2 haber sitesi yazdı" in body
-    assert "https://www.hepsiburada.com/premium" in body and "https://b.example/1" in body
+    assert subject.startswith("✅ Zam yok") and "example" not in body and "haber" not in body.lower()
 
 
 # ---------- Ne zaman gönderilir? ----------
@@ -275,16 +272,21 @@ def test_one_mail_per_check(earlier, session_factory, engine, memory_email):
     assert len(memory_email) == 1 and runner.rechecked == []
 
 
+def minutes(gap: timedelta) -> int:
+    return int(gap.total_seconds() // 60)
+
+
 def test_unread_service_is_looked_at_again_before_the_mail(earlier, session_factory, engine, memory_email):
     check(earlier, "icloud-plus")
     check(earlier, "netflix")
     check(earlier, "hepsiburada-premium", (200, "<html>bakım</html>"), (200, "<html>bakım</html>"))
     runner = Reporter(session_factory, engine, looks=[[], ["hepsiburada-premium"]])
-    gap = int(LOOK_AGAIN_GAP.total_seconds() // 60)
-    runner.pass_minutes(gap)
+    runner.pass_minutes(minutes(SHORT_GAP))
     assert runner.rechecked == [] and memory_email == []  # hemen değil, biraz sonra
-    runner.pass_minutes(2 * gap + 5)
-    assert runner.rechecked == [["hepsiburada-premium"]] * EXTRA_LOOKS
+    runner.pass_minutes(1)
+    assert len(runner.rechecked) == 1 and memory_email == []
+    runner.pass_minutes(minutes(LONG_GAP) + 1)
+    assert runner.rechecked == [["hepsiburada-premium"]] * 2  # okundu: kalan bakışlar beklenmez
     [sent] = memory_email
     assert "paketin hepsi kontrol edildi" in sent.subject
 
@@ -293,7 +295,7 @@ def test_mail_goes_with_the_missing_ones_named_if_they_stay_unread(earlier, sess
     check(earlier, "icloud-plus")
     runner = Reporter(session_factory, engine)
     runner.pass_minutes(60)
-    assert len(runner.rechecked) == EXTRA_LOOKS
+    assert len(runner.rechecked) == len(LOOK_AGAIN)
     [sent] = memory_email
     assert sent.subject.startswith("⚠️") and "- Netflix: " in sent.body
 
@@ -302,8 +304,28 @@ def test_an_unread_package_does_not_hold_the_mail_for_long(earlier, session_fact
     runner = Reporter(session_factory, engine)  # hiçbiri okunamadı
     runner.pass_minutes(1)
     assert runner.waiting is True and memory_email == []  # yeniden bakılacak: bilgisayar uyumasın
-    runner.pass_minutes(4)
-    assert len(memory_email) == 1 and runner.waiting is False  # en geç 5. dakikada gider
+    runner.pass_minutes(minutes(sum(LOOK_AGAIN, timedelta())))
+    assert len(memory_email) == 1 and runner.waiting is False
+    assert sum(LOOK_AGAIN, timedelta()) < timedelta(hours=1)
+
+
+def test_app_store_is_looked_at_only_after_apple_renews_the_page(three, session_factory, engine):
+    """Apple eksik listeyi 15 dakika hafızasında tutar: 2 dakika sonra bakmak aynı listeyi getirir."""
+    reporter = CheckReporter(session_factory, engine, lambda: True)
+    unread = [(1, "inshot"), (2, "netflix"), (3, "snapchat-plus")]
+    assert reporter._worth_a_look(unread) == [(2, "netflix")]
+    reporter._looks = 1
+    assert reporter._worth_a_look(unread) == unread
+    assert all(gap > timedelta(minutes=15) for gap in LOOK_AGAIN[1:])
+
+
+def test_short_look_is_skipped_when_only_the_app_store_is_left(earlier, session_factory, engine, memory_email, monkeypatch):
+    runner = Reporter(session_factory, engine)
+    monkeypatch.setattr(runner.reporter, "_unread", lambda slot: [(1, "inshot")])
+    runner.pass_minutes(minutes(LONG_GAP))
+    assert runner.waiting is True and runner.rechecked == []
+    runner.pass_minutes(1)
+    assert runner.rechecked == [["inshot"]]
 
 
 def test_waiting_for_the_network_does_not_keep_the_computer_awake(earlier, session_factory, engine, memory_email):
@@ -313,7 +335,7 @@ def test_waiting_for_the_network_does_not_keep_the_computer_awake(earlier, sessi
     runner.pass_minutes(30)
     assert runner.waiting is False and runner.rechecked == [] and memory_email == []
     runner.online = True
-    runner.pass_minutes(5)
+    runner.pass_minutes(minutes(sum(LOOK_AGAIN, timedelta())))
     assert len(memory_email) == 1
 
 

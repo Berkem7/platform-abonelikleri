@@ -27,3 +27,12 @@ class CanvaFetcher(AppStoreFetcher):
         "business-monthly": Product("Canva Business - Monthly"),
         "business-yearly": Product("Canva Business - Yearly"),
     }
+    turkish_names = {
+        "Canva Pro - Aylık": "Canva Pro - Monthly",
+        "Canva Pro - Aylık Ödeme": "Canva Pro - Monthly",
+        "Canva Pro - Yıllık": "Canva Pro - Yearly",
+        "Canva Pro - Yıllık ödeme": "Canva Pro - Yearly",
+        "Ekipler İçin Canva - Aylık": "Canva Teams - Monthly",
+        "Canva Business - Aylık Ödeme": "Canva Business - Monthly",
+        "Canva Business - Yıllık ödeme": "Canva Business - Yearly",
+    }

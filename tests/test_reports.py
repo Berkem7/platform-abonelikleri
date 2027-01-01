@@ -17,7 +17,7 @@ from app.email.sender import memory_outbox
 from app.main import app
 from app.models import CheckRun, UserReport
 from app.models.base import utcnow
-from app.models.enums import CheckTrigger
+from app.models.enums import CheckTrigger, ContactTopic
 from app.ratelimit import limiter
 from app.routers import reports as routes
 from app.services import reports
@@ -282,3 +282,82 @@ def test_small_file_with_a_giant_image_is_refused():
         with pytest.raises(ImageRejected, match="çok büyük"):
             clean_image(data)
     assert clean_image(JPEG.replace(seg(0xDB, b"\0" * 65), fine, 1))[1] == ".jpg"
+
+
+# ---------- Bize ulaşın ----------
+
+
+def submit_contact(client, **data):
+    limiter.reset()
+    csrf = re.search(r'name="csrf_token" value="([^"]+)"', client.get("/bize-ulasin").text)[1]
+    return client.post("/bize-ulasin", data={"konu": "oneri", "servis": "", "mesaj": "Koyu tema çok güzel olmuş", "csrf_token": csrf} | data)
+
+
+def test_contact_page_lists_topics_and_hides_mail(client, db):
+    make_service(db, "Spotify", slug="spotify")
+    page = client.get("/bize-ulasin")
+    assert page.headers["cache-control"] == "no-store" and "@" not in page.text
+    for topic in ContactTopic:
+        assert f'<option value="{topic.value}">{topic.label}</option>' in page.text
+    assert '<option value="spotify">Spotify</option>' in page.text
+    assert "/bize-ulasin</loc>" in client.get("/sitemap.xml").text
+
+
+@pytest.mark.parametrize("data, subject, checked", [
+    ({"konu": "oneri"}, "[Bize ulaşın] Bir önerim var", False),
+    ({"konu": "sorun", "servis": "icloud-plus"}, "[Bize ulaşın] Sitede bir sorun var: iCloud+", False),
+    ({"konu": "zam", "servis": "icloud-plus"}, "[Bildirim] iCloud+ fiyatı yanlış olabilir", True),
+])
+def test_contact_message_is_mailed(client, db, connection, engine, follow_ups, monkeypatch, data, subject, checked):
+    from scripts.seed import DEFAULT_SEED_PATH, load_seed, run_seed
+
+    run_seed(db, load_seed(DEFAULT_SEED_PATH))
+    db.commit()
+    res = submit_contact(client, **data)
+    assert res.status_code == 200 and "mesajınızı aldık" in res.text and "@" not in res.text
+    report = db.scalars(select(UserReport)).one()
+    assert report.topic == data["konu"] and follow_ups == [report.id]
+
+    monkeypatch.setattr(get_settings(), "admin_notify_email", "admin@example.com")
+    memory_outbox().clear()
+    factory = sessionmaker(bind=connection, join_transaction_mode="create_savepoint", expire_on_commit=False)
+    site = (lambda: FakeSite([(200, fixture("icloud_plus.html"))]).client([])) if checked else (lambda: pytest.fail("site istenmemeli"))
+    reports.follow_up(factory, engine, report.id, site)
+    mail = memory_outbox()[0]
+    assert (mail.to, mail.subject) == ("admin@example.com", subject)
+    assert f"Konu: {report.topic.label}" in mail.body and "Koyu tema çok güzel olmuş" in mail.body
+    db.expire_all()
+    assert len(db.scalars(select(CheckRun)).all()) == checked
+    memory_outbox().clear()
+
+
+@pytest.mark.parametrize("data, status, text", [
+    ({"konu": ""}, 400, "bir konu seçin"),
+    ({"konu": "baska"}, 400, "bir konu seçin"),
+    ({"konu": "yanlis-fiyat"}, 400, "Hangi servis olduğunu"),
+    ({"servis": "yok"}, 400, "Hangi servis olduğunu"),
+    ({"mesaj": "kısa"}, 400, "karakter arasında"),
+    ({"mesaj": "x" * 1001}, 400, "karakter arasında"),
+    ({"csrf_token": "yanlis"}, 403, "tekrar gönderin"),
+    ({"website": "http://spam"}, 200, "aldık"),
+])
+def test_bad_contact_messages_are_not_saved(client, db, follow_ups, data, status, text):
+    res = submit_contact(client, **data)
+    assert res.status_code == status and text in res.text
+    assert db.scalars(select(UserReport)).all() == [] and follow_ups == []
+
+
+def test_contact_keeps_typed_text_and_has_limits(client, db, monkeypatch):
+    page = submit_contact(client, konu="", mesaj='"><script>x yazdım')
+    assert "&lt;script&gt;x yazdım</textarea>" in page.text
+    assert '<option value="oneri" selected>' in submit_contact(client, mesaj="kısa").text
+    monkeypatch.setattr(reports, "MAX_OPEN", 0)
+    assert "yeni mesaj alamıyoruz" in submit_contact(client).text
+    assert [client.post("/bize-ulasin", data={"konu": "x"}).status_code for _ in range(4)][-1] == 429
+
+
+def test_admin_sees_contact_topic(client, db, admin, clock):  # noqa: F811
+    submit_contact(client, mesaj="<b>Merhaba</b> önerim var")
+    login(client, admin[1], clock)
+    page = client.get("/yonetim/bildirimler").text
+    assert "Bir önerim var" in page and "&lt;b&gt;Merhaba" in page

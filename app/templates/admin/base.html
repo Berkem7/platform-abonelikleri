@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_macros.html" import brand_mark %}<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -15,7 +15,7 @@
 <body class="admin">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/yonetim"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-4M12 19v-8M19 19V5"/></svg></span>{{ site_name }} · Yönetim</a>
+      <a class="brand" href="/yonetim">{{ brand_mark() }}{{ site_name }} · Yönetim</a>
       {% if admin is defined %}
       <nav class="main-nav admin-nav" aria-label="Yönetim menüsü">
         {% set path = request.url.path %}

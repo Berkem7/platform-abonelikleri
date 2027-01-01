@@ -116,7 +116,7 @@ def test_latest_increase_cards(client: TestClient, db: Session):
     assert "100,00 ₺" in section and "125,00 ₺" in section
 
 
-@pytest.mark.parametrize("value", ["en-ucuz", "yillik-artis", "son-zam", "gecersiz", "<script>"])
+@pytest.mark.parametrize("value", ["populer", "en-ucuz", "yillik-artis", "son-zam", "gecersiz", "<script>"])
 def test_sort_parameter(client: TestClient, seeded: Session, value: str):
     res = client.get("/", params={"sirala": value})
     assert res.status_code == 200
@@ -128,6 +128,23 @@ def test_cheapest_sort_puts_priced_services_first(client: TestClient, seeded: Se
     first_cards = html[html.index('class="service-grid"') :]
     # En ucuz aylık: iCloud+ 49,99 < Microsoft 365 76,99; fiyatsızlar sonra
     assert first_cards.index("iCloud+") < first_cards.index("Microsoft 365") < first_cards.index("veri bekleniyor")
+
+
+def test_services_start_with_the_most_popular(client: TestClient, seeded: Session):
+    html = client.get("/").text
+    links = re.findall(r'class="card service-card[^"]*" href="/([^"]+)"', html)
+    assert links[:5] == ["spotify", "youtube-premium", "claude", "chatgpt", "netflix"]
+    assert '?sirala=populer" aria-current="true">En popüler</a>' in html
+
+
+def test_header_buttons_and_footer(client: TestClient, seeded: Session):
+    html = client.get("/").text
+    header, footer = html[: html.index("</header>")], html[html.index("<footer") :]
+    for button, name in (("geri", "Geri"), ("ileri", "İleri"), ("yenile", "Sayfayı yenile")):
+        assert f'<button type="button" id="sayfa-{button}" aria-label="{name}"' in header
+    assert "js/page-tools.js" in html and 'class="brand-lira"' in header
+    assert header.index(">Karşılaştır<") < header.index(">Bize ulaşın<")  # menüde, Karşılaştır'ın yanında
+    assert "bildir" not in footer and "ulaşın" not in footer.lower()
 
 
 def test_service_names_are_escaped(client: TestClient, db: Session):
@@ -174,7 +191,7 @@ def test_theme_scripts_do_not_use_inner_html(client: TestClient):
 def test_hero_has_no_counts(client: TestClient, seeded: Session):
     html = client.get("/").text
     assert 'id="aboneliklerim-kutu"' in html and " style=" not in html
-    assert "hero-stats" not in html  # kullanıcı sayıları istemedi
+    assert "hero-stats" not in html  # karşılama alanında sayı gösterilmez
 
 
 def test_design_files_are_revalidated(client: TestClient):

@@ -15,12 +15,13 @@ Türkiye'deki dijital aboneliklerin (yapay zekâ, dizi-film, spor, müzik, oyun,
 ## 3. Herkese açık sayfalar
 | Sayfa | Adres | İçerik |
 |---|---|---|
-| Ana sayfa | `/` | Solda kategoriler, üstte "en son zam alanlar" (3 kart), "Son kontrol: 2 Aralık" etiketi (saat yazmaz), servis kartları (en ucuz paket fiyatı, son değişim tarihi, 1 yıllık değişim %), sıralama: en son zam / en ucuz / 1 yılda en çok artan |
+| Ana sayfa | `/` | Solda kategoriler, üstte "en son zam alanlar" (3 kart), "Son kontrol: 2 Aralık" etiketi (saat yazmaz), servis kartları (en ucuz paket fiyatı, son değişim tarihi, 1 yıllık değişim %), sıralama: en popüler (varsayılan) / en son zam / en ucuz / 1 yılda en çok artan |
 | Kategori | `/kategori/{slug}` | O kategorideki servisler, tablo görünümü, kanal filtresi (web / App Store / Google Play) |
 | Servis detayı | `/{servis-slug}` | Tüm paketler (aylık + yıllık), her pakette önceki fiyat ve son zam oranı, "Son kontrol" ve "Son değişim" kutuları, paket bazlı fiyat geçmişi grafiği, varsa "Duyurulan zam" kutusu, kaynak linki, "Zam gelince haber ver" butonu, "Fiyat yanlış mı? Bildir" linki |
 | Son zamlar | `/zamlar` | Tüm onaylı zamlar, en yeni üstte. Filtre: son 30 gün / 6 ay / 1 yıl / kategori |
 | Karşılaştır | `/karsilastir?s=netflix,disney-plus` | En fazla 3 servis yan yana. Satırlar: en ucuz paket, en üst paket, en ucuz paketle 1 yıllık maliyet, yıllık ödeme seçeneği, son zam oranı. Her satırda en ucuz vurgulanır |
 | Arama | Üst menüde | Servis adına göre anlık arama |
+| Bize ulaşın | `/bize-ulasin` | Konu seçmeli mesaj formu; mesaj admin'e e-posta gider |
 | Zam alarmı | Servis sayfasındaki buton + `/alarm` | E-posta ile alarm kurma, doğrulama ve iptal |
 | Kaynaklar ve yöntem | `/yontem` | Fiyatların nereden, nasıl ve ne sıklıkla alındığı |
 | Gizlilik / KVKK | `/gizlilik` | Aydınlatma metni, e-posta verisinin kullanımı, silme talebi |

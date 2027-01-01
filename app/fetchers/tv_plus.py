@@ -23,6 +23,10 @@ class TVPlusFetcher(AppStoreFetcher):
         "paket-monthly": Product("TV+ Paketi / Monthly"),
         "hbo-monthly": Product("TV+ Premium x HBO Max / Monthly"),
     }
+    turkish_names = {
+        "TV+ Paketi / Aylık": "TV+ Paketi / Monthly",
+        "TV+ Premium x HBO Max / Aylık": "TV+ Premium x HBO Max / Monthly",
+    }
 
     def parse_pages(self, pages: list[tuple[str, str]]) -> list[FetchResult]:
         (url, html), ipad = pages

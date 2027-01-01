@@ -1,7 +1,9 @@
 """Planlı kontrol bitince: okunamayan servislere aynı turda yeniden bakar, sonra tek özet e-posta gönderir.
 
-App Store listeyi her açılışta değiştirebildiği için bir paket bir bakışta görünmeyip birazdan görünebilir. Okunamayan
-servise LOOK_AGAIN_GAP arayla en çok EXTRA_LOOKS kez daha bakılır; engelleyen sitelere (elle kontrol) bakılmaz.
+Okunamayan servise en çok dört kez daha bakılır (LOOK_AGAIN). İlki 2 dakika sonradır: kısa süreli site hataları çoğunlukla
+o arada düzelir. Apple eksik paket listesini 15 dakika hafızasında tuttuğu için App Store'a o turda bakılmaz; sonraki
+bakışlar bu süreden uzundur ve her birinde liste yenilenmiş olur. Engelleyen sitelere (elle kontrol) hiç bakılmaz.
+Hepsi okununca beklenmeden, okunamayan kalırsa en geç bir saat içinde e-posta gider.
 """
 
 import logging
@@ -11,13 +13,16 @@ from datetime import datetime, timedelta
 from sqlalchemy import Engine
 from sqlalchemy.orm import sessionmaker
 
+from app.fetchers import get_fetcher
+from app.fetchers.app_store import CACHE_TIME, AppStorePage
 from app.scheduler.jobs import check_services
 from app.services.check_summary import send_summary, summary_due, unread_services
 
 logger = logging.getLogger("app.scheduler")
 
-EXTRA_LOOKS = 2
-LOOK_AGAIN_GAP = timedelta(minutes=2)  # kısa: bekleyen paket özet e-postayı geciktirmesin
+SHORT_GAP = timedelta(minutes=2)
+LONG_GAP = CACHE_TIME + timedelta(minutes=1)
+LOOK_AGAIN = (SHORT_GAP, LONG_GAP, LONG_GAP, LONG_GAP)
 MAIL_RETRY = timedelta(minutes=30)
 
 
@@ -51,11 +56,13 @@ class CheckReporter:
         if unread and self._looking:
             if not self._network():
                 return False
+            self._checks(self._session_factory, self._engine, self._worth_a_look(unread))
             self._looks, self._looking = self._looks + 1, False
-            self._checks(self._session_factory, self._engine, unread)
             unread = self._unread(slot)
-        if unread and self._looks < EXTRA_LOOKS:
-            self._looking, self._wait_until = True, now + LOOK_AGAIN_GAP
+        if unread and self._looks == 0 and not self._worth_a_look(unread):
+            self._looks = 1  # sadece App Store kaldı: kısa bakış atlanır
+        if unread and self._looks < len(LOOK_AGAIN):
+            self._looking, self._wait_until = True, now + LOOK_AGAIN[self._looks]
             logger.info("%d serviste okunamayan paket var; birazdan yeniden bakılacak", len(unread))
             return True
         self._looking, self._wait_until = False, now + MAIL_RETRY  # gönderilemezse bundan sonra yeniden denenir
@@ -63,6 +70,11 @@ class CheckReporter:
             self._sent = send_summary(db, slot)
             db.commit()
         return False
+
+    def _worth_a_look(self, unread: list[tuple[int, str]]) -> list[tuple[int, str]]:
+        if LOOK_AGAIN[self._looks] > CACHE_TIME:
+            return unread
+        return [(service_id, slug) for service_id, slug in unread if not isinstance(get_fetcher(slug), AppStorePage)]
 
     def _unread(self, slot: datetime) -> list[tuple[int, str]]:
         with self._session_factory() as db:
